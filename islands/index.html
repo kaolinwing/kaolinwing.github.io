@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaolinwing</title>
+<!-- 試放期間不讓搜尋引擎收錄;根目錄改轉到這裡時拿掉(評估 §6 第 1 題) -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Kaolinwing — independent apps, crafted one at a time. 一款一款用心做的獨立 App。">
+<!-- 分享預覽(LINE、Facebook、X 等):網址要絕對路徑。試放網址 /islands/(評估 §6 第 1 題),og-islands.jpg 跟頁面放在同一個資料夾 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaolinwing">
+<meta property="og:title" content="Kaolinwing — independent apps · 一款一款用心做的獨立 App">
+<meta property="og:description" content="Floating islands of Kaolinwing apps: Reversi Pace, Checkers Pace. · Kaolinwing 的 App 浮空島。">
+<meta property="og:url" content="https://kaolinwing.com/islands/">
+<meta property="og:image" content="https://kaolinwing.com/islands/og-islands.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Floating islands with a castle, cherry trees and magic circles · 有城、櫻花與法術陣的浮空島">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --paper:#FBF5EA; --line:#E2D3BC; --ink:#3A2A1E; --ink2:#6E5A47; --accent:#8A4A22;
+  --walnut:#6B3E22; --btn-ink:#FFF6E6;
+  --serif: ui-serif, "Songti TC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:#EFE4D2;-webkit-font-smoothing:antialiased}
+
+.stage{position:relative;height:82vh;height:82svh;min-height:460px;overflow:hidden;
+  background:linear-gradient(#78c2ee 0%,#a8dbf5 38%,#dff1fb 66%,#fff1d8 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none}
+#gl.dragging{cursor:grabbing}
+#gl.hot{cursor:pointer}
+
+.header{position:absolute;left:0;top:0;padding:18px 22px;z-index:5;pointer-events:none}
+.brand{font-family:var(--serif);font-size:clamp(26px,3vw,42px);letter-spacing:.06em;margin:0;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.tag{margin:4px 0 0;font-size:clamp(13px,1.15vw,16px);color:#4d3b2c;line-height:1.5}
+.tag span{display:block}
+.hint{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:5;margin:0;pointer-events:none;text-align:center;
+  font-size:12px;line-height:1.5;color:#4d3b2c;background:rgba(251,245,234,.82);padding:5px 12px;border-radius:10px;white-space:nowrap}
+
+/* 對話框:點立牌的名稱牌跳出,固定在畫面下方(RPG 對話視窗) */
+.msg{position:absolute;left:14px;right:74px;bottom:16px;margin:0 auto;max-width:620px;z-index:7;
+  background:#FBF5EA;border:3px solid #3A2A1E;border-radius:10px;padding:22px 18px 14px;
+  box-shadow:inset 0 0 0 3px #FBF5EA,inset 0 0 0 5px #C8902E,0 5px 0 #3A2A1E,0 14px 26px rgba(58,42,30,.3)}
+.msg[hidden]{display:none}
+.msg.pop{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.msg h2{position:absolute;left:14px;top:-18px;margin:0;padding:3px 12px;background:#6B3E22;color:#FFF6E6;
+  border:3px solid #3A2A1E;border-radius:8px;font:700 15px/1.3 var(--serif);letter-spacing:.04em}
+.msg p{margin:0;padding-right:28px;font-size:14px;line-height:1.6}
+.msg nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg-close{position:absolute;right:6px;top:6px;width:34px;height:34px;border:0;border-radius:8px;background:none;
+  font-size:18px;color:var(--ink2);cursor:pointer}
+.msg-close:focus-visible{outline:3px solid var(--walnut)}
+body.talking .hint,body.talking .tolist{visibility:hidden}
+.chip{font-size:12px;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid #C9A06E;background:#F3E9D8;color:var(--ink);
+  box-shadow:0 3px 0 #C9A06E;display:inline-block}
+.chip.main{background:linear-gradient(#7E4A29,#5E351C);border-color:#5E351C;color:var(--btn-ink);box-shadow:0 3px 0 #3f2412}
+.chip.main::before{content:"▶";display:inline-block;margin-right:5px;font-size:.8em;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.chip:active{transform:translateY(2px);box-shadow:none}
+.chip:focus-visible{outline:3px solid var(--walnut);outline-offset:2px}
+
+.zoombar{position:absolute;right:14px;bottom:16px;z-index:6;display:flex;flex-direction:column;gap:9px}
+.zoombar button{width:46px;height:46px;border-radius:12px;border:3px solid #6B3E22;background:linear-gradient(#FFFAF0,#EBDDC4);color:#3A2A1E;
+  font:700 22px/1 var(--sans);box-shadow:inset 0 0 0 2px #E0B04C,0 4px 0 #3f2412;cursor:pointer}
+/* 觸控板在 3D 上左右滑是平移,不要觸發瀏覽器的上一頁/下一頁 */
+html,body{overscroll-behavior-x:none}
+/* iOS Safari:連點 + 會被當成雙擊放大整頁;按鈕與連結關掉雙擊縮放 */
+.stage button,.stage a{touch-action:manipulation}
+.zoombar button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #E0B04C,0 1px 0 #3f2412}
+.zoombar button:focus-visible{outline:3px solid var(--walnut);outline-offset:2px}
+.tolist{position:absolute;left:14px;bottom:16px;z-index:6;font-size:13px;text-decoration:none;padding:8px 12px;border-radius:999px;
+  background:rgba(251,245,234,.92);border:1px solid var(--line);color:var(--ink)}
+.stats{position:absolute;left:14px;bottom:58px;z-index:6;font:11px/1.4 ui-monospace,monospace;color:#3a2a1e;background:rgba(255,255,255,.7);padding:4px 6px;border-radius:6px;display:none}
+.stats.on{display:block}
+
+/* 首屏:靜態海報先出來(沒開 JS、模組載入失敗也看得到);3D 第一幀畫好後(.live)海報淡出 */
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:opacity .6s}
+#gl{z-index:1}
+.stage.live .poster{opacity:0;pointer-events:none}
+.loading{display:none;position:absolute;left:50%;top:58%;translate:-50% 0;z-index:2;margin:0;pointer-events:none;
+  font:600 14px/1.4 var(--serif);color:#6B3E22;letter-spacing:.06em;background:rgba(251,245,234,.88);padding:6px 14px;border-radius:999px}
+.js .loading{display:block}
+.stage.live .loading,.stage.fail .loading{display:none}
+/* 沒開 JS:3D 的操作鈕與提示都用不到,收起來;改顯示說明 */
+.zoombar,.hint,.keys{display:none}
+.js .zoombar{display:flex}.js .hint{display:block}.js .keys{display:flex}
+.fallback{position:absolute;left:50%;bottom:64px;translate:-50% 0;z-index:8;max-width:calc(100% - 28px);text-align:center;
+  background:rgba(251,245,234,.94);border:2px solid #6B3E22;border-radius:10px;padding:10px 16px;font-size:14px;line-height:1.6}
+.js .fallback{display:none}
+.stage.fail .fallback{display:block}
+.stage.live .fallback{display:none}
+.stage.fail .zoombar,.stage.fail .hint,.stage.fail .keys{display:none}
+.fallback p{margin:0}
+.fallback a{color:var(--accent)}
+/* 鍵盤:Tab 到島的按鈕時才出現 */
+.keys{position:absolute;left:14px;bottom:60px;z-index:7;gap:8px;flex-wrap:wrap}
+.keys button{font:600 13px/1 var(--sans);padding:9px 12px;border-radius:999px;border:2px solid #6B3E22;background:#FBF5EA;color:var(--ink);cursor:pointer}
+.keys button:focus-visible{outline:3px solid var(--walnut);outline-offset:2px}
+.keys:not(:focus-within){clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+/* 產海報用(?poster):只留場景 */
+body.poster-mode .header,body.poster-mode .hint,body.poster-mode .zoombar,body.poster-mode .tolist,body.poster-mode .stats,
+body.poster-mode .loading,body.poster-mode .poster,body.poster-mode .keys{display:none!important}
+body.poster-mode .stage{height:100vh}
+
+.flash{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#fffbe9 0 20%,#fff3cf 60%,#fde7b6)}
+.flash::after{content:"Teleporting… · 傳送中";position:absolute;left:var(--fx,50%);top:var(--fy,50%);translate:-50% -50%;
+  font:600 20px/1.2 var(--serif);letter-spacing:.08em;color:#6B3E22;white-space:nowrap}
+/* 透明度由 scene.js 依傳送時間軸控制(logic.js 的 warpFx) */
+
+.list{max-width:980px;margin:0 auto;padding:36px 5vw 16px}
+.list h2{font-family:var(--serif);font-size:22px;margin:0 0 4px}
+.list .sub{margin:0 0 16px;color:var(--ink2);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 3px 0 #D8C7AC}
+.card h3{margin:0;font-family:var(--serif);font-size:19px}
+.card p{margin:6px 0 0;color:var(--ink2);font-size:14px;line-height:1.5}
+.card nav{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+footer{max-width:980px;margin:0 auto;padding:20px 5vw 36px;font-size:13px;color:var(--ink2);line-height:1.7;border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+@media (max-width:600px){.js .hint{display:none}.msg{left:10px;right:68px;padding:20px 12px 12px}.msg p{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.chip.main::before{animation:none}.loading{transition:none}.msg.pop{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage" aria-label="Kaolinwing floating islands · 浮空島">
+  <picture>
+    <!-- 3D 在「舞台寬/舞台高 < 0.9」時改直式鏡頭;舞台高 = 視窗高 × 0.82,換成視窗比例是 0.9 × 0.82 ≈ 0.738 -->
+    <source media="(max-aspect-ratio: 369/500)" srcset="poster-portrait.jpg">
+    <img class="poster" src="poster-landscape.jpg" alt="" width="1600" height="820" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas id="gl" aria-hidden="true" tabindex="-1"></canvas>
+  <header class="header">
+    <h1 class="brand">Kaolinwing</h1>
+    <p class="tag"><span>Independent apps, crafted one at a time.</span><span lang="zh-Hant">一款一款用心做的獨立 App。</span></p>
+  </header>
+
+  <div class="msg" id="msg" role="dialog" hidden>
+    <div id="msg-body"></div>
+    <button type="button" class="msg-close" data-close aria-label="Close · 關閉">✕</button>
+  </div>
+  <template data-app="reversi">
+    <h2>Reversi Pace</h2>
+    <p>Offline vs AI, beat the clock. · <span lang="zh-Hant">計時計分的單機翻轉棋。</span></p>
+    <nav><a class="chip main" href="https://kaolinwing.com/reversi/" data-warp="reversi">Support · 支援</a>
+      <a class="chip" href="https://kaolinwing.com/reversi/privacy.html" data-warp="reversi">Privacy · 隱私</a>
+      <a class="chip" href="https://apps.apple.com/app/id6807123212">App Store</a></nav>
+  </template>
+  <template data-app="checkers">
+    <h2>Checkers Pace</h2>
+    <p>Draughts vs AI: timed, offline. · <span lang="zh-Hant">單機計時計分:AI 對戰、殘局解謎、每日挑戰。</span></p>
+    <nav><a class="chip main" href="https://kaolinwing.com/checkers/" data-warp="checkers">Support · 支援</a>
+      <a class="chip" href="https://kaolinwing.com/checkers/privacy.html" data-warp="checkers">Privacy · 隱私</a>
+      <a class="chip" href="https://apps.apple.com/app/id6818973605">App Store</a></nav>
+  </template>
+
+  <p class="loading" id="loading" aria-hidden="true">Loading the islands… · <span lang="zh-Hant">島嶼載入中</span></p>
+  <div class="fallback" id="fallback"><p>The interactive 3D view isn't available here. · <span lang="zh-Hant">這裡無法顯示互動 3D。</span><br>
+    <a href="#apps-title">See the app list below · 看下方作品清單</a></p></div>
+  <nav class="keys" aria-label="Islands · 島嶼">
+    <button type="button" data-open="reversi">Reversi Pace</button>
+    <button type="button" data-open="checkers">Checkers Pace</button>
+  </nav>
+
+    <p class="hint" id="hint">Drag to look around · scroll or pinch to zoom · two-finger swipe sideways to pan · tap a signpost or magic circle<br><span lang="zh-Hant">拖曳轉動視角;滾輪或雙指縮放(縮到最遠再往下捲是作品清單);雙指左右滑動平移;點立牌看介紹,點法術陣傳送</span></p>
+  <a class="tolist" href="#apps-title">▾ App list · 作品清單</a>
+  <div class="stats" id="stats"></div>
+  <div class="zoombar" role="group" aria-label="View · 視角">
+    <button type="button" data-cam="in" aria-label="Zoom in · 放大">+</button>
+    <button type="button" data-cam="out" aria-label="Zoom out · 縮小">−</button>
+    <button type="button" data-cam="home" aria-label="Reset view · 回到全景" style="font-size:16px">⤢</button>
+  </div>
+</section>
+
+<section class="list" aria-labelledby="apps-title">
+  <h2 id="apps-title">Apps · 作品</h2>
+  <p class="sub">Each app has its own support page (FAQ) and privacy policy. · <span lang="zh-Hant">每款 App 都有自己的支援頁(常見問題)與隱私權政策。</span></p>
+  <div class="cards">
+    <article class="card"><h3>Reversi Pace</h3>
+      <p>Offline vs AI, beat the clock.<br><span lang="zh-Hant">計時計分的單機翻轉棋</span></p>
+      <nav><a class="chip main" href="https://kaolinwing.com/reversi/">Support · 支援</a>
+        <a class="chip" href="https://kaolinwing.com/reversi/privacy.html">Privacy · 隱私</a>
+        <a class="chip" href="https://apps.apple.com/app/id6807123212">App Store</a></nav></article>
+    <article class="card"><h3>Checkers Pace</h3>
+      <p>Draughts vs AI: timed, offline.<br><span lang="zh-Hant">單機計時計分:AI 對戰、殘局解謎、每日挑戰</span></p>
+      <nav><a class="chip main" href="https://kaolinwing.com/checkers/">Support · 支援</a>
+        <a class="chip" href="https://kaolinwing.com/checkers/privacy.html">Privacy · 隱私</a>
+        <a class="chip" href="https://apps.apple.com/app/id6818973605">App Store</a></nav></article>
+  </div>
+</section>
+</main>
+<footer>
+  Questions? · <span lang="zh-Hant">有問題請來信</span> <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a><br>
+  Kaolinwing apps are developed by Chien-Ting Liao.<br>
+  This page uses no cookies or analytics; every file is served from this site. · <span lang="zh-Hant">本頁不使用 Cookie 與分析工具,所有檔案都由本站提供。</span>
+</footer>
+<div class="flash" aria-hidden="true"></div>
+<script>
+// 3D 沒起來時(模組或 three.js 載入失敗、執行出錯、太久沒畫出第一幀)改顯示說明;之後若還是畫出來,.live 會蓋過 .fail
+(function () {
+  var stage = document.querySelector(".stage");
+  window.islandFail = function () { if (!stage.classList.contains("live")) stage.classList.add("fail"); };
+  window.addEventListener("error", function () { window.islandFail(); });
+  // 只算頁面看得到的時間(背景分頁的 3D 本來就不會開始畫);第一幀畫好時 scene.js 會清掉 .fail
+  var waited = 0, LIMIT = 25000;
+  (function check() {
+    if (stage.classList.contains("live")) return;
+    if (!document.hidden) waited += 1000;
+    if (waited >= LIMIT) window.islandFail(); else setTimeout(check, 1000);
+  })();
+})();
+</script>
+<script type="module" src="scene.js" onerror="islandFail()"></script>
+</body>
+</html>
