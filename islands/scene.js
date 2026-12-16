@@ -428,14 +428,14 @@ const petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({ map: petalT
 world.add(petals);
 
 const rev = island(4.2, 23, { grass: 0xa9d973 }); rev.position.copy(SAT.reversi); world.add(rev);
-rev.add(portal("reversi", "https://kaolinwing.com/reversi/"));
+rev.add(portal("reversi", "https://kaolinwing.com/reversi/about/"));   // 介紹頁(2026-12-16 上線;Checkers 仍連支援頁,介紹頁 12-25 上線後改)
 rev.add(sign("reversi", "Reversi Pace", 2.1, 1.9));
 rev.add(disc(-0.6, -2.9, 0xfffbf0, 0x2a1d15), disc(-2.6, 0.9, 0x2a1d15, 0xfffbf0), disc(2.0, -1.8, 0x2a1d15, 0xfffbf0, 0.4));
 const stack = disc(2.6, -0.4, 0xfffbf0, 0x2a1d15, 0.4); stack.add(place(disc(0, 0, 0x2a1d15, 0xfffbf0, 0.4), 0, 0.16, 0)); rev.add(stack);
 rev.add(tree(-2.6, -2.0, 0.85, 6), chibi(-0.4, 2.7, 0x6b3e22, 0.4, scroll), chest(-2.3, 2.2, 0.6));
 
 const chk = island(4.2, 37, { grass: 0x9bd065 }); chk.position.copy(SAT.checkers); world.add(chk);
-chk.add(portal("checkers", "https://kaolinwing.com/checkers/"));
+chk.add(portal("checkers", "https://kaolinwing.com/checkers/"));   // 暫連支援頁:介紹頁 /checkers/about/ 預定 12-25 上線,屆時這裡與 URLS.checkers.about 一起改
 const boardTex = canvasTex(128, 128, (c) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { c.fillStyle = (x + y) % 2 ? "#8a5532" : "#e9c995"; c.fillRect(x * 32, y * 32, 32, 32); } });
 chk.add(place(mesh(new THREE.BoxGeometry(1.7, 0.1, 1.7), mat(0x5a3620)), -2.4, 0.05, 1.2));
 const boardTop = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshToonMaterial({ map: boardTex, gradientMap: ramp }));
@@ -604,8 +604,8 @@ document.addEventListener("keydown", (e) => {
 
 // ---------- 對話框(點名稱牌跳出;內容在 index.html 的 template) ----------
 const URLS = {
-  reversi: { support: "https://kaolinwing.com/reversi/", privacy: "https://kaolinwing.com/reversi/privacy.html" },
-  checkers: { support: "https://kaolinwing.com/checkers/", privacy: "https://kaolinwing.com/checkers/privacy.html" },
+  reversi: { about: "https://kaolinwing.com/reversi/about/", support: "https://kaolinwing.com/reversi/", privacy: "https://kaolinwing.com/reversi/privacy.html" },
+  checkers: { about: "https://kaolinwing.com/checkers/", support: "https://kaolinwing.com/checkers/", privacy: "https://kaolinwing.com/checkers/privacy.html" },
 };
 const msg = document.getElementById("msg"), msgBody = document.getElementById("msg-body");
 let dialogApp = null;

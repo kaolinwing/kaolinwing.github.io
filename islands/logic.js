@@ -63,7 +63,7 @@ export function signDetail(namePx, shown, zoomedIn = false) {
 // 點到東西時要做什麼。hit: { kind: "portal"|"name"|"support"|"privacy", app } 或 null;dialogApp: 對話框開著的 App 或 null
 export function tapAction(hit, dialogApp) {
   if (!hit) return dialogApp ? { type: "close" } : { type: "none" };
-  if (hit.kind === "portal") return { type: "warp", app: hit.app, page: "support" };
+  if (hit.kind === "portal") return { type: "warp", app: hit.app, page: "about" };   // 法術陣到介紹頁(URLS 的 about;介紹頁還沒上線的 App 暫填支援頁)
   if (hit.kind === "name") return dialogApp === hit.app ? { type: "close" } : { type: "open", app: hit.app };
   if (hit.kind === "support" || hit.kind === "privacy") return { type: "warp", app: hit.app, page: hit.kind };
   return { type: "none" };
