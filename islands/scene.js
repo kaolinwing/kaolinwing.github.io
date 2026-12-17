@@ -4,6 +4,7 @@
 import * as THREE from "./vendor/three/three.module.js";
 import { isTap, wheelMode, touchAction, dragAxes, keyAction, shouldStop, viewAfterResize, signDetail, tapAction, WARP_MS, warpFx, dialogShift, blockTouch, panTarget } from "./logic.js";
 
+const T_JS = Math.round(performance.now());   // ?stats 用:程式檔都下載、開始執行的時間(從開頁算,ms)
 const canvas = document.getElementById("gl");
 const stage = canvas.parentElement;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -511,6 +512,7 @@ new ResizeObserver(() => {
     syncTouchAction(); wake();
   }, 80);
 }).observe(stage);
+const T_BUILT = Math.round(performance.now());   // ?stats 用:場景建好、準備畫第一張的時間
 new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) wake(); }, { threshold: 0 }).observe(stage);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
 
@@ -696,7 +698,7 @@ addEventListener("pageshow", (e) => { if (e.persisted || warping) { closeDialog(
 
 // ---------- 迴圈 ----------
 const stats = document.getElementById("stats"); if (showStats) stats.classList.add("on");
-let frames = 0, fpsT = last, first = true, firstMs = 0, viewShift = 0;
+let frames = 0, fpsT = last, first = true, firstMs = 0, drawMs = 0, doneMs = 0, viewShift = 0;
 function tick(now) {
   if (document.hidden) { running = false; return; }
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -759,14 +761,16 @@ function tick(now) {
   // 陰影圖:第一幀,之後每 4 幀一次(小人跳動);島與橋跟光一起在 world 裡移動,不必每幀重算
   if (first || (!still && (shadowTick++ % 4 === 0))) renderer.shadowMap.needsUpdate = true;
   if (shifting) settling = true;
+  const r0 = first ? performance.now() : 0;
   renderer.render(scene, camera);
+  if (first) { drawMs = Math.round(performance.now() - r0); doneMs = Math.round(performance.now()); }   // 第一張含編譯著色器,最慢
   if (first) { first = false; firstMs = Math.round(now); stage.classList.remove("fail"); stage.classList.add("live"); }   // 慢慢載完也要清掉「失敗」狀態,操作鈕才會回來
 
   frames++;
   if (showStats && now - fpsT > 500) {
     const i = renderer.info.render;
     const heap = performance.memory ? ` · heap ${Math.round(performance.memory.usedJSHeapSize / 1048576)}MB` : "";
-    stats.textContent = `fps ${Math.round(frames * 1000 / (now - fpsT))} · calls ${i.calls} · tris ${i.triangles} · geo ${renderer.info.memory.geometries} · tex ${renderer.info.memory.textures} · first ${firstMs}ms · dpr ${renderer.getPixelRatio()}${heap}`;
+    stats.textContent = `fps ${Math.round(frames * 1000 / (now - fpsT))} · calls ${i.calls} · tris ${i.triangles} · geo ${renderer.info.memory.geometries} · tex ${renderer.info.memory.textures} · js ${T_JS} · built ${T_BUILT} · draw1 ${drawMs} · done ${doneMs} · first ${firstMs}ms · dpr ${renderer.getPixelRatio()}${heap}`;
     frames = 0; fpsT = now;
   }
   if (shouldStop({ now, lastInput, warping, visible, settling }) || (still && !settling && !warping)) { running = false; return; }
