@@ -111,3 +111,16 @@ export function panTarget(target, home, dxPx, theta, unitsPerPx) {
   if (d > PAN_MAX) { x = home.x + ox / d * PAN_MAX; z = home.z + oz / d * PAN_MAX; }
   return { x, z };
 }
+
+// 色階上色的色階圖:橫向是「面與太陽的夾角」dotNL(-1 → 1),值是拿到多少直射光(0–255)。
+// 背光面、幾乎平行光線的面一律 0,跟「在陰影裡」一樣亮:這些面會被自己的陰影零碎蓋到,只要還拿得到直射光,就會出現明暗交錯的條紋
+export function toonRamp(n = 16) {
+  return Uint8Array.from({ length: n }, (_, i) => { const top = (i + 1) / n * 2 - 1; return top <= 0.125 ? 0 : top <= 0.5 ? 165 : 255; });
+}
+
+// 瀑布貼圖捲動:畫在 v 的是貼圖 v × repeat + offset,所以 offset 要變大,花紋才往下(v=0 那端)走
+export const flowDown = (offset, dt, speed = 0.9) => (offset + dt * speed) % 1;
+
+// 一格走多少秒(最多 0.05)。飄動的時間用它累加,不看時鐘:第一格從 0 開始,跟海報同一個位置;
+// 閒置停下或切走分頁再回來,從停住的地方接著飄,不會跳
+export const frameStep = (now, last) => Math.min(0.05, Math.max(0, (now - last) / 1000));

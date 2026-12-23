@@ -139,7 +139,10 @@ footer a{color:var(--accent)}
 <section class="stage" aria-label="Kaolinwing floating islands · 浮空島">
   <picture>
     <!-- 3D 在「舞台寬/舞台高 < 0.9」時改直式鏡頭;舞台高 = 視窗高 × 0.82,換成視窗比例是 0.9 × 0.82 ≈ 0.738 -->
+    <!-- AVIF 是同畫質 JPEG 的三分之一大小;不支援的瀏覽器用 JPEG -->
+    <source media="(max-aspect-ratio: 369/500)" type="image/avif" srcset="poster-portrait.avif">
     <source media="(max-aspect-ratio: 369/500)" srcset="poster-portrait.jpg">
+    <source type="image/avif" srcset="poster-landscape.avif">
     <img class="poster" src="poster-landscape.jpg" alt="" width="1600" height="820" decoding="async" fetchpriority="high">
   </picture>
   <canvas id="gl" aria-hidden="true" tabindex="-1"></canvas>

@@ -2,7 +2,7 @@
 // three.js 0.187.0(npm 官方 tarball,sha512 已比對;放在本站 vendor/,不連第三方)
 // 幾何體全用程式拼出來,不載入模型檔、不用圖片素材。互動判斷在 logic.js(有測試)。
 import * as THREE from "./vendor/three/three.module.js";
-import { isTap, wheelMode, touchAction, dragAxes, keyAction, shouldStop, viewAfterResize, signDetail, tapAction, WARP_MS, warpFx, dialogShift, blockTouch, panTarget } from "./logic.js";
+import { isTap, wheelMode, touchAction, dragAxes, keyAction, shouldStop, viewAfterResize, signDetail, tapAction, WARP_MS, warpFx, dialogShift, blockTouch, panTarget, toonRamp, flowDown, frameStep } from "./logic.js";
 
 const T_JS = Math.round(performance.now());   // ?stats 用:程式檔都下載、開始執行的時間(從開頁算,ms)
 const canvas = document.getElementById("gl");
@@ -30,12 +30,12 @@ scene.fog = new THREE.Fog(0xdff1fb, 50, 130);
 const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 300);
 
 // ---------- 色階上色(三階)與描邊 ----------
-const ramp = new THREE.DataTexture(new Uint8Array([110, 190, 255]), 3, 1, THREE.RedFormat);
+const steps = toonRamp(), ramp = new THREE.DataTexture(steps, steps.length, 1, THREE.RedFormat);
 ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
-const INK = new THREE.Color(0x3a2618);
+const INK = new THREE.Color(0x3a2618), CLOUD_INK = new THREE.Color(0x9fc3dc);   // 描邊:島與物件深褐、雲淡藍(雲是背景,不搶島)
 const toonVC = new THREE.MeshToonMaterial({ color: 0xffffff, vertexColors: true, gradientMap: ramp });
-const outlineMat = (thickness) => new THREE.ShaderMaterial({
-  uniforms: { thickness: { value: thickness }, ink: { value: INK } },
+const outlineMat = (thickness, ink) => new THREE.ShaderMaterial({
+  uniforms: { thickness: { value: thickness }, ink: { value: ink } },
   vertexShader: `attribute vec3 oNormal; uniform float thickness;
     void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position + oNormal * thickness, 1.0); }`,
   fragmentShader: `uniform vec3 ink; void main(){ gl_FragColor = vec4(ink, 1.0);
@@ -53,11 +53,11 @@ function mat(color) {
 function mesh(geo, material) { return new THREE.Mesh(geo, material); }
 function place(o, x, y, z) { o.position.set(x, y, z); return o; }
 
-// 把 root 底下的靜態色票網格合併成一個(頂點色)+ 一個描邊殼;祖先有 userData.dynamic 的跳過
-function bake(root, { outline = 0.05, shadow = true } = {}) {
+// 把 root 底下的靜態色票網格合併成一個(頂點色)+ 一個描邊殼;祖先有 userData.dynamic 的跳過,userData.noLine 的不描邊(平貼地面的水、步道)
+function bake(root, { outline = 0.05, shadow = true, ink = INK, material = toonVC, tone = null } = {}) {
   root.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
-  const pos = [], nor = [], col = [], victims = [];
+  const pos = [], nor = [], col = [], line = [], victims = [];
   root.traverse((o) => {
     if (!o.isMesh || !o.material || !o.material.userData || !o.material.userData.palette) return;
     for (let p = o; p && p !== root; p = p.parent) if (p.userData.dynamic) return;
@@ -66,7 +66,8 @@ function bake(root, { outline = 0.05, shadow = true } = {}) {
     g.computeVertexNormals();                       // 非索引 → 每面一個法線(平面感)
     const c = o.material.color, P = g.attributes.position, N = g.attributes.normal;
     for (let i = 0; i < P.count; i++) {
-      pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i)); col.push(c.r, c.g, c.b);
+      const nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i), q = tone ? tone(nx, ny, nz, c) : c;
+      pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(nx, ny, nz); col.push(q.r, q.g, q.b); line.push(o.userData.noLine ? 0 : 1);
     }
     victims.push(o);
   });
@@ -80,18 +81,18 @@ function bake(root, { outline = 0.05, shadow = true } = {}) {
   const acc = new Map(), key = (i) => `${pos[i].toFixed(3)},${pos[i + 1].toFixed(3)},${pos[i + 2].toFixed(3)}`;
   for (let i = 0; i < pos.length; i += 3) { const k = key(i), a = acc.get(k) || [0, 0, 0]; a[0] += nor[i]; a[1] += nor[i + 1]; a[2] += nor[i + 2]; acc.set(k, a); }
   const on = new Float32Array(pos.length);
-  for (let i = 0; i < pos.length; i += 3) { const a = acc.get(key(i)), l = Math.hypot(a[0], a[1], a[2]) || 1; on[i] = a[0] / l; on[i + 1] = a[1] / l; on[i + 2] = a[2] / l; }
+  for (let i = 0; i < pos.length; i += 3) { const a = acc.get(key(i)), l = (Math.hypot(a[0], a[1], a[2]) || 1) / line[i / 3]; on[i] = a[0] / l; on[i + 1] = a[1] / l; on[i + 2] = a[2] / l; }
   geo.setAttribute("oNormal", new THREE.BufferAttribute(on, 3));
-  const m = new THREE.Mesh(geo, toonVC); m.castShadow = shadow; m.receiveShadow = shadow;
+  const m = new THREE.Mesh(geo, material); m.castShadow = shadow; m.receiveShadow = shadow;
   root.add(m);
-  if (outline > 0) root.add(new THREE.Mesh(geo, outlineMat(outline)));
+  if (outline > 0) root.add(new THREE.Mesh(geo, outlineMat(outline, ink)));
   return m;
 }
 
 // ---------- 光(放進 world,跟著群島一起浮,島與橋的陰影不必每幀重算) ----------
 const world = new THREE.Group(); scene.add(world);
-scene.add(new THREE.HemisphereLight(0xd6f0ff, 0xf3d9b0, 1.35));
-const sun = new THREE.DirectionalLight(0xfff0d2, 2.3);
+scene.add(new THREE.HemisphereLight(0xd6f0ff, 0xf3d9b0, 1.7));   // 陰影與背光面只有這盞光(見 toonRamp)
+const sun = new THREE.DirectionalLight(0xfff0d2, 2.0);
 sun.position.set(14, 24, 10); sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 18, bottom: -18, near: 1, far: 70 });
@@ -262,24 +263,24 @@ const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 
 // ---------- 法術陣(中性幾何:同心圓、刻度、圓點) ----------
 const runeTex = canvasTex(512, 512, (c, w) => {
-  const m = w / 2; c.translate(m, m); c.strokeStyle = "#ffe28a"; c.lineCap = "round";
+  const m = w / 2; c.translate(m, m); c.strokeStyle = "#ffd970"; c.lineCap = "round";
   const ring = (r, lw, dash) => { c.setLineDash(dash || []); c.lineWidth = lw; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke(); };
   ring(240, 12); ring(214, 8, [10, 18]); ring(186, 9); ring(96, 9); ring(34, 6); c.setLineDash([]);
   for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; c.lineWidth = 8; c.beginPath(); c.moveTo(Math.cos(a) * 156, Math.sin(a) * 156); c.lineTo(Math.cos(a) * 186, Math.sin(a) * 186); c.stroke(); }
   for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6; c.beginPath(); c.arc(Math.cos(a) * 128, Math.sin(a) * 128, 16, 0, Math.PI * 2); c.lineWidth = 7; c.stroke(); }
 });
 const beamTex = canvasTex(8, 128, (c, w, h) => {
-  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "rgba(255,246,200,0)"); g.addColorStop(1, "rgba(255,246,200,1)");
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "rgba(255,240,180,0)"); g.addColorStop(0.7, "rgba(255,240,180,.75)"); g.addColorStop(1, "rgba(255,240,180,.2)");   // 底部變淡,不蓋住符文
   c.fillStyle = g; c.fillRect(0, 0, w, h);
 });
 const portals = [];
 function portal(name, url, radius = 1.6) {
   const g = new THREE.Group(); g.userData.dynamic = true;
-  const glowMat = new THREE.MeshBasicMaterial({ map: runeTex, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending });
+  const glowMat = new THREE.MeshBasicMaterial({ map: runeTex, transparent: true, depthWrite: false });   // 一般混色:加亮混色在淺綠草地上會洗成白的
   const outer = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), glowMat);
-  outer.rotation.x = -Math.PI / 2; outer.position.y = 0.03; g.add(outer);
+  outer.rotation.x = -Math.PI / 2; outer.position.y = 0.1; g.add(outer);
   const inner = new THREE.Mesh(new THREE.PlaneGeometry(radius * 1.1, radius * 1.1), glowMat.clone());
-  inner.rotation.x = -Math.PI / 2; inner.position.y = 0.05; g.add(inner);
+  inner.rotation.x = -Math.PI / 2; inner.position.y = 0.12; g.add(inner);
   const beamMat = new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.8, radius * 0.9, 6, 24, 1, true), beamMat);
   beam.position.y = 3; g.add(beam);
@@ -291,12 +292,19 @@ function portal(name, url, radius = 1.6) {
   const motes = new THREE.Points(ptsGeo, new THREE.PointsMaterial({ color: 0xfff3b8, size: 0.12, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
   g.add(motes);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 48), new THREE.MeshBasicMaterial({ color: 0xfff0a8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08; ring.visible = false; g.add(ring);   // 傳送時往外擴散的光環
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.14; ring.visible = false; g.add(ring);   // 傳送時往外擴散的光環
   const arrowG = new THREE.Group(); arrowG.userData.dynamic = true;
   const arrow = mesh(new THREE.ConeGeometry(0.32, 0.6, 4), mat(0xffd166)); arrow.rotation.x = Math.PI; arrowG.add(arrow);
   arrowG.position.y = 4.2; g.add(arrowG);
   const p = { name, url, radius, group: g, outer, inner, beam, beamMat, motes, ring, arrow: arrowG, hit, hover: 0, ang: 0 };
   hit.userData.target = { kind: "portal", app: name }; portals.push(p);
+  return g;
+}
+// 法術陣底下的石台:淺色石邊 + 深藍石面,金色符文才看得清楚。靜態,烘進島的網格(不加繪製次數)
+function dais(radius = 1.6) {
+  const g = new THREE.Group();
+  g.add(place(mesh(new THREE.CylinderGeometry(radius * 1.16, radius * 1.2, 0.06, 28), mat(0xcfc6b4)), 0, 0.03, 0));
+  g.add(place(mesh(new THREE.CylinderGeometry(radius * 1.04, radius * 1.04, 0.04, 28), mat(0x2f2c5c)), 0, 0.06, 0));
   return g;
 }
 const portalOf = (app) => portals.find((p) => p.name === app);
@@ -364,6 +372,10 @@ function bridge(a, b, width = 1.3, sag = 0.7, { planks = [0xc99b62, 0xb8884f], r
 
 // ---------- 雲 ----------
 const clouds = [];
+// 雲與水花不打光,照面的方向直接上三階顏色(白 → 淡藍):打光的話,底面會被地面的暖色光照成灰土色
+const cloudTones = [0xffffff, 0xeaf4fb, 0xc3dbee].map((c) => new THREE.Color(c)), sunDir = sun.position.clone().normalize();
+const CLOUD = { shadow: false, ink: CLOUD_INK, material: new THREE.MeshBasicMaterial({ vertexColors: true }),
+  tone: (x, y, z) => { const d = x * sunDir.x + y * sunDir.y + z * sunDir.z; return cloudTones[d > 0.35 ? 0 : d > -0.15 ? 1 : 2]; } };
 function cloud(x, y, z, s, seed) {
   const g = new THREE.Group(), r = rng(seed), k = 4 + Math.floor(r() * 3);
   for (let i = 0; i < k; i++) {
@@ -372,7 +384,7 @@ function cloud(x, y, z, s, seed) {
     g.add(place(m, (i - k / 2) * 1.1 + r() * 0.5, r() * 0.5, r() * 0.8 - 0.4));
   }
   g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g);
-  bake(g, { outline: 0.06, shadow: false });
+  bake(g, { ...CLOUD, outline: 0.05 / s });   // 除以縮放:描邊跟著雲一起放大,不除的話大朵雲的框是島的 3 倍粗
   g.userData.speed = 0.25 + (seed % 5) * 0.08; clouds.push(g);
 }
 
@@ -398,18 +410,42 @@ for (let i = 0; i < 18; i++) {
   const a = fr() * Math.PI * 2, d = 2.5 + fr() * 3.8;
   main.add(place(mesh(new THREE.IcosahedronGeometry(0.09, 0), mat([0xff7aa2, 0xffd166, 0xffffff][i % 3])), Math.cos(a) * d, 0.08, Math.sin(a) * d));
 }
-const pond = mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.05, 14), mat(0x8fd6f5)); pond.scale.z = 0.7; main.add(place(pond, 4.2, 0.03, 3.2));
+// 水池 → 小溪 → 瀑布接成一條,都沿著 FLOW 這個方位往外流(島緣在這個方向的半徑約 6.85)
+const WATER = 0x8fd6f5, BANK = 0x86b558, FLOW = 0.69, flowAt = (r, y) => new THREE.Vector3(Math.cos(FLOW) * r, y, Math.sin(FLOW) * r);
+for (const [r, top, color] of [[1.25, 0.02, BANK], [1.1, 0.055, WATER]]) { const m = mesh(new THREE.CylinderGeometry(r, r, 0.05, 14), mat(color)); m.scale.z = 0.7; m.userData.noLine = true; main.add(place(m, 4.2, top - 0.025, 3.2)); }
+for (const [w, to, top, color] of [[1.06, 6.88, 0.015, BANK], [0.8, 6.95, 0.045, WATER]]) {
+  const m = mesh(new THREE.BoxGeometry(w, 0.05, to - 5.6), mat(color)); m.position.copy(flowAt((to + 5.6) / 2, top - 0.025)); m.rotation.y = Math.PI / 2 - FLOW; m.userData.noLine = true; main.add(m);
+}
+// 土路:城門 → 廣場 → 兩座吊橋,看得出路通往哪裡(繞開山丘、樹與水池);寬窄略有變化
+const roadR = rng(61);
+function road(points, n = 22, w = 0.33, y = 0.02) {
+  const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, y, z))), rim = [], v = [];
+  for (let i = 0; i <= n; i++) {
+    const p = curve.getPointAt(i / n), t = curve.getTangentAt(i / n), k = w * (0.85 + roadR() * 0.3);
+    rim.push([p.x + t.z * k, y, p.z - t.x * k], [p.x - t.z * k, y, p.z + t.x * k]);
+  }
+  for (let i = 0; i < n * 2; i += 2) v.push(...rim[i], ...rim[i + 1], ...rim[i + 2], ...rim[i + 1], ...rim[i + 3], ...rim[i + 2]);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
+  const m = mesh(geo, mat(0xeedcb4)); m.userData.noLine = true; return m;
+}
+main.add(road([[0.2, 0.5], [0.35, 1.6]], 4),
+  road([[-0.7, 2.2], [-1.6, 1.0], [-3.4, 0.45], [-5.2, -0.3], [-5.95, -1.2], [-6.0, -2.5]]),
+  road([[1.6, 2.6], [2.9, 1.75], [3.55, 0.5], [4.7, -0.35], [5.7, -1.1], [5.8, -3.1]]));
 // 池上的紅色小拱橋(sag 取負值 = 往上拱)
 main.add(bridge(new THREE.Vector3(3.0, 0.05, 3.3), new THREE.Vector3(5.4, 0.05, 3.1), 0.6, -0.35,
   { planks: [0xc8432e, 0xb33a28], rope: 0xa3301f, railH: 0.32, post: 0x8e2a1d }));
-const fallTex = canvasTex(32, 128, (c, w, h) => {
-  c.fillStyle = "rgba(220,244,255,0.85)"; c.fillRect(0, 0, w, h);
-  c.fillStyle = "rgba(255,255,255,1)"; for (let y = 0; y < h; y += 16) c.fillRect(6 + (y % 32 ? 10 : 0), y, 4, 9);
+const fallTex = canvasTex(64, 256, (c, w, h) => {      // 水紋:長短不一的直條;超出下緣的接回上緣,捲動時沒有接縫
+  c.fillStyle = "rgba(150,217,247,.88)"; c.fillRect(0, 0, w, h);
+  c.strokeStyle = "#fff"; c.lineCap = "round"; const r = rng(17);
+  for (let i = 0; i < 16; i++) { const x = 5 + (i % 8) * 7.7, y = r() * h, l = 24 + r() * 50; c.lineWidth = 2 + r() * 2.5; for (const o of [0, -h]) { c.beginPath(); c.moveTo(x, y + o); c.lineTo(x, y + o + l); c.stroke(); } }
 });
-fallTex.wrapT = THREE.RepeatWrapping; fallTex.repeat.set(1, 3);
-const fall = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 7), new THREE.MeshBasicMaterial({ map: fallTex, transparent: true, depthWrite: false }));
-fall.position.set(5.2, -3.6, 4.55); fall.rotation.y = 0.85; main.add(fall);
-for (let i = 0; i < 4; i++) main.add(place(mesh(new THREE.IcosahedronGeometry(0.6 + i * 0.15, 1), mat(0xffffff)), 5.2 + i * 0.3 - 0.5, -7.3, 4.6 + (i % 2) * 0.4));
+fallTex.wrapT = THREE.RepeatWrapping; fallTex.repeat.set(1, 2);
+const FALL_H = 7.2, fallGeo = new THREE.PlaneGeometry(0.8, FALL_H, 1, 3);
+fallGeo.setAttribute("color", new THREE.Float32BufferAttribute([1, 1, 0.9, 0.35].flatMap((a) => [1, 1, 1, a, 1, 1, 1, a]), 4));   // 往下漸漸變淡
+const fall = new THREE.Mesh(fallGeo, new THREE.MeshBasicMaterial({ map: fallTex, vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+fall.position.copy(flowAt(6.96, 0.045 - FALL_H / 2)); fall.rotation.y = Math.PI / 2 - FLOW; main.add(fall);
+const foam = new THREE.Group(); foam.userData.dynamic = true; main.add(foam);   // 水花:跟雲同一種畫法,不併進島
+for (let i = 0; i < 4; i++) foam.add(place(mesh(new THREE.IcosahedronGeometry(0.6 + i * 0.15, 1), mat(0xffffff)), 4.95 + i * 0.3, -7.3, 4.3 + (i % 2) * 0.4));
 
 // 櫻花瓣:一次畫完(Points);一部分從樹冠落下,一部分從島上方飄過,掉出島外就重新從上面開始
 const petalTex = canvasTex(32, 32, (c) => {
@@ -429,14 +465,14 @@ const petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({ map: petalT
 world.add(petals);
 
 const rev = island(4.2, 23, { grass: 0xa9d973 }); rev.position.copy(SAT.reversi); world.add(rev);
-rev.add(portal("reversi", "https://kaolinwing.com/reversi/about/"));   // 介紹頁(2026-12-16 上線;Checkers 仍連支援頁,介紹頁 12-25 上線後改)
+rev.add(dais(), portal("reversi", "https://kaolinwing.com/reversi/about/"));   // 介紹頁(2026-12-16 上線;Checkers 仍連支援頁,介紹頁 12-25 上線後改)
 rev.add(sign("reversi", "Reversi Pace", 2.1, 1.9));
 rev.add(disc(-0.6, -2.9, 0xfffbf0, 0x2a1d15), disc(-2.6, 0.9, 0x2a1d15, 0xfffbf0), disc(2.0, -1.8, 0x2a1d15, 0xfffbf0, 0.4));
 const stack = disc(2.6, -0.4, 0xfffbf0, 0x2a1d15, 0.4); stack.add(place(disc(0, 0, 0x2a1d15, 0xfffbf0, 0.4), 0, 0.16, 0)); rev.add(stack);
 rev.add(tree(-2.6, -2.0, 0.85, 6), chibi(-0.4, 2.7, 0x6b3e22, 0.4, scroll), chest(-2.3, 2.2, 0.6));
 
 const chk = island(4.2, 37, { grass: 0x9bd065 }); chk.position.copy(SAT.checkers); world.add(chk);
-chk.add(portal("checkers", "https://kaolinwing.com/checkers/"));   // 暫連支援頁:介紹頁 /checkers/about/ 預定 12-25 上線,屆時這裡與 URLS.checkers.about 一起改
+chk.add(dais(), portal("checkers", "https://kaolinwing.com/checkers/"));   // 暫連支援頁:介紹頁 /checkers/about/ 預定 12-25 上線,屆時這裡與 URLS.checkers.about 一起改
 const boardTex = canvasTex(128, 128, (c) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { c.fillStyle = (x + y) % 2 ? "#8a5532" : "#e9c995"; c.fillRect(x * 32, y * 32, 32, 32); } });
 chk.add(place(mesh(new THREE.BoxGeometry(1.7, 0.1, 1.7), mat(0x5a3620)), -2.4, 0.05, 1.2));
 const boardTop = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshToonMaterial({ map: boardTex, gradientMap: ramp }));
@@ -457,6 +493,17 @@ chibis.forEach((c) => bake(c, { outline: 0.03 }));
 portals.forEach((p) => bake(p.arrow, { outline: 0.03 }));
 signs.forEach((s) => { bake(s.group, { outline: 0.03 }); bake(s.sub, { outline: 0.03 }); });
 bake(keep, { outline: 0.04 });
+bake(foam, CLOUD);
+
+// 遠景:幾座淡淡的小浮島,只當背景(沒有立牌、點不到),霧讓它們越遠越白;全部併成一個網格。
+// 前四座對準橫式、直式全景的空處(避開左上標題),後三座給轉到背面時看
+const far = new THREE.Group(); scene.add(far);
+[[34.7, -8.6, -57, 3.6], [-3.8, -10.8, -54.8, 2.3], [-54, -12.2, -21.5, 3.2], [-54, -12.2, 13.8, 2.6], [50, -13, 32, 3.4], [8, -15, 62, 3], [-46, -14, 44, 3.6]].forEach(([x, y, z, r], i) => {
+  const g = island(r, 3 + i * 5, { grass: 0x8fc85f });
+  g.add(hill(r * 0.2, -r * 0.1, r * 0.55, r * 0.6), tree(-r * 0.4, r * 0.3, r * 0.4, i), tree(r * 0.5, r * 0.35, r * 0.32, i + 1)); far.add(place(g, x, y, z));
+});
+const haze = new THREE.Color();
+bake(far, { outline: 0, shadow: false, tone: (x, y, z, c) => haze.copy(c).lerp(scene.fog.color, 0.2) });   // 顏色先摻一點霧色,不會被當成可以去的島
 
 const cr = rng(7);
 for (let i = 0; i < 11; i++) cloud((cr() - 0.5) * 90, -18 - cr() * 4, (cr() - 0.5) * 50 - 10, 1.5 + cr() * 1.4, i + 1);
@@ -698,11 +745,10 @@ addEventListener("pageshow", (e) => { if (e.persisted || warping) { closeDialog(
 
 // ---------- 迴圈 ----------
 const stats = document.getElementById("stats"); if (showStats) stats.classList.add("on");
-let frames = 0, fpsT = last, first = true, firstMs = 0, drawMs = 0, doneMs = 0, viewShift = 0;
+let frames = 0, fpsT = last, first = true, firstMs = 0, drawMs = 0, doneMs = 0, viewShift = 0, floatT = 0;
 function tick(now) {
   if (document.hidden) { running = false; return; }
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  const t = now / 1000, still = reduce.matches;
+  const dt = frameStep(now, last), t = floatT += dt, still = reduce.matches; last = now;
 
   const k = 1 - Math.pow(0.0015, dt);
   cam.r += (goal.r - cam.r) * k; cam.theta += (goal.theta - cam.theta) * k; cam.phi += (goal.phi - cam.phi) * k;
@@ -743,7 +789,7 @@ function tick(now) {
     }
     petalGeo.attributes.position.needsUpdate = true;
     for (const c of clouds) { c.position.x += dt * c.userData.speed; if (c.position.x > 48) c.position.x = -48; }
-    fallTex.offset.y = (fallTex.offset.y - dt * 0.9) % 1;
+    fallTex.offset.y = flowDown(fallTex.offset.y, dt);
   }
   for (const p of portals) if (p !== warpP) p.outer.scale.setScalar(1 + p.hover * 0.06);
   for (const s of signs) {
