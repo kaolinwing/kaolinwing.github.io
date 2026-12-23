@@ -522,7 +522,7 @@ for (let i = 0; i < 11; i++) cloud((cr() - 0.5) * 90, -18 - cr() * 4, (cr() - 0.
 for (let i = 0; i < 4; i++) cloud((cr() - 0.5) * 70, 3 + cr() * 6, -30 - cr() * 14, 1.1 + cr(), i + 40);
 
 // ---------- 鏡頭 ----------
-const target = new THREE.Vector3(0, 0, -2.5), homeTarget = target.clone();
+const target = new THREE.Vector3(0, 0, -2.5), homeTarget = target.clone(), warpAim = target.clone();   // warpAim:傳送時 target 慢慢移過去的位置
 const cam = { r: 44, theta: 0.32, phi: 1.02 }, goal = { ...cam }, home = { ...cam };
 let rMin = 16, rMax = 80, userMoved = false;
 function fitHome() {
@@ -732,7 +732,7 @@ function warp(p, url = p.url) {
   const rc = canvas.getBoundingClientRect();
   flash.style.setProperty("--fx", (rc.left + (tmp.x + 1) / 2 * rc.width) + "px");
   flash.style.setProperty("--fy", (rc.top + (1 - tmp.y) / 2 * rc.height) + "px");
-  target.lerp(new THREE.Vector3().setFromMatrixPosition(p.group.matrixWorld), 0.6);
+  warpAim.copy(target).lerp(tmp.setFromMatrixPosition(p.group.matrixWorld), 0.6);
   goal.r = Math.max(rMin, goal.r * 0.45);
   p.hover = 2; document.body.classList.add("warping"); wake();
   setTimeout(leave, WARP_MS + 150);            // 分頁被藏起來、畫面停了也照樣換頁
@@ -771,6 +771,7 @@ function tick(now) {
 
   const k = 1 - Math.pow(0.0015, dt);
   cam.r += (goal.r - cam.r) * k; cam.theta += (goal.theta - cam.theta) * k; cam.phi += (goal.phi - cam.phi) * k;
+  if (warping) target.lerp(warpAim, k);          // 跟遠近用同一個速度,鏡頭走直線;直接移過去畫面會跳一格
   let settling = Math.abs(goal.r - cam.r) + Math.abs(goal.theta - cam.theta) + Math.abs(goal.phi - cam.phi) > 1e-3;
   applyCamera();
   // 對話框蓋到選中的島時,用 view offset 把畫面往上推(不動使用者的視角;關掉就推回來)
