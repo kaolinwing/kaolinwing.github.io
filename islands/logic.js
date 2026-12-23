@@ -124,3 +124,10 @@ export const flowDown = (offset, dt, speed = 0.9) => (offset + dt * speed) % 1;
 // 一格走多少秒(最多 0.05)。飄動的時間用它累加,不看時鐘:第一格從 0 開始,跟海報同一個位置;
 // 閒置停下或切走分頁再回來,從停住的地方接著飄,不會跳
 export const frameStep = (now, last) => Math.min(0.05, Math.max(0, (now - last) / 1000));
+
+// 著色程式在背景編譯,最多等這麼久(ms)。瀏覽器一直沒回報編好就不等了,照舊直接畫:會卡一下,但不會一直停在首屏圖
+export const COMPILE_WAIT_MS = 4000;
+export function compiledOrTimeout(compiling, ms = COMPILE_WAIT_MS) {
+  let timer;
+  return Promise.race([compiling.then(() => true), new Promise((r) => { timer = setTimeout(r, ms, false); })]).finally(() => clearTimeout(timer));
+}

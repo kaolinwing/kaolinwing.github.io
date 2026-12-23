@@ -140,8 +140,12 @@ footer a{color:var(--accent)}
   <picture>
     <!-- 3D 在「舞台寬/舞台高 < 0.9」時改直式鏡頭;舞台高 = 視窗高 × 0.82,換成視窗比例是 0.9 × 0.82 ≈ 0.738 -->
     <!-- AVIF 是同畫質 JPEG 的三分之一大小;不支援的瀏覽器用 JPEG -->
-    <source media="(max-aspect-ratio: 369/500)" type="image/avif" srcset="poster-portrait.avif">
-    <source media="(max-aspect-ratio: 369/500)" srcset="poster-portrait.jpg">
+    <!-- 直式兩張:長的給沒有工具列或 Android 長螢幕,矮的(-short)給工具列展開的 iPhone Safari(0.55 以上)。
+         比例差太多,換成 3D 時會看到兩個島疊在一起;0.54 附近兩張一樣好,所以在這裡切 -->
+    <source media="(max-aspect-ratio: 27/50)" type="image/avif" srcset="poster-portrait.avif">
+    <source media="(max-aspect-ratio: 27/50)" srcset="poster-portrait.jpg">
+    <source media="(max-aspect-ratio: 369/500)" type="image/avif" srcset="poster-portrait-short.avif">
+    <source media="(max-aspect-ratio: 369/500)" srcset="poster-portrait-short.jpg">
     <source type="image/avif" srcset="poster-landscape.avif">
     <img class="poster" src="poster-landscape.jpg" alt="" width="1600" height="820" decoding="async" fetchpriority="high">
   </picture>

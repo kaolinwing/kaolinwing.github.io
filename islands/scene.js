@@ -2,7 +2,7 @@
 // three.js 0.187.0(npm 官方 tarball,sha512 已比對;放在本站 vendor/,不連第三方)
 // 幾何體全用程式拼出來,不載入模型檔、不用圖片素材。互動判斷在 logic.js(有測試)。
 import * as THREE from "./vendor/three/three.module.js";
-import { isTap, wheelMode, touchAction, dragAxes, keyAction, shouldStop, viewAfterResize, signDetail, tapAction, WARP_MS, warpFx, dialogShift, blockTouch, panTarget, toonRamp, flowDown, frameStep } from "./logic.js";
+import { isTap, wheelMode, touchAction, dragAxes, keyAction, shouldStop, viewAfterResize, signDetail, tapAction, WARP_MS, warpFx, dialogShift, blockTouch, panTarget, toonRamp, flowDown, frameStep, compiledOrTimeout } from "./logic.js";
 
 const T_JS = Math.round(performance.now());   // ?stats 用:程式檔都下載、開始執行的時間(從開頁算,ms)
 const canvas = document.getElementById("gl");
@@ -22,7 +22,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false;            // 陰影圖只在需要時更新(見 tick)
-canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); running = false; fail(); });
+canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); ready = running = false; fail(); });
 canvas.addEventListener("webglcontextrestored", () => location.reload());
 
 const scene = new THREE.Scene();
@@ -44,6 +44,18 @@ const outlineMat = (thickness, ink) => new THREE.ShaderMaterial({
   side: THREE.BackSide,
 });
 
+// 不打光的面(牌面、招牌、符文、光柱、瀑布、雲、點擊範圍)共用同一支著色程式:第一次打開時每多編一支,手機就多等一截。
+// 共用的條件是設定全都一樣:有貼圖(沒有的用 1×1 白)、頂點色帶透明度(沒有的填白)、雙面一次畫完、走透明流程。
+// 新增這類物件一律用 flat();另開材質會多編一支,page.test.mjs 會擋
+const whiteTex = new THREE.DataTexture(new Uint8Array(4).fill(255), 1, 1);
+whiteTex.colorSpace = THREE.SRGBColorSpace; whiteTex.needsUpdate = true;
+const flatMat = (options) => new THREE.MeshBasicMaterial({ map: whiteTex, vertexColors: true, transparent: true, side: THREE.DoubleSide, forceSinglePass: true, ...options });
+const SOLID = -1;                                // 牌面、招牌、雲其實不透明:用 renderOrder 排在光柱、花瓣這些真的透明的前面
+function flat(geo, options, order = 0) {
+  if (!geo.attributes.color) geo.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 4).fill(1), 4));
+  const m = new THREE.Mesh(geo, flatMat(options)); m.renderOrder = order; return m;
+}
+
 // 建構時用的「色票材質」:只記顏色,最後烘成一個網格(一次繪製)
 const pal = new Map();
 function mat(color) {
@@ -57,7 +69,7 @@ function place(o, x, y, z) { o.position.set(x, y, z); return o; }
 function bake(root, { outline = 0.05, shadow = true, ink = INK, material = toonVC, tone = null } = {}) {
   root.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
-  const pos = [], nor = [], col = [], line = [], victims = [];
+  const pos = [], nor = [], col = [], line = [], victims = [], lit = material === toonVC;   // 雲與水花不打光,照 flat() 的條件走
   root.traverse((o) => {
     if (!o.isMesh || !o.material || !o.material.userData || !o.material.userData.palette) return;
     for (let p = o; p && p !== root; p = p.parent) if (p.userData.dynamic) return;
@@ -67,7 +79,7 @@ function bake(root, { outline = 0.05, shadow = true, ink = INK, material = toonV
     const c = o.material.color, P = g.attributes.position, N = g.attributes.normal;
     for (let i = 0; i < P.count; i++) {
       const nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i), q = tone ? tone(nx, ny, nz, c) : c;
-      pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(nx, ny, nz); col.push(q.r, q.g, q.b); line.push(o.userData.noLine ? 0 : 1);
+      pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(nx, ny, nz); col.push(q.r, q.g, q.b); if (!lit) col.push(1); line.push(o.userData.noLine ? 0 : 1);
     }
     victims.push(o);
   });
@@ -76,14 +88,14 @@ function bake(root, { outline = 0.05, shadow = true, ink = INK, material = toonV
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
-  geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  geo.setAttribute("color", new THREE.Float32BufferAttribute(col, lit ? 3 : 4));
   // 描邊用的平滑法線:同一位置的面法線平均,硬邊才不會裂開
   const acc = new Map(), key = (i) => `${pos[i].toFixed(3)},${pos[i + 1].toFixed(3)},${pos[i + 2].toFixed(3)}`;
   for (let i = 0; i < pos.length; i += 3) { const k = key(i), a = acc.get(k) || [0, 0, 0]; a[0] += nor[i]; a[1] += nor[i + 1]; a[2] += nor[i + 2]; acc.set(k, a); }
   const on = new Float32Array(pos.length);
   for (let i = 0; i < pos.length; i += 3) { const a = acc.get(key(i)), l = (Math.hypot(a[0], a[1], a[2]) || 1) / line[i / 3]; on[i] = a[0] / l; on[i + 1] = a[1] / l; on[i + 2] = a[2] / l; }
   geo.setAttribute("oNormal", new THREE.BufferAttribute(on, 3));
-  const m = new THREE.Mesh(geo, material); m.castShadow = shadow; m.receiveShadow = shadow;
+  const m = new THREE.Mesh(geo, material); m.castShadow = shadow; m.receiveShadow = shadow; if (!lit) m.renderOrder = SOLID;
   root.add(m);
   if (outline > 0) root.add(new THREE.Mesh(geo, outlineMat(outline, ink)));
   return m;
@@ -204,12 +216,12 @@ function castle() {
   g.add(place(gable(0.34, 0.9), 0, 5.28, 0.3));                                    // 頂層正面的山牆
   for (const sx of [-0.2, 0.2]) g.add(place(mesh(new THREE.ConeGeometry(0.07, 0.22, 5), mat(GOLD)), sx, 5.52, 0));
   // 招牌(貼圖,不烘)
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.24), new THREE.MeshBasicMaterial({
+  const sign = flat(new THREE.PlaneGeometry(1.2, 0.24), {
     map: canvasTex(256, 52, (c, w, h) => {
       c.fillStyle = "#6b3e22"; c.fillRect(0, 0, w, h);
       c.fillStyle = "#fff6e6"; c.font = "600 30px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle";
       c.fillText("KAOLINWING", w / 2, h / 2 + 2);
-    }) }));
+    }) }, SOLID);
   g.add(place(sign, 0, 1.55, 1.01));
   return g;
 }
@@ -259,7 +271,7 @@ function disc(x, z, topColor, sideColor, r = 0.45) {
 }
 
 // 點擊範圍:看不見(不畫、不佔繪製次數),射線檢測照樣打得到
-const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+const hitArea = (geo) => flat(geo, { visible: false });
 
 // ---------- 法術陣(中性幾何:同心圓、刻度、圓點) ----------
 const runeTex = canvasTex(512, 512, (c, w) => {
@@ -276,27 +288,26 @@ const beamTex = canvasTex(8, 128, (c, w, h) => {
 const portals = [];
 function portal(name, url, radius = 1.6) {
   const g = new THREE.Group(); g.userData.dynamic = true;
-  const glowMat = new THREE.MeshBasicMaterial({ map: runeTex, transparent: true, depthWrite: false });   // 一般混色:加亮混色在淺綠草地上會洗成白的
-  const outer = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), glowMat);
+  const rune = { map: runeTex, depthWrite: false };   // 一般混色:加亮混色在淺綠草地上會洗成白的
+  const outer = flat(new THREE.PlaneGeometry(radius * 2, radius * 2), rune);
   outer.rotation.x = -Math.PI / 2; outer.position.y = 0.1; g.add(outer);
-  const inner = new THREE.Mesh(new THREE.PlaneGeometry(radius * 1.1, radius * 1.1), glowMat.clone());
+  const inner = flat(new THREE.PlaneGeometry(radius * 1.1, radius * 1.1), rune);
   inner.rotation.x = -Math.PI / 2; inner.position.y = 0.12; g.add(inner);
-  const beamMat = new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.8, radius * 0.9, 6, 24, 1, true), beamMat);
+  const beam = flat(new THREE.CylinderGeometry(radius * 0.8, radius * 0.9, 6, 24, 1, true), { map: beamTex, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
   beam.position.y = 3; g.add(beam);
-  const hit = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.05, radius * 1.05, 3.2, 12), hitMat);
+  const hit = hitArea(new THREE.CylinderGeometry(radius * 1.05, radius * 1.05, 3.2, 12));
   hit.position.y = 1.5; g.add(hit);
   const ptsGeo = new THREE.BufferGeometry(), n = 26, pos = new Float32Array(n * 3), r = rng(name.length * 31);
   for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * radius * 0.85; pos.set([Math.cos(a) * d, r() * 4, Math.sin(a) * d], i * 3); }
   ptsGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const motes = new THREE.Points(ptsGeo, new THREE.PointsMaterial({ color: 0xfff3b8, size: 0.12, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const motes = new THREE.Points(ptsGeo, new THREE.PointsMaterial({ map: whiteTex, alphaTest: 0.3, color: 0xfff3b8, size: 0.12, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));   // 白貼圖與 alphaTest 是為了跟花瓣共用著色程式
   g.add(motes);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 48), new THREE.MeshBasicMaterial({ color: 0xfff0a8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  const ring = flat(new THREE.RingGeometry(0.88, 1, 48), { color: 0xfff0a8, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.14; ring.visible = false; g.add(ring);   // 傳送時往外擴散的光環
   const arrowG = new THREE.Group(); arrowG.userData.dynamic = true;
   const arrow = mesh(new THREE.ConeGeometry(0.32, 0.6, 4), mat(0xffd166)); arrow.rotation.x = Math.PI; arrowG.add(arrow);
   arrowG.position.y = 4.2; g.add(arrowG);
-  const p = { name, url, radius, group: g, outer, inner, beam, beamMat, motes, ring, arrow: arrowG, hit, hover: 0, ang: 0 };
+  const p = { name, url, radius, group: g, outer, inner, beam, beamMat: beam.material, motes, ring, arrow: arrowG, hit, hover: 0, ang: 0 };
   hit.userData.target = { kind: "portal", app: name }; portals.push(p);
   return g;
 }
@@ -333,9 +344,9 @@ function sign(app, title, x, z) {
   const hits = [];
   const board = (parent, kind, text, w, h, y, dx, serif) => {
     parent.add(place(mesh(new THREE.BoxGeometry(w, h, 0.12), mat(0x8a5532)), dx, y, 0.18));   // 釘在柱子前面,柱子不穿過字
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.1, h - 0.1), new THREE.MeshBasicMaterial({ map: plankTex(text, serif), color: BOARD_TINT }));
+    const face = flat(new THREE.PlaneGeometry(w - 0.1, h - 0.1), { map: plankTex(text, serif), color: BOARD_TINT }, SOLID);
     parent.add(place(face, dx, y, 0.245));
-    const hit = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, h + 0.14, 0.6), hitMat);   // 比牌子大一圈,手指好點
+    const hit = hitArea(new THREE.BoxGeometry(w + 0.5, h + 0.14, 0.6));   // 比牌子大一圈,手指好點
     hit.userData.target = { kind, app, face }; parent.add(place(hit, dx, y, 0.18)); hits.push(hit);
   };
   board(g, "name", title, 3.0, 0.78, 3.15, 0, true);
@@ -374,7 +385,7 @@ function bridge(a, b, width = 1.3, sag = 0.7, { planks = [0xc99b62, 0xb8884f], r
 const clouds = [];
 // 雲與水花不打光,照面的方向直接上三階顏色(白 → 淡藍):打光的話,底面會被地面的暖色光照成灰土色
 const cloudTones = [0xffffff, 0xeaf4fb, 0xc3dbee].map((c) => new THREE.Color(c)), sunDir = sun.position.clone().normalize();
-const CLOUD = { shadow: false, ink: CLOUD_INK, material: new THREE.MeshBasicMaterial({ vertexColors: true }),
+const CLOUD = { shadow: false, ink: CLOUD_INK, material: flatMat(),
   tone: (x, y, z) => { const d = x * sunDir.x + y * sunDir.y + z * sunDir.z; return cloudTones[d > 0.35 ? 0 : d > -0.15 ? 1 : 2]; } };
 function cloud(x, y, z, s, seed) {
   const g = new THREE.Group(), r = rng(seed), k = 4 + Math.floor(r() * 3);
@@ -442,7 +453,7 @@ const fallTex = canvasTex(64, 256, (c, w, h) => {      // 水紋:長短不一的
 fallTex.wrapT = THREE.RepeatWrapping; fallTex.repeat.set(1, 2);
 const FALL_H = 7.2, fallGeo = new THREE.PlaneGeometry(0.8, FALL_H, 1, 3);
 fallGeo.setAttribute("color", new THREE.Float32BufferAttribute([1, 1, 0.9, 0.35].flatMap((a) => [1, 1, 1, a, 1, 1, 1, a]), 4));   // 往下漸漸變淡
-const fall = new THREE.Mesh(fallGeo, new THREE.MeshBasicMaterial({ map: fallTex, vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+const fall = flat(fallGeo, { map: fallTex, depthWrite: false });
 fall.position.copy(flowAt(6.96, 0.045 - FALL_H / 2)); fall.rotation.y = Math.PI / 2 - FLOW; main.add(fall);
 const foam = new THREE.Group(); foam.userData.dynamic = true; main.add(foam);   // 水花:跟雲同一種畫法,不併進島
 for (let i = 0; i < 4; i++) foam.add(place(mesh(new THREE.IcosahedronGeometry(0.6 + i * 0.15, 1), mat(0xffffff)), 4.95 + i * 0.3, -7.3, 4.3 + (i % 2) * 0.4));
@@ -473,10 +484,11 @@ rev.add(tree(-2.6, -2.0, 0.85, 6), chibi(-0.4, 2.7, 0x6b3e22, 0.4, scroll), ches
 
 const chk = island(4.2, 37, { grass: 0x9bd065 }); chk.position.copy(SAT.checkers); world.add(chk);
 chk.add(dais(), portal("checkers", "https://kaolinwing.com/checkers/"));   // 暫連支援頁:介紹頁 /checkers/about/ 預定 12-25 上線,屆時這裡與 URLS.checkers.about 一起改
-const boardTex = canvasTex(128, 128, (c) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { c.fillStyle = (x + y) % 2 ? "#8a5532" : "#e9c995"; c.fillRect(x * 32, y * 32, 32, 32); } });
 chk.add(place(mesh(new THREE.BoxGeometry(1.7, 0.1, 1.7), mat(0x5a3620)), -2.4, 0.05, 1.2));
-const boardTop = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshToonMaterial({ map: boardTex, gradientMap: ramp }));
-boardTop.rotation.x = -Math.PI / 2; boardTop.receiveShadow = true; chk.add(place(boardTop, -2.4, 0.105, 1.2));
+for (let i = 0; i < 16; i++) {                   // 棋盤 4×4 格
+  const x = i % 4, z = i >> 2, m = mesh(new THREE.PlaneGeometry(0.4, 0.4), mat((x + z) % 2 ? 0x8a5532 : 0xe9c995));
+  m.rotation.x = -Math.PI / 2; m.userData.noLine = true; chk.add(place(m, -3 + x * 0.4, 0.105, 0.6 + z * 0.4));
+}
 chk.add(sign("checkers", "Checkers Pace", 2.1, 1.9));
 const king = disc(0.6, -2.9, 0xa32d1f, 0x7a1f15, 0.38); king.add(place(disc(0, 0, 0xa32d1f, 0x7a1f15, 0.38), 0, 0.16, 0));
 king.add(place(mesh(new THREE.ConeGeometry(0.2, 0.25, 5), mat(0xe0b04c)), 0, 0.45, 0)); chk.add(king);
@@ -547,8 +559,8 @@ function pan(dxPx) {
 function syncTouchAction() { canvas.style.touchAction = touchAction(goal.r, home.r); }
 
 // ---------- 迴圈的啟停 ----------
-let running = false, lastInput = performance.now(), visible = true, shadowTick = 0, last = performance.now();
-function wake() { lastInput = performance.now(); if (!running && visible && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+let ready = false, running = false, lastInput = performance.now(), visible = true, shadowTick = 0, last = performance.now();
+function wake() { lastInput = performance.now(); if (ready && !running && visible && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
 let resizeT;
 new ResizeObserver(() => {
   clearTimeout(resizeT);
@@ -559,7 +571,14 @@ new ResizeObserver(() => {
     syncTouchAction(); wake();
   }, 80);
 }).observe(stage);
-const T_BUILT = Math.round(performance.now());   // ?stats 用:場景建好、準備畫第一張的時間
+const T_BUILT = Math.round(performance.now());   // ?stats 用:場景建好、開始編譯著色程式的時間
+// 著色程式先在背景編,編好才畫第一張:這段時間首屏圖留著、網頁不卡。編到一半 WebGL 失效就不畫,首屏圖與說明才不會被空白的 3D 蓋掉
+let readyText = "";                              // ?stats 用:編好的時間與方式(bg 背景編好、sync 瀏覽器不支援背景編譯、timeout 等太久直接畫)
+compiledOrTimeout(renderer.compileAsync(scene, camera)).then((done) => {
+  if (renderer.getContext().isContextLost()) return;
+  readyText = `${Math.round(performance.now())} ${!done ? "timeout" : renderer.extensions.has("KHR_parallel_shader_compile") ? "bg" : "sync"}`;
+  ready = true; wake();
+});
 new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) wake(); }, { threshold: 0 }).observe(stage);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
 
@@ -747,7 +766,7 @@ addEventListener("pageshow", (e) => { if (e.persisted || warping) { closeDialog(
 const stats = document.getElementById("stats"); if (showStats) stats.classList.add("on");
 let frames = 0, fpsT = last, first = true, firstMs = 0, drawMs = 0, doneMs = 0, viewShift = 0, floatT = 0;
 function tick(now) {
-  if (document.hidden) { running = false; return; }
+  if (!ready || document.hidden) { running = false; return; }
   const dt = frameStep(now, last), t = floatT += dt, still = reduce.matches; last = now;
 
   const k = 1 - Math.pow(0.0015, dt);
@@ -809,14 +828,14 @@ function tick(now) {
   if (shifting) settling = true;
   const r0 = first ? performance.now() : 0;
   renderer.render(scene, camera);
-  if (first) { drawMs = Math.round(performance.now() - r0); doneMs = Math.round(performance.now()); }   // 第一張含編譯著色器,最慢
+  if (first) { drawMs = Math.round(performance.now() - r0); doneMs = Math.round(performance.now()); }   // 第一張還要編陰影那一支、建立繪製狀態,比後面的慢
   if (first) { first = false; firstMs = Math.round(now); stage.classList.remove("fail"); stage.classList.add("live"); }   // 慢慢載完也要清掉「失敗」狀態,操作鈕才會回來
 
   frames++;
   if (showStats && now - fpsT > 500) {
     const i = renderer.info.render;
     const heap = performance.memory ? ` · heap ${Math.round(performance.memory.usedJSHeapSize / 1048576)}MB` : "";
-    stats.textContent = `fps ${Math.round(frames * 1000 / (now - fpsT))} · calls ${i.calls} · tris ${i.triangles} · geo ${renderer.info.memory.geometries} · tex ${renderer.info.memory.textures} · js ${T_JS} · built ${T_BUILT} · draw1 ${drawMs} · done ${doneMs} · first ${firstMs}ms · dpr ${renderer.getPixelRatio()}${heap}`;
+    stats.textContent = `fps ${Math.round(frames * 1000 / (now - fpsT))} · calls ${i.calls} · tris ${i.triangles} · geo ${renderer.info.memory.geometries} · tex ${renderer.info.memory.textures} · js ${T_JS} · built ${T_BUILT} · ready ${readyText} · draw1 ${drawMs} · done ${doneMs} · first ${firstMs}ms · dpr ${renderer.getPixelRatio()}${heap}`;
     frames = 0; fpsT = now;
   }
   if (shouldStop({ now, lastInput, warping, visible, settling }) || (still && !settling && !warping)) { running = false; return; }
