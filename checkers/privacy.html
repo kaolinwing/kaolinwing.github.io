@@ -8,269 +8,606 @@
   :root { --ink:#0e1014; --panel:#171b21; --bone:#f2ede3; --muted:#9aa0a8; --clay:#ca6547; --line:#2a2f37; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--ink); color:var(--bone);
-         font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang TC","Hiragino Sans",sans-serif; }
+         font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Thonburi",sans-serif; }
   main { max-width:720px; margin:0 auto; padding:40px 22px 80px; }
   h1 { font-size:1.6em; margin:0 0 4px; }
   h1 small { display:block; font-size:.55em; color:var(--muted); font-weight:400; }
   h2 { color:var(--clay); font-size:1.1em; margin:2em 0 .5em; }
+  h3 { font-size:1em; margin:1.8em 0 .4em; color:var(--bone); }
   p, li { color:#d8d3c8; }
-  .nav { display:flex; gap:14px; margin:18px 0 6px; font-size:.95em; flex-wrap:wrap; }
-  .nav a { color:var(--clay); text-decoration:none; border:1px solid var(--line);
-           padding:6px 14px; border-radius:999px; }
+  .nav { display:flex; flex-wrap:wrap; gap:10px 14px; margin:18px 0 6px; font-size:.95em; }
+  .nav a { color:var(--clay); text-decoration:none; border:1px solid var(--line); padding:6px 14px; border-radius:999px; }
   a { color:var(--clay); word-break:break-all; }
   hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
   ul { padding-left:1.2em; }
+  code { font-size:.9em; }
   .updated { color:var(--muted); font-size:.9em; }
-  .note { background:var(--panel); border:1px solid var(--line); border-radius:12px;
-          padding:14px 18px; margin:18px 0; font-size:.92em; color:var(--muted); }
+  .summary { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:4px 18px; }
+  .note { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:4px 18px; margin:18px 0; font-size:.92em; }
+  .note p { color:var(--muted); }
 </style>
 </head>
 <body>
 <main>
 <h1>Checkers Pace<small>Privacy Policy · 隱私權政策</small></h1>
-<nav class="nav"><a href="#en">English</a><a href="#zh">繁體中文</a><a href="#th">ไทย</a><a href="index.html">Support · 支援</a></nav>
+<nav class="nav"><a href="#en">English</a><a href="#zh">繁體中文</a><a href="#th">ไทย</a><a href="#ko">한국어</a><a href="#fr">Français</a><a href="#ja">日本語</a><a href="#pt">Português</a><a href="index.html">Support · 支援</a></nav>
 
-<section id="en">
-<p class="updated">Last updated: 5 October 2026 · Applies to version 1.0</p>
-<p>Checkers Pace (“the App”) is developed and maintained by Chien-Ting Liao (“we”, “us”). This policy explains how the App handles your data.</p>
-
-<h2>1. What we do not collect</h2>
-<p>The App requires no registration and no account. We do not obtain your Apple ID, name, email address or phone number.</p>
-<p>The App contains no analytics and does no tracking of its own. Its only third-party component is the Google Mobile Ads SDK, which shows the ads described in section 4. Apart from advertising, the only network traffic the App generates is the synchronisation of your own game records to your own iCloud account, described in section 3.</p>
-<p>We operate no servers and have no back-office system capable of reading your data.</p>
-
-<h2>2. Data stored on your device</h2>
+<section id="en" lang="en">
+<p class="updated">Last updated: 24 December 2026 · Applies to version 1.1 and later</p>
+<p>Checkers Pace (“the App”) is developed and maintained by Chien-Ting Liao, an individual developer based in Taiwan (“we”, “us”). This policy explains what data is involved when you use the App, who handles it, and the choices you have. The English version is the original; the other languages are translations for convenience, and the English version prevails if they differ.</p>
+<div class="summary">
+<p><strong>In short</strong></p>
+<ul>
+<li>No account, no sign-in. The App itself does not send your data to us.</li>
+<li>Your game records stay on your device and, if you use iCloud, in your own iCloud — we can’t see them.</li>
+<li>No ads and no tracking.</li>
+<li>If you email us, we use your message only to reply.</li>
+<li>Questions or requests: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
+</ul>
+</div>
+<h2>1. Who is responsible</h2>
+<p>The App is provided by Chien-Ting Liao, an individual developer in Taiwan, who is responsible for how the App handles personal data and also acts as its privacy officer — including as Data Protection Officer under Singapore’s PDPA, Privacy Officer under New Zealand’s Privacy Act, the person in charge of the protection of personal information under Québec law, the chief privacy officer (개인정보 보호책임자) under Korea’s PIPA, and Data Protection Officer under the Philippines’ Data Privacy Act. The contact address below is also our channel for data subjects under Brazil’s LGPD. Contact: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>. A postal address is available on request by email.</p>
+<h2>2. What the App does not collect</h2>
+<p>The App requires no registration and no account. It does not obtain your Apple ID, name, email address or phone number, and it does not ask for access to your contacts, photos, location, camera, microphone or health data. We operate no servers; the App itself sends nothing to us. If you have opted in to sharing with app developers in iOS Settings, Apple may provide us with aggregated App Store analytics and crash reports that do not identify you.</p>
+<h2>3. Data stored on your device</h2>
 <p>The App stores the following on your device to provide gameplay features:</p>
 <ul>
-<li>Game records: rule set (English or Brazilian), difficulty, the colour you played, result, tier, elapsed time, score, final piece and king counts, number of moves, undo and retry counts, handicap, the move transcript and how long you took over each move</li>
-<li>Daily Challenge: the date of each day you played</li>
-<li>Puzzle progress: which puzzles you solved, when, and how many attempts you needed</li>
-<li>Saved game: a single game in progress, so you can resume it</li>
-<li>Preferences: interface language, sound and tick toggles, two-step confirmation, whether to remember your last choice, and your best Rush result</li>
+<li>Game records: rule set (English, Brazilian, Thai, Turkish, Filipino or Russian), difficulty, the colour you played, handicap, result, tier, score, time used (and time the App spent in the background), final piece and king counts, number of moves, undo and retry counts, whether the game was resumed, the moves played and how long you took over each move, and when the game started and ended; for a Daily Challenge game, the date of that challenge</li>
+<li>Technical information saved with each game record: App version, computer-opponent version and device model</li>
+<li>Tamper-detection information saved with each game record, and a tamper-detection key (§4)</li>
+<li>Endgame Puzzles and Traps progress: which puzzles you solved, when, and how many attempts you needed</li>
+<li>Your Puzzle Rush best result</li>
+<li>An unfinished game, saved so you can resume it, and, separately, an unfinished Pace Duel (rule set, moves, each player’s time and undo count, and when it started)</li>
+<li>Preferences: interface language; sound, music, tick and haptics switches; two-step confirmation; whether to remember your last game setup, and that setup (difficulty, colour, handicap and rule set); whether the Daily Challenge starts at your top level; whether you have seen the tutorial; the Daily reminder switch; when you last opened the App, used to stop the reminder after three days without opening it; and information used to decide when the App Store rating prompt and the occasional tips screen after a game appear</li>
 </ul>
-<p>All of it is stored on your device. Game records and puzzle progress are also mirrored to your own iCloud (section 3); the saved game in progress and your preferences are not. You can clear every record at any time from <strong>Me ▸ Statistics ▸ Clear all records</strong> — this also removes them from your other devices — or delete the App.</p>
+<p>This data is stored on your device, and we cannot see it. If iCloud sync is on, game records, Endgame Puzzles and Traps progress, and the Puzzle Rush best result are also kept in your own iCloud (§4); preferences, the unfinished game and the unfinished Pace Duel are not synced. You can clear all game records at any time from Me ▸ Statistics ▸ Clear (if iCloud sync is on, this also removes them from your other devices); your rank, unlocked levels and the achievements based on games are worked out from these records, so they reset too, while Endgame Puzzles and Traps progress, the Puzzle Rush best result and any unfinished game are kept. Deleting the App removes what is stored on this device, except the tamper-detection key, which may remain in the iOS Keychain; it does not remove your iCloud data (§4).</p>
 <p>If you have iOS device backup switched on, your own backup may include this data. That backup is held in your Apple Account and managed by Apple; we cannot read it.</p>
-
-<h2>3. iCloud sync</h2>
-<p>If you are signed in to iCloud and have allowed the App to use it, your game records and puzzle progress sync to your own private iCloud database so that they survive a device change or reinstall. Sync is on by default.</p>
-<p>This data lives in your own iCloud storage, protected by your Apple Account. We cannot read it, modify it, or delete it. It counts against your iCloud storage, not ours.</p>
-<p>You can turn off iCloud access for the App at any time in iOS Settings; the App then keeps working with the records on that device only. There is no separate switch inside the App, so there is never a conflict between two settings.</p>
-
-<h2>4. Advertising and tracking</h2>
-<p>The App is free and displays advertising supplied by Google AdMob: a banner during games on larger screens, an occasional full-screen ad when you return to the home screen, and optional rewarded ads you can choose to watch for an extra undo or retry.</p>
-<p>Google and its partners may collect the following to serve and measure ads:</p>
+<p><strong>Daily reminder.</strong> If you turn on the Daily reminder (Me ▸ Settings), the App asks iOS for permission to show notifications and schedules a notification on this device only. The time is worked out on the device from your game records, including records synced through your own iCloud; nothing is sent to us or to any server. You can turn it off in the App’s Settings or in iOS Settings at any time.</p>
+<p><strong>Data left by earlier versions.</strong> Version 1.0 of the App showed ads from Google AdMob. From version 1.1 the App contains no advertising software, and each time it starts it deletes data that the earlier advertising software may have left in the App’s own storage on your device (its preferences, files, caches and cookies). This does not touch your game data, the tamper-detection key or the App’s own preferences.</p>
+<h2>4. iCloud sync</h2>
+<p>If you are signed in to iCloud and have allowed the App to use it, your game records and your Endgame Puzzles and Traps progress sync to your own private iCloud database, and your Puzzle Rush best result to your own iCloud key-value storage, so that they survive a device change or reinstall. Sync is on by default. A randomly generated key, used only to detect tampering with your records, is stored in the iOS Keychain; whether it syncs between your devices follows your iCloud Keychain setting. It contains no personal information.</p>
+<p>This data lives in your own iCloud storage, protected by your Apple Account. We cannot read it, modify it, or delete it.</p>
+<p>Deleting the App does not remove this iCloud data. To delete it, go to Settings › [your name] › iCloud › Manage Storage, choose Checkers Pace and delete its data (wording may vary between iOS versions). The App currently has no option to delete the Puzzle Rush best result or the tamper-detection key; even after the steps above, the best result may remain in your iCloud and the key in the iOS Keychain. Neither contains personal information.</p>
+<p>You can turn off iCloud access for the App at any time in iOS Settings to stop syncing. The game records and puzzle progress synced through iCloud are then removed from that device; they stay in your iCloud and come back if you turn iCloud access for the App back on. The App keeps working in the meantime. This does not affect the tamper-detection key, which follows your iCloud Keychain setting.</p>
+<h2>5. No advertising or tracking</h2>
+<p>The App shows no ads and contains no third-party advertising, analytics or tracking software. It does not track you across other companies’ apps or websites, does not use your device’s advertising identifier, and never asks for permission to track you.</p>
+<p>The short checkers tips and the invitation to rate the App shown in the App are part of the App itself: they are not loaded from the internet. The “Write a Review on the App Store” link in Settings opens the App’s page in the App Store; the App Store rating prompt is shown by iOS, and any rating or review you submit is handled by Apple.</p>
+<h2>6. Emails you send us</h2>
+<p>If you contact us, we receive your email address, any name you include and the content of your message. We use them only to reply and to handle your request (including privacy requests), and we share them with no one except our email providers (the domain’s email-forwarding service and Google’s Gmail, which store messages on servers including in the United States). Messages are kept only in a password-protected email account and are not copied elsewhere. We delete support emails within two years after your matter is closed, unless we need them longer to deal with a legal claim. We only use third-party services that protect your data at least to the standard described in this policy. Contacting us is optional: if you don’t, you can still use every feature of the App; we just won’t be able to reply to you.</p>
+<h2>7. Legal bases (where the law requires one)</h2>
 <ul>
-<li>Advertising identifier (only if you allow tracking)</li>
-<li>Device information (model, OS version, language, approximate region)</li>
-<li>Ad interaction data (impressions, clicks)</li>
-<li>Diagnostic data (crashes and performance of the advertising SDK)</li>
+<li>Replying to your emails: your request, and our legitimate interest in responding.</li>
+<li>Game data on your device and in your iCloud: not collected by us; it is kept on your side to provide the App’s features.</li>
 </ul>
-<p>This data is handled by Google under its own privacy policy. We cannot access it.<br>
-Google Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a><br>
-How Google uses data from sites or apps that use its services: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
-<p><strong>App Tracking Transparency.</strong> Shortly after the home screen first appears, and before any ad is requested, the App asks for tracking permission as required by Apple. If you decline, the App works exactly the same; you will simply see non-personalised ads. You can change this at any time in Settings › Privacy &amp; Security › Tracking.</p>
-<p><strong>United Kingdom.</strong> If your device region or App Store country is the United Kingdom, you are always shown non-personalised ads, whatever you choose above.</p>
-
-<h2>5. What we do not do</h2>
+<h2>8. International transfers</h2>
+<p>We are based in Taiwan. Support emails are stored by our email providers in the United States and other countries or regions. If you use iCloud, your game data is stored by Apple in your own iCloud storage, which may be outside your country or region; we do not receive it. These countries or regions may have data protection rules different from yours. Keeping your message with our email providers is necessary to answer your request; we do not pass it on anywhere else.</p>
+<h2>9. What we do not do</h2>
 <ul>
-<li>We do not sell your data</li>
-<li>We do not use data for anything other than advertising</li>
-<li>We do not build user profiles, in this App or across apps</li>
-<li>We do not access your contacts, photos, location, health data, microphone or camera</li>
-<li>We do not embed any third-party library other than the Google Mobile Ads SDK</li>
+<li>We do not sell your personal data, and we do not share it for advertising.</li>
+<li>We do not build user profiles.</li>
+<li>Do Not Track: the App does not track you (§5). It is not a web browser and does not receive “Do Not Track” signals, so it works the same either way.</li>
 </ul>
-
-<h2>6. Children</h2>
-<p>The App is rated 4+ and contains no unsuitable material. We collect no personal data, and ads are limited to content suitable for a general audience. It is not enrolled in the App Store Kids Category. If you are a parent with questions about how the App handles data, please contact us at the address below.</p>
-
-<h2>7. Your rights</h2>
-<p>Because we hold none of your data, you retain full control of what is stored on your device:</p>
+<h2>10. Children</h2>
+<p>The App is for a general audience: its content suits all ages, but it is not directed at children under 13 (or under the age set by local law, such as 14 in Korea) and is not in the App Store Kids category. We do not knowingly collect personal data from children. If you are a parent or guardian and believe your child has sent us personal data (for example by email), contact us and we will delete it.</p>
+<p>For parents: the App has no chat or other contact between players, no ads, no purchases and no account, and it sends no notifications unless the Daily reminder is turned on. Its age rating for your country or region is shown on its App Store page, and you can use Screen Time in iOS to set time limits for it. To report any concern about the App’s safety for children, email <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>.</p>
+<p>If Apple’s system indicates that the law where you live requires it, the App asks the system for your age range (under 13, 13–15, 16–17, or 18 and over) — not your date of birth. It asks at most once each time the App starts, only on the App’s Home tab and never during a game; iOS handles the request and may ask whether you want to share. The result is used only on your device, for the age verification the law requires; it is not stored, synced or sent anywhere, and the App works the same whatever the result.</p>
+<h2>11. Your rights</h2>
+<p>Depending on where you live, you may have the right to access, correct or delete your personal data, to restrict or object to its processing, to data portability, and to withdraw consent.</p>
 <ul>
-<li>Access: everything is visible inside the App</li>
-<li>Deletion: clear all records from the Statistics screen, or delete the App</li>
-<li>Stop syncing: turn off iCloud access for the App in iOS Settings</li>
-<li>Portability: there is nothing held by us to transfer</li>
+<li>Your game data: you control it directly — view your game records and progress in the App; clear game records from the Statistics screen, delete the App, or delete iCloud data in iOS Settings (§4); stop syncing by turning off iCloud access for the App (§4).</li>
+<li>Emails you sent us: ask us at <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>.</li>
 </ul>
-<p>Data collected for advertising is held by Google; you can exercise your rights over it through Google (links in section 4) and stop ad tracking at any time in iOS Settings.</p>
-<p><strong>Brazil and Thailand.</strong> Under Brazil’s General Data Protection Law (LGPD) and Thailand’s Personal Data Protection Act (PDPA) you may access, correct, delete or port your personal data and withdraw consent. Because we hold none of your data, these rights are exercised through the controls above for data on your device and in your iCloud, and through Google for advertising data; withdrawing tracking permission in iOS Settings takes effect immediately.</p>
-<p>If you are located in Brazil, Thailand, the EU, the UK, or another region granting data subject rights and still need assistance, please contact us.</p>
-
-<h2>8. Data retention</h2>
-<p>Data on your device and in your iCloud is retained until you delete it. We retain nothing, because we receive nothing.</p>
-
-<h2>9. Changes to this policy</h2>
-<p>If this policy changes, we will update this page and revise the “last updated” date. Material changes will also be announced inside the App.</p>
-
-<h2>10. Contact</h2>
-<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></p>
-
+<p>We reply within 30 days; where the law allows, we may extend this by up to 30 more days and will tell you why. Where local law sets a shorter period, we follow it: for example, in Hong Kong, a data access request under the Personal Data (Privacy) Ordinance is answered within 40 days of receipt, even with an extension; in Malaysia, under the Personal Data Protection Act 2010, within 21 days, or within 14 more days if we tell you in writing before then why we need longer; in Brazil, a request to confirm or access your data is answered in full within 15 days. These examples are not a complete statement of local rules and do not limit any rights you have under the law where you live. We may need to confirm your identity. In Brazil, your rights under the LGPD also include confirmation that we process your data, anonymisation, blocking or deletion of unnecessary data, information about whom we share it with, and information about the possibility of not giving consent and its consequences (contacting us is optional — §6). If you are unhappy with how we handled your data, you can complain to us first at <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>; we acknowledge complaints within 30 days. You may also complain to the data protection authority where you live — for example, the Office of the Privacy Commissioner for Personal Data in Hong Kong, the Personal Data Protection Commissioner in Malaysia, the Information Commission (ICO) in the United Kingdom, the National Privacy Commission in the Philippines, or the Agência Nacional de Proteção de Dados (ANPD) in Brazil.</p>
+<h2>12. Data retention</h2>
+<ul>
+<li>On your device and in your iCloud: until you delete it (§3–§4). The Puzzle Rush best result in iCloud and the tamper-detection key may remain indefinitely, as the App cannot delete them (§4).</li>
+<li>Support emails: deleted within two years after your matter is closed (§6).</li>
+</ul>
+<h2>13. Changes to this policy</h2>
+<p>If this policy changes, we will update this page and revise the “last updated” date. Material changes will also be noted in the release notes of the next App update.</p>
+<h2>14. Contact</h2>
+<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> (postal address available on request)</p>
 <div class="note">
-<p><strong>Technical note.</strong> The App’s privacy manifest (PrivacyInfo.xcprivacy) declares one required-reason API only: user defaults (CA92.1), used to store your preferences. Tracking is declared as false and no tracking domains are listed, because the App itself makes no network requests; the Google Mobile Ads SDK ships with its own privacy manifest declaring the data it collects, and the App Store privacy label combines both. Sync uses Apple’s CloudKit through SwiftData, writing only to your private database; the App uses Apple’s Network framework solely to observe whether the device is online, so that the Settings screen shows an honest sync status and ad buttons are disabled while offline.</p>
+<p><strong>Technical note.</strong> The App’s privacy manifest (PrivacyInfo.xcprivacy) declares one required-reason API only: user defaults (CA92.1), used to store your preferences. It declares no tracking, no tracking domains and no collected data types, because the App itself makes no network requests to us or to any third party. Sync uses Apple’s CloudKit through SwiftData, writing only to your private database, and iCloud key-value storage for the Puzzle Rush best result. The App uses Apple’s Network framework solely to check whether the device is online, so that the Settings screen can show the sync status.</p>
 </div>
 </section>
 
 <hr>
 
-<section id="zh">
-<p class="updated">最後更新:2026 年 10 月 5 日 · 適用版本 1.0</p>
-<p>跳棋 Pace(以下稱「本 App」)由 Chien-Ting Liao(以下稱「我們」)開發與維護。本政策說明本 App 如何處理你的資料。</p>
-
-<h2>一、我們不蒐集的資料</h2>
-<p>本 App 不要求註冊、不需要帳號,也不會取得你的 Apple ID、姓名、電子郵件地址或電話號碼。</p>
-<p>本 App 不含任何分析工具,自身也不做任何追蹤。唯一的第三方元件是 Google 行動廣告 SDK,用於顯示第四節所述的廣告。除廣告之外,本 App 唯一產生的網路流量,是把你自己的對局紀錄同步到你自己的 iCloud 帳號,見第三節。</p>
-<p>我們沒有伺服器,也沒有任何可以讀取你資料的後台系統。</p>
-
-<h2>二、儲存在你裝置上的資料</h2>
+<section id="zh" lang="zh-Hant">
+<p class="updated">最後更新:2026 年 12 月 24 日 · 適用版本 1.1 起</p>
+<p>西洋跳棋 Pace(以下稱「本 App」)由住在台灣的個人開發者 Chien-Ting Liao(以下稱「我們」)開發與維護。本政策說明使用本 App 時涉及哪些資料、由誰處理,以及你有哪些選擇。本政策以英文版為原文,其他語言版本為方便閱讀而提供,內容不一致時以英文版為準。</p>
+<div class="summary">
+<p><strong>重點摘要</strong></p>
+<ul>
+<li>不需要帳號,也不用登入。本 App 本身不會把你的資料傳給我們。</li>
+<li>你的對局紀錄存在你的裝置上;若使用 iCloud,則存在你自己的 iCloud —— 我們看不到。</li>
+<li>沒有廣告,也沒有追蹤。</li>
+<li>你寫信給我們時,我們只會用你的來信回覆你。</li>
+<li>有問題或要提出請求:<a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
+</ul>
+</div>
+<h2>一、誰負責</h2>
+<p>本 App 由住在台灣的個人開發者 Chien-Ting Liao 提供,負責本 App 的個人資料處理,並擔任隱私負責人,包括新加坡個人資料保護法的資料保護長、紐西蘭隱私法的 Privacy Officer、魁北克法律的個人資料保護負責人、韓國個人資訊保護法的個人資訊保護負責人(개인정보 보호책임자),以及菲律賓資料隱私法的資料保護長。下方的聯絡信箱也是我們依巴西個人資料保護法(LGPD)與當事人溝通的管道。聯絡方式:<a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>;需要郵寄地址時,請來信索取。</p>
+<h2>二、本 App 不蒐集的資料</h2>
+<p>本 App 不要求註冊、不需要帳號,不會取得你的 Apple ID、姓名、電子郵件地址或電話號碼,也不會要求存取你的通訊錄、相片、位置、相機、麥克風或健康資料。我們沒有伺服器;本 App 本身不會傳送任何資料給我們。若你在 iOS 設定中選擇與 App 開發者分享,Apple 可能提供我們不會識別出你的 App Store 彙總分析與當機報告。</p>
+<h2>三、儲存在你裝置上的資料</h2>
 <p>本 App 會在你的裝置上儲存下列資料,用於提供遊戲功能:</p>
 <ul>
-<li>對局紀錄:規則(英式或巴西式)、難度、你執的顏色、勝負、分段等級、用時、得分、終局子數與王數、手數、悔棋與重來次數、讓子設定、棋譜,以及你每一手花費的時間</li>
-<li>今日挑戰:你挑戰過的日期</li>
-<li>解謎進度:已解開的題號、完成時間與嘗試次數</li>
-<li>續局存檔:一局進行中的棋局,供你之後接續</li>
-<li>偏好設定:介面語言、音效與提示音開關、二段確認、是否記住上次的選擇、Rush 最佳成績</li>
+<li>對局紀錄:規則(英式、巴西式、泰式、土耳其式、菲式或俄式)、難度、你執的顏色、讓子、勝負、等級、分數、用時(以及 App 在背景的時間)、終局的棋子數與王數、手數、悔棋與重來次數、是否為續局、棋譜與每手用時,以及開局與結束的時間;今日挑戰的對局另記該題的日期</li>
+<li>每筆對局紀錄附帶的技術資訊:App 版本、電腦對手版本與裝置機型</li>
+<li>每筆對局紀錄附帶的防竄改資訊,以及一把防竄改金鑰(第四節)</li>
+<li>殘局解謎與陷阱局進度:解開了哪些題、解開的時間與嘗試次數</li>
+<li>限時連解的最佳紀錄</li>
+<li>一局未完成的對局(讓你之後接著下),以及另外存放的一局未完成的 Pace 對決(規則、棋譜、雙方用時與悔棋次數、開局時間)</li>
+<li>偏好設定:介面語言;音效、音樂、讀秒聲與觸覺開關;二段確認;是否記住上次的開局設定,以及那組設定(難度、顏色、讓子與規則);今日挑戰是否直接用最高難度;是否看過教學;每日提醒開關;最後一次打開本 App 的時間,用來在連續 3 天沒打開時停止提醒;以及決定 App Store 評分邀請與對局後偶爾出現的小知識畫面何時出現的資訊</li>
 </ul>
-<p>這些資料都存放在你的裝置上。對局紀錄與解謎進度另會鏡射到你自己的 iCloud(第三節);進行中的續局存檔與偏好設定則不會。你可以隨時在<strong>「我 ▸ 戰績統計 ▸ 清除全部紀錄」</strong>清除,這也會一併移除其他裝置上的紀錄;或直接刪除本 App。</p>
-<p>若你開啟了 iOS 的裝置備份,你自己的備份可能包含這些資料。該備份存放在你的 Apple 帳號中、由 Apple 管理,我們無法讀取。</p>
-
-<h2>三、iCloud 同步</h2>
-<p>若你已登入 iCloud 並允許本 App 使用,對局紀錄與解謎進度會同步到你個人的 iCloud 私有資料庫,讓你在更換裝置或重新安裝後能取回。同步預設開啟。</p>
-<p>這份資料儲存在你自己的 iCloud 空間,受你的 Apple 帳號保護。我們無法讀取、無法修改、也無法刪除其中的內容;它佔用的是你的 iCloud 空間,不是我們的。</p>
-<p>你可以隨時在 iOS 系統設定中關閉本 App 的 iCloud 存取權限,本 App 會改以該裝置上的紀錄繼續運作。App 內不另設開關,兩套開關就不會互相矛盾。</p>
-
-<h2>四、廣告與追蹤</h2>
-<p>本 App 免費提供,並顯示由 Google AdMob 提供的廣告:較大螢幕的對局畫面下方有橫幅、回到主頁時偶爾出現全螢幕廣告,以及你可自行選擇觀看、以換取額外悔棋或重來的獎勵廣告。</p>
-<p>Google 及其合作夥伴可能會蒐集下列資料用於投放與衡量廣告成效:</p>
+<p>這些資料存在你的裝置上,我們看不到。開啟 iCloud 同步時,對局紀錄、殘局解謎與陷阱局進度,以及限時連解最佳紀錄也會存在你自己的 iCloud(第四節);偏好設定、未完成的對局與未完成的 Pace 對決不會同步。你可以隨時在「我 ▸ 戰績統計 ▸ 清除」清除所有對局紀錄(開啟 iCloud 同步時,其他裝置上的也會一併清除);段位、已解鎖的難度與依對局計算的成就都由這些紀錄算出,也會跟著歸零,殘局解謎與陷阱局進度、限時連解最佳紀錄與未完成的對局則會保留。刪除本 App 會移除這台裝置上的資料,但防竄改金鑰可能留在 iOS 鑰匙圈;刪除 App 不會刪除你在 iCloud 的資料(第四節)。</p>
+<p>若你開啟了 iOS 裝置備份,你自己的備份可能包含這些資料。備份存放在你的 Apple 帳號中、由 Apple 管理,我們無法讀取。</p>
+<p><strong>每日提醒。</strong> 若你開啟每日提醒(我 ▸ 設定),本 App 會向 iOS 請求顯示通知的權限,並只在這台裝置上排定通知。提醒時間由這台裝置依你的對局紀錄(含經你自己的 iCloud 同步來的紀錄)推算,不會傳送給我們或任何伺服器。你可以隨時在本 App 的設定或 iOS 設定中關閉。</p>
+<p><strong>舊版留下的資料。</strong> 本 App 1.0 版曾顯示 Google AdMob 廣告。1.1 版起本 App 不含任何廣告軟體,且每次啟動時會刪除舊版廣告軟體可能留在本 App 裝置儲存空間裡的資料(其偏好設定、檔案、快取與 Cookie)。這不會動到你的對局資料、防竄改金鑰或本 App 自己的偏好設定。</p>
+<h2>四、iCloud 同步</h2>
+<p>若你已登入 iCloud 並允許本 App 使用,你的對局紀錄,以及殘局解謎與陷阱局進度會同步到你自己的 iCloud 私人資料庫,限時連解最佳紀錄則同步到你自己的 iCloud 鍵值儲存,換裝置或重新安裝後仍會保留。同步預設開啟。一把隨機產生、只用來偵測紀錄是否遭竄改的金鑰存在 iOS 鑰匙圈;它是否在你的裝置之間同步,取決於你的 iCloud 鑰匙圈設定。金鑰不含任何個人資料。</p>
+<p>這些資料存在你自己的 iCloud 空間,受你的 Apple 帳號保護。我們無法讀取、修改或刪除。</p>
+<p>刪除本 App 不會刪除這些 iCloud 資料。要刪除時,請到「設定 › [你的名字] › iCloud › 管理儲存空間」,選擇跳棋 Pace 並刪除其資料(各 iOS 版本的用詞可能不同)。本 App 目前沒有刪除限時連解最佳紀錄與防竄改金鑰的選項;即使做完上述步驟,最佳紀錄仍可能留在你的 iCloud、金鑰仍可能留在 iOS 鑰匙圈。兩者都不含個人資料。</p>
+<p>你可以隨時在 iOS 設定中關閉本 App 的 iCloud 存取以停止同步。關閉後,透過 iCloud 同步的對局紀錄與解謎進度會從這台裝置上移除;它們仍保留在你的 iCloud,重新開啟本 App 的 iCloud 存取後就會回來。這段期間本 App 照常運作。這不影響防竄改金鑰,它依你的 iCloud 鑰匙圈設定。</p>
+<h2>五、無廣告、無追蹤</h2>
+<p>本 App 不顯示廣告,也不含任何第三方廣告、分析或追蹤軟體;不會在其他公司的 App 或網站之間追蹤你,不使用裝置的廣告識別碼,也從不請求追蹤你的權限。</p>
+<p>App 內的西洋跳棋小知識與評分邀請文字是本 App 的一部分,不是從網路載入的。設定中的「在 App Store 寫評論」會開啟本 App 在 App Store 的頁面;App Store 評分邀請由 iOS 顯示,你送出的評分或評論由 Apple 處理。</p>
+<h2>六、你寄給我們的電子郵件</h2>
+<p>你來信時,我們會收到你的電子郵件地址、你在信中留下的名字與來信內容。我們只用來回覆與處理你的請求(包括隱私請求),除了我們的郵件服務商(網域的郵件轉寄服務與 Google 的 Gmail,其伺服器包括位於美國的)以外,不提供給任何人。信件只存放在有密碼保護的郵件帳號中,不另外複製。我們會在你的事情處理完畢後兩年內刪除支援信件,除非處理法律請求時需要保留更久。我們只使用對你的資料提供至少與本政策相同保護程度的第三方服務。來信與否由你決定:不來信也能使用本 App 的所有功能,只是我們無法回覆你。</p>
+<h2>七、法律依據(依適用的法律)</h2>
 <ul>
-<li>廣告識別碼(僅在你允許追蹤時)</li>
-<li>裝置資訊(機型、作業系統版本、語言、大致地區)</li>
-<li>廣告互動紀錄(曝光、點擊)</li>
-<li>診斷資料(廣告 SDK 的當機與效能資訊)</li>
+<li>回覆你的來信:你的請求,以及我們回覆的正當利益。</li>
+<li>你裝置上與你 iCloud 中的遊戲資料:我們沒有蒐集;它們留在你這一側,用於提供本 App 的功能。</li>
 </ul>
-<p>這些資料由 Google 依其自身的隱私權政策處理,我們無法存取。<br>
-Google 的隱私權政策:<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a><br>
-Google 合作夥伴網站與 App 資料使用說明:<a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
-<p><strong>追蹤授權(App Tracking Transparency)。</strong>主頁第一次出現後不久、在請求任何廣告之前,本 App 會依系統規定詢問你是否允許追蹤。若你選擇不允許,你仍然可以正常使用本 App,只是會看到非個人化廣告。你可以隨時在「設定 › 隱私權與安全性 › 追蹤」中變更此選擇。</p>
-<p><strong>英國。</strong>若你的裝置地區或 App Store 國家為英國,無論上述選擇為何,一律只顯示非個人化廣告。</p>
-
-<h2>五、我們不做的事</h2>
+<h2>八、跨境傳輸</h2>
+<p>我們位於台灣。支援信件由我們的郵件服務商存放在美國及其他國家或地區。若你使用 iCloud,你的遊戲資料由 Apple 存放在你自己的 iCloud 空間,可能位於你所在的國家或地區以外;我們不會收到這些資料。這些國家或地區的個人資料保護規定可能與你所在地不同。把你的來信存放在郵件服務商,是回覆你的請求所必需;我們不會再轉給其他任何地方。</p>
+<h2>九、我們不做的事</h2>
 <ul>
-<li>不販售你的資料</li>
-<li>不將資料用於廣告以外的用途</li>
-<li>不建立使用者輪廓,無論是本 App 內或跨 App</li>
-<li>不存取你的通訊錄、相片、定位、健康資料、麥克風或相機</li>
-<li>除 Google 行動廣告 SDK 外,不嵌入任何第三方程式庫</li>
+<li>我們不出售你的個人資料,也不為廣告而提供。</li>
+<li>我們不建立使用者輪廓。</li>
+<li>「不追蹤」(Do Not Track):本 App 本來就不追蹤你(第五節)。本 App 不是網頁瀏覽器,不會接收「不追蹤」訊號,有沒有設定都一樣。</li>
 </ul>
-
-<h2>六、兒童</h2>
-<p>本 App 分級為 4+,不含不適宜內容。我們不蒐集任何個人資料,廣告也限制為適合所有年齡層的內容。本 App 未加入 App Store 的兒童類別。若你是家長並對本 App 的資料處理有疑問,歡迎透過下方信箱聯絡我們。</p>
-
-<h2>七、你的權利</h2>
-<p>由於我們不持有你的任何資料,你對裝置上的資料擁有完全控制權:</p>
+<h2>十、兒童</h2>
+<p>本 App 為一般大眾設計:內容適合所有年齡,但不以未滿 13 歲(或當地法律規定的年齡,例如韓國為 14 歲)的兒童為對象,也不在 App Store 的兒童類別。我們不會在知情的情況下蒐集兒童的個人資料。若你是家長或監護人,認為孩子曾寄給我們個人資料(例如透過電子郵件),請與我們聯絡,我們會刪除。</p>
+<p>給家長:本 App 沒有聊天或玩家之間的任何聯繫,沒有廣告、沒有購買、也不需要帳號;除非開啟每日提醒,不會發出任何通知。本 App 在你所在國家或地區的年齡分級顯示在它的 App Store 頁面,你也可以用 iOS 的「螢幕使用時間」為它設定使用時間限制。若對本 App 的兒童安全有任何疑慮,請來信 <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>。</p>
+<p>若 Apple 的系統表示你所在地區的法律有此要求,本 App 會向系統請求你的年齡區間(未滿 13 歲、13–15 歲、16–17 歲或 18 歲以上),不是你的生日。每次啟動最多請求一次,只在本 App 的「主頁」、不在對局中;請求由 iOS 處理,系統可能會問你是否分享。這個結果只在你的裝置上用於法律要求的年齡驗證,不儲存、不同步、不傳送到任何地方;無論結果為何,本 App 的功能都一樣。</p>
+<h2>十一、你的權利</h2>
+<p>依你所在地的法律,你可能有權查閱、更正或刪除你的個人資料,限制或反對其處理,要求資料可攜,以及撤回同意。</p>
 <ul>
-<li>查看:所有資料都在 App 內可見</li>
-<li>刪除:於「戰績統計」清除全部紀錄,或刪除本 App</li>
-<li>停止同步:於 iOS 系統設定關閉本 App 的 iCloud 存取</li>
-<li>可攜性:我們端沒有任何資料需要移轉</li>
+<li>你的遊戲資料:由你直接掌控 —— 在 App 內查看對局紀錄與進度;在戰績統計畫面清除對局紀錄、刪除 App,或在 iOS 設定中刪除 iCloud 資料(第四節);關閉本 App 的 iCloud 存取即停止同步(第四節)。</li>
+<li>你寄給我們的信件:來信 <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> 提出。</li>
 </ul>
-<p>為廣告而蒐集的資料由 Google 持有;你可以透過 Google 行使相關權利(連結見第四節),並可隨時在 iOS 設定中停止廣告追蹤。</p>
-<p><strong>巴西與泰國。</strong>依巴西《一般個人資料保護法》(LGPD)與泰國《個人資料保護法》(PDPA),你有權查閱、更正、刪除、攜出個人資料及撤回同意。由於我們不持有你的任何資料,裝置與 iCloud 中的資料以上述方式自行行使,廣告資料則向 Google 行使;在 iOS 設定撤回追蹤授權會立即生效。</p>
-<p>若你位於巴西、泰國、歐盟、英國或其他賦予資料主體權利的地區,且認為仍有需要協助之處,請透過下方信箱聯絡我們。</p>
-
-<h2>八、資料保留</h2>
-<p>裝置與你的 iCloud 中的資料會保留至你主動刪除為止。我們端不保留任何資料,因為我們沒有收到任何資料。</p>
-
-<h2>九、政策變更</h2>
-<p>本政策如有修改,我們會更新本頁面並修改最後更新日期。重大變更會在 App 內另行告知。</p>
-
-<h2>十、聯絡我們</h2>
-<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></p>
-
+<p>我們會在 30 天內回覆;法律允許時,可再延長最多 30 天,並告知你原因。當地法律規定的期限較短時,我們依當地規定:例如在香港,依《個人資料(私隱)條例》提出的查閱資料要求,最遲於收到後 40 日內回覆(含延長);在馬來西亞,依《2010 年個人資料保護法》於 21 日內回覆,或在期限屆滿前以書面告知原因後,再延長 14 日;在巴西,確認或查閱資料的請求於 15 天內完整回覆。這些例子並非當地規定的完整說明,也不限制你依所在地法律享有的權利。我們可能需要確認你的身分。在巴西,你依 LGPD 的權利還包括確認我們是否處理你的資料、將不必要的資料匿名化、封鎖或刪除、得知我們與誰共享資料,以及得知可以不同意及不同意的後果(來信與否由你決定,見第六節)。若你對我們處理資料的方式不滿意,可以先來信 <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> 向我們申訴,我們會在 30 天內確認收到。你也可以向所在地的個人資料保護主管機關申訴,例如香港的個人資料私隱專員公署、馬來西亞的個人資料保護專員、英國的 Information Commission(ICO)、菲律賓的 National Privacy Commission,或巴西的 Agência Nacional de Proteção de Dados(ANPD)。</p>
+<h2>十二、資料保留</h2>
+<ul>
+<li>你的裝置與你的 iCloud:保留到你刪除為止(第三、四節)。iCloud 中的限時連解最佳紀錄與防竄改金鑰可能無限期保留,因為本 App 無法刪除它們(第四節)。</li>
+<li>支援信件:你的事情處理完畢後兩年內刪除(第六節)。</li>
+</ul>
+<h2>十三、政策變更</h2>
+<p>本政策若有變更,我們會更新本頁並修改「最後更新」日期;重大變更也會寫在下一次 App 更新的版本說明中。</p>
+<h2>十四、聯絡我們</h2>
+<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>(需要郵寄地址時請來信索取)</p>
 <div class="note">
-<p><strong>技術附註。</strong>本 App 的隱私清單(PrivacyInfo.xcprivacy)只宣告一項必要理由 API:使用者預設值(CA92.1),用於儲存你的偏好設定;追蹤宣告為否,且未列出任何追蹤網域 —— 因為本 App 自身不發出任何網路請求;Google 行動廣告 SDK 自帶隱私清單宣告其蒐集的資料,App Store 的隱私標籤則合併兩者據實申報。同步透過 SwiftData 使用 Apple 的 CloudKit,只寫入你的私有資料庫;本 App 使用 Apple 的 Network 框架,僅用於判斷裝置是否連線,好讓設定頁誠實顯示同步狀態,並在離線時停用廣告按鈕。</p>
+<p><strong>技術附註。</strong> 本 App 的隱私清單(PrivacyInfo.xcprivacy)只宣告一個需說明理由的 API:使用者偏好設定(CA92.1),用來儲存你的偏好。它宣告不追蹤、沒有追蹤網域、不蒐集任何資料類型,因為本 App 本身不會向我們或任何第三方發出網路請求。同步透過 SwiftData 使用 Apple 的 CloudKit,只寫入你的私人資料庫;限時連解最佳紀錄使用 iCloud 鍵值儲存。本 App 使用 Apple 的 Network 框架,只用來判斷裝置是否連線,讓設定畫面顯示同步狀態。</p>
 </div>
 </section>
 
 <hr>
 
 <section id="th" lang="th">
-<p class="updated">อัปเดตล่าสุด: 5 ตุลาคม 2026 · ใช้กับเวอร์ชัน 1.0</p>
-<p class="note">ฉบับภาษาไทยนี้แปลจากต้นฉบับภาษาอังกฤษเพื่อความสะดวก หากมีข้อความใดขัดแย้งกัน ให้ยึดฉบับภาษาอังกฤษเป็นหลัก</p>
-<p>หมากฮอส Pace (“แอป”) พัฒนาและดูแลโดย Chien-Ting Liao (“เรา”) นโยบายนี้อธิบายว่าแอปจัดการข้อมูลของคุณอย่างไร</p>
-
-<h2>1. สิ่งที่เราไม่เก็บ</h2>
-<p>แอปไม่ต้องลงทะเบียนและไม่ต้องมีบัญชี เราไม่ได้รับ Apple ID ชื่อ อีเมล หรือหมายเลขโทรศัพท์ของคุณ</p>
-<p>แอปไม่มีเครื่องมือวิเคราะห์และไม่ติดตามผู้ใช้ด้วยตัวเอง ส่วนประกอบจากบุคคลที่สามมีเพียง Google Mobile Ads SDK ซึ่งใช้แสดงโฆษณาตามข้อ 4 นอกจากโฆษณาแล้ว การรับส่งข้อมูลผ่านเครือข่ายเพียงอย่างเดียวของแอปคือการซิงค์บันทึกเกมของคุณไปยังบัญชี iCloud ของคุณเอง ตามข้อ 3</p>
-<p>เราไม่มีเซิร์ฟเวอร์และไม่มีระบบหลังบ้านใด ๆ ที่สามารถอ่านข้อมูลของคุณได้</p>
-
-<h2>2. ข้อมูลที่เก็บไว้ในอุปกรณ์ของคุณ</h2>
+<p class="updated">อัปเดตล่าสุด: 24 ธันวาคม 2026 · ใช้กับเวอร์ชัน 1.1 ขึ้นไป</p>
+<p>หมากฮอส Pace (“แอป”) พัฒนาและดูแลโดย Chien-Ting Liao นักพัฒนาอิสระในไต้หวัน (“เรา”) นโยบายนี้อธิบายว่าเมื่อคุณใช้แอปมีข้อมูลใดเกี่ยวข้อง ใครเป็นผู้จัดการ และคุณมีทางเลือกอะไรบ้าง ฉบับภาษาไทยนี้แปลจากต้นฉบับภาษาอังกฤษเพื่อความสะดวก หากมีข้อความใดขัดแย้งกัน ให้ยึดฉบับภาษาอังกฤษเป็นหลัก</p>
+<div class="summary">
+<p><strong>สรุปสั้น ๆ</strong></p>
+<ul>
+<li>ไม่ต้องมีบัญชีและไม่ต้องลงชื่อเข้าใช้ ตัวแอปเองไม่ส่งข้อมูลของคุณมาให้เรา</li>
+<li>บันทึกเกมของคุณอยู่ในอุปกรณ์ของคุณ และหากใช้ iCloud ก็อยู่ใน iCloud ของคุณเอง — เรามองไม่เห็นข้อมูลนี้</li>
+<li>ไม่มีโฆษณาและไม่มีการติดตาม</li>
+<li>หากคุณส่งอีเมลถึงเรา เราจะใช้ข้อความของคุณเพื่อตอบกลับเท่านั้น</li>
+<li>คำถามหรือคำขอ: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
+</ul>
+</div>
+<h2>1. ผู้รับผิดชอบ</h2>
+<p>แอปนี้ให้บริการโดย Chien-Ting Liao นักพัฒนาอิสระในไต้หวัน ซึ่งเป็นผู้รับผิดชอบการจัดการข้อมูลส่วนบุคคลของแอป และทำหน้าที่เป็นผู้ดูแลความเป็นส่วนตัวด้วย (รวมถึงในฐานะเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคลตาม PDPA ของสิงคโปร์ Privacy Officer ตามกฎหมายความเป็นส่วนตัวของนิวซีแลนด์ ผู้รับผิดชอบการคุ้มครองข้อมูลส่วนบุคคลตามกฎหมายของควิเบก ประธานเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (개인정보 보호책임자) ตาม PIPA ของเกาหลี และเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (Data Protection Officer) ตาม Data Privacy Act ของฟิลิปปินส์) อีเมลติดต่อด้านล่างยังเป็นช่องทางสำหรับเจ้าของข้อมูลส่วนบุคคลตาม LGPD ของบราซิลด้วย ติดต่อ: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> ขอที่อยู่ทางไปรษณีย์ได้ทางอีเมล</p>
+<h2>2. สิ่งที่แอปไม่เก็บ</h2>
+<p>แอปไม่ต้องลงทะเบียนและไม่ต้องมีบัญชี ไม่ได้รับ Apple ID ชื่อ อีเมล หรือหมายเลขโทรศัพท์ของคุณ และไม่ขอเข้าถึงรายชื่อผู้ติดต่อ รูปภาพ ตำแหน่งที่ตั้ง กล้อง ไมโครโฟน หรือข้อมูลสุขภาพของคุณ เราไม่มีเซิร์ฟเวอร์ ตัวแอปเองไม่ส่งสิ่งใดมาให้เรา หากคุณเลือกยินยอมแชร์ข้อมูลกับนักพัฒนาแอปในการตั้งค่า iOS Apple อาจให้ข้อมูลวิเคราะห์ของ App Store แบบรวมและรายงานการขัดข้องแก่เรา ซึ่งข้อมูลเหล่านี้ไม่ระบุตัวคุณ</p>
+<h2>3. ข้อมูลที่เก็บไว้ในอุปกรณ์ของคุณ</h2>
 <p>แอปเก็บข้อมูลต่อไปนี้ไว้ในอุปกรณ์ของคุณเพื่อให้ฟีเจอร์ของเกมทำงานได้:</p>
 <ul>
-<li>บันทึกเกม: กติกา (อังกฤษหรือบราซิล) ระดับความยาก สีที่คุณถือ ผลแพ้ชนะ ระดับเหรียญ เวลาที่ใช้ คะแนน จำนวนหมากและฮอสตอนจบ จำนวนตา จำนวนครั้งที่เดินใหม่และเล่นใหม่ แต้มต่อ บันทึกการเดิน และเวลาที่ใช้ในแต่ละตา</li>
-<li>ภารกิจประจำวัน: วันที่ที่คุณเล่น</li>
-<li>ความคืบหน้าปริศนา: ข้อที่แก้ได้ เวลาที่แก้ได้ และจำนวนครั้งที่ลอง</li>
-<li>เกมที่ค้างไว้: เกมที่กำลังเล่นอยู่หนึ่งเกม เพื่อให้กลับมาเล่นต่อได้</li>
-<li>การตั้งค่า: ภาษาของอินเทอร์เฟซ เสียงและเสียงเตือน การยืนยันสองจังหวะ การจำตัวเลือกล่าสุด และสถิติดีที่สุดของโจทย์รัวๆ</li>
+<li>บันทึกเกม: กติกา (อังกฤษ บราซิล ไทย ตุรกี ฟิลิปปินส์ หรือรัสเซีย) ความยาก สีที่คุณเล่น การต่อหมาก ผลเกม ระดับเหรียญ คะแนน เวลาที่ใช้ (และเวลาที่แอปอยู่ในเบื้องหลัง) จำนวนหมากและจำนวนฮอสเมื่อจบเกม จำนวนตา จำนวนครั้งที่เดินใหม่และเล่นซ้ำ เกมนั้นเล่นต่อจากที่ค้างไว้หรือไม่ ตาที่เดินและเวลาที่คุณใช้ในแต่ละตา และเวลาที่เริ่มและจบเกม สำหรับเกมภารกิจประจำวันจะเก็บวันที่ของภารกิจนั้นด้วย</li>
+<li>ข้อมูลทางเทคนิคที่บันทึกไว้พร้อมกับบันทึกเกมแต่ละรายการ: เวอร์ชันของแอป เวอร์ชันของคู่ต่อสู้คอมพิวเตอร์ และรุ่นอุปกรณ์</li>
+<li>ข้อมูลสำหรับตรวจจับการดัดแปลงที่บันทึกไว้พร้อมกับบันทึกเกมแต่ละรายการ และคีย์สำหรับตรวจจับการดัดแปลง (ข้อ 4)</li>
+<li>ความคืบหน้าของปริศนาท้ายเกมและกับดัก: ข้อที่คุณแก้ได้ เวลาที่แก้ได้ และจำนวนครั้งที่คุณลองจนแก้ได้</li>
+<li>ผลงานดีที่สุดของโจทย์รัวๆ</li>
+<li>เกมที่ค้างอยู่ ซึ่งบันทึกไว้เพื่อให้คุณเล่นต่อได้ และเกมดวล Pace ที่ค้างอยู่ซึ่งเก็บแยกต่างหาก (กติกา ตาที่เดิน เวลาและจำนวนครั้งที่เดินใหม่ของผู้เล่นแต่ละฝ่าย และเวลาที่เริ่ม)</li>
+<li>การตั้งค่า: ภาษาที่ใช้ในแอป สวิตช์เอฟเฟกต์เสียง เพลงในเมนู เสียงนับถอยหลัง และการสั่น การยืนยันสองจังหวะ จะจำตัวเลือกล่าสุดหรือไม่ และตัวเลือกนั้น (ความยาก สี การต่อหมาก และกติกา) ภารกิจประจำวันจะเริ่มที่ระดับสูงสุดของคุณหรือไม่ คุณเคยดูบทเรียนแล้วหรือยัง สวิตช์เตือนรายวัน เวลาที่คุณเปิดแอปครั้งล่าสุด ซึ่งใช้หยุดการเตือนเมื่อคุณไม่ได้เปิดแอปติดต่อกันสามวัน และข้อมูลที่ใช้กำหนดว่าจะแสดงหน้าต่างให้คะแนนของ App Store และหน้าเกร็ดหมากฮอสที่ปรากฏเป็นครั้งคราวหลังจบเกมเมื่อใด</li>
 </ul>
-<p>ข้อมูลทั้งหมดนี้อยู่ในอุปกรณ์ของคุณ บันทึกเกมและความคืบหน้าปริศนาจะถูกสำเนาไปยัง iCloud ของคุณเองด้วย (ข้อ 3) ส่วนเกมที่ค้างไว้และการตั้งค่าจะไม่ถูกซิงค์ คุณล้างบันทึกทั้งหมดได้ทุกเมื่อจากหน้าสถิติในแท็บ “ฉัน” ซึ่งจะลบออกจากอุปกรณ์อื่นของคุณด้วย หรือจะลบแอปก็ได้</p>
-<p>หากคุณเปิดการสำรองข้อมูลอุปกรณ์ของ iOS ไว้ ข้อมูลสำรองของคุณเองอาจมีข้อมูลเหล่านี้อยู่ด้วย ข้อมูลสำรองนั้นอยู่ในบัญชี Apple ของคุณและ Apple เป็นผู้จัดการ เราไม่สามารถอ่านได้</p>
-
-<h2>3. การซิงค์ iCloud</h2>
-<p>หากคุณลงชื่อเข้าใช้ iCloud และอนุญาตให้แอปใช้งาน บันทึกเกมและความคืบหน้าปริศนาจะซิงค์ไปยังฐานข้อมูล iCloud ส่วนตัวของคุณเอง เพื่อให้ยังอยู่เมื่อเปลี่ยนอุปกรณ์หรือติดตั้งใหม่ การซิงค์เปิดไว้เป็นค่าเริ่มต้น</p>
-<p>ข้อมูลนี้อยู่ในพื้นที่ iCloud ของคุณเอง ซึ่งได้รับการปกป้องด้วยบัญชี Apple ของคุณ เราไม่สามารถอ่าน แก้ไข หรือลบข้อมูลนี้ได้ และใช้พื้นที่ iCloud ของคุณ ไม่ใช่ของเรา</p>
-<p>คุณปิดการเข้าถึง iCloud ของแอปได้ทุกเมื่อในการตั้งค่า iOS แอปจะยังทำงานต่อด้วยบันทึกในอุปกรณ์นั้น ภายในแอปไม่มีสวิตช์แยก การตั้งค่าสองที่จึงไม่มีวันขัดกัน</p>
-
-<h2>4. โฆษณาและการติดตาม</h2>
-<p>แอปนี้ให้ใช้ฟรีและแสดงโฆษณาที่จัดหาโดย Google AdMob ได้แก่ แบนเนอร์ระหว่างเล่นบนหน้าจอขนาดใหญ่ โฆษณาเต็มหน้าจอเป็นครั้งคราวเมื่อกลับสู่หน้าหลัก และโฆษณาแบบมีรางวัลที่คุณเลือกดูเองเพื่อแลกการเดินใหม่หรือการเล่นใหม่</p>
-<p>Google และพันธมิตรอาจเก็บข้อมูลต่อไปนี้เพื่อแสดงและวัดผลโฆษณา:</p>
+<p>ข้อมูลนี้เก็บอยู่ในอุปกรณ์ของคุณ และเรามองไม่เห็นข้อมูลนี้ หากเปิดการซิงค์ iCloud บันทึกเกม ความคืบหน้าของปริศนาท้ายเกมและกับดัก และผลงานดีที่สุดของโจทย์รัวๆ จะเก็บอยู่ใน iCloud ของคุณเองด้วย (ข้อ 4) ส่วนการตั้งค่า เกมที่ค้างอยู่ และเกมดวล Pace ที่ค้างอยู่จะไม่ซิงค์ คุณล้างบันทึกเกมทั้งหมดได้ทุกเมื่อจาก “ฉัน ▸ สถิติ ▸ ล้าง” (หากเปิดการซิงค์ iCloud บันทึกในอุปกรณ์อื่นของคุณจะถูกลบด้วย) อันดับของคุณ ระดับที่ปลดล็อกแล้ว และความสำเร็จที่อิงจากเกมที่เล่นคำนวณจากบันทึกเหล่านี้ จึงถูกรีเซ็ตไปด้วย ส่วนความคืบหน้าของปริศนาท้ายเกมและกับดัก ผลงานดีที่สุดของโจทย์รัวๆ และเกมที่ค้างอยู่ทุกเกมจะยังคงอยู่ การลบแอปจะลบข้อมูลที่เก็บในอุปกรณ์เครื่องนี้ ยกเว้นคีย์สำหรับตรวจจับการดัดแปลง ซึ่งอาจยังคงอยู่ในพวงกุญแจของ iOS และจะไม่ลบข้อมูลใน iCloud ของคุณ (ข้อ 4)</p>
+<p>หากคุณเปิดการสำรองข้อมูลอุปกรณ์ iOS ไว้ ข้อมูลสำรองของคุณเองอาจมีข้อมูลนี้รวมอยู่ด้วย ข้อมูลสำรองนั้นเก็บอยู่ในบัญชี Apple ของคุณและจัดการโดย Apple เราไม่สามารถอ่านได้</p>
+<p><strong>เตือนรายวัน</strong> หากคุณเปิด “เตือนรายวัน” (ฉัน ▸ ตั้งค่า) แอปจะขออนุญาตจาก iOS เพื่อแสดงการแจ้งเตือน และตั้งเวลาการแจ้งเตือนไว้ในอุปกรณ์เครื่องนี้เท่านั้น เวลาเตือนคำนวณบนอุปกรณ์จากบันทึกเกมของคุณ รวมถึงบันทึกที่ซิงค์ผ่าน iCloud ของคุณเอง ไม่มีสิ่งใดถูกส่งมาให้เราหรือไปยังเซิร์ฟเวอร์ใด คุณปิดได้ทุกเมื่อในหน้าตั้งค่าของแอปหรือในการตั้งค่า iOS</p>
+<p><strong>ข้อมูลที่เวอร์ชันก่อนหน้าทิ้งไว้</strong> แอปเวอร์ชัน 1.0 แสดงโฆษณาจาก Google AdMob ตั้งแต่เวอร์ชัน 1.1 แอปไม่มีซอฟต์แวร์โฆษณาใด ๆ และทุกครั้งที่เปิดแอป แอปจะลบข้อมูลที่ซอฟต์แวร์โฆษณาของเวอร์ชันก่อนอาจทิ้งไว้ในพื้นที่จัดเก็บของแอปเองในอุปกรณ์ของคุณ (การตั้งค่า ไฟล์ แคช และคุกกี้ของซอฟต์แวร์นั้น) การลบนี้ไม่แตะต้องข้อมูลเกมของคุณ คีย์สำหรับตรวจจับการดัดแปลง หรือการตั้งค่าของแอปเอง</p>
+<h2>4. การซิงค์ iCloud</h2>
+<p>หากคุณลงชื่อเข้าใช้ iCloud และอนุญาตให้แอปใช้งาน บันทึกเกมและความคืบหน้าของปริศนาท้ายเกมและกับดักจะซิงค์ไปยังฐานข้อมูล iCloud ส่วนตัวของคุณเอง และผลงานดีที่สุดของโจทย์รัวๆ จะซิงค์ไปยังพื้นที่จัดเก็บแบบคีย์-ค่า (key-value storage) ใน iCloud ของคุณเอง เพื่อให้ยังอยู่เมื่อเปลี่ยนอุปกรณ์หรือติดตั้งใหม่ การซิงค์เปิดไว้เป็นค่าเริ่มต้น คีย์ที่สร้างขึ้นแบบสุ่มซึ่งใช้เพื่อตรวจจับการดัดแปลงบันทึกของคุณเท่านั้น จะเก็บไว้ในพวงกุญแจของ iOS ส่วนคีย์นี้จะซิงค์ระหว่างอุปกรณ์ของคุณหรือไม่ เป็นไปตามการตั้งค่าพวงกุญแจ iCloud ของคุณ คีย์นี้ไม่มีข้อมูลส่วนบุคคลใด ๆ</p>
+<p>ข้อมูลนี้อยู่ในพื้นที่ iCloud ของคุณเอง ซึ่งได้รับการปกป้องด้วยบัญชี Apple ของคุณ เราไม่สามารถอ่าน แก้ไข หรือลบข้อมูลนี้ได้</p>
+<p>การลบแอปจะไม่ลบข้อมูลใน iCloud นี้ หากต้องการลบ ให้ไปที่ การตั้งค่า › [ชื่อของคุณ] › iCloud › จัดการพื้นที่จัดเก็บ เลือก หมากฮอส Pace แล้วลบข้อมูล (ชื่อเมนูอาจต่างกันเล็กน้อยในแต่ละเวอร์ชันของ iOS) ขณะนี้แอปยังไม่มีตัวเลือกให้ลบผลงานดีที่สุดของโจทย์รัวๆ หรือคีย์สำหรับตรวจจับการดัดแปลง แม้ทำตามขั้นตอนข้างต้นแล้ว ผลงานดีที่สุดอาจยังคงอยู่ใน iCloud ของคุณ และคีย์อาจยังคงอยู่ในพวงกุญแจของ iOS ทั้งสองอย่างไม่มีข้อมูลส่วนบุคคล</p>
+<p>คุณปิดการเข้าถึง iCloud ของแอปได้ทุกเมื่อในการตั้งค่า iOS เพื่อหยุดการซิงค์ เมื่อปิดแล้ว บันทึกเกมและความคืบหน้าของปริศนาที่ซิงค์ผ่าน iCloud จะถูกนำออกจากอุปกรณ์เครื่องนั้น แต่ยังคงอยู่ใน iCloud ของคุณ และจะกลับมาเมื่อคุณเปิดการเข้าถึง iCloud ของแอปอีกครั้ง ระหว่างนั้นแอปยังทำงานได้ตามปกติ ทั้งนี้ไม่มีผลต่อคีย์สำหรับตรวจจับการดัดแปลง ซึ่งเป็นไปตามการตั้งค่าพวงกุญแจ iCloud ของคุณ</p>
+<h2>5. ไม่มีโฆษณาและไม่มีการติดตาม</h2>
+<p>แอปไม่แสดงโฆษณา และไม่มีซอฟต์แวร์ด้านโฆษณา การวิเคราะห์ หรือการติดตามของบุคคลที่สาม แอปไม่ติดตามคุณข้ามแอปหรือเว็บไซต์ของบริษัทอื่น ไม่ใช้ตัวระบุสำหรับโฆษณาของอุปกรณ์ และไม่เคยขออนุญาตเพื่อติดตามคุณ</p>
+<p>เกร็ดหมากฮอสสั้น ๆ และข้อความเชิญชวนให้คะแนนแอปที่แสดงในแอปเป็นส่วนหนึ่งของตัวแอปเอง: ไม่ได้โหลดจากอินเทอร์เน็ต ลิงก์ “เขียนรีวิวใน App Store” ในหน้าตั้งค่าจะเปิดหน้าของแอปใน App Store หน้าต่างให้คะแนนของ App Store แสดงโดย iOS และคะแนนหรือรีวิวที่คุณส่งจะได้รับการจัดการโดย Apple</p>
+<h2>6. อีเมลที่คุณส่งถึงเรา</h2>
+<p>หากคุณติดต่อเรา เราจะได้รับอีเมลของคุณ ชื่อที่คุณระบุ (ถ้ามี) และเนื้อหาข้อความ เราใช้ข้อมูลเหล่านี้เพื่อตอบกลับและดำเนินการตามคำขอของคุณ (รวมถึงคำขอเกี่ยวกับความเป็นส่วนตัว) เท่านั้น และไม่เปิดเผยให้ผู้ใดนอกจากผู้ให้บริการอีเมลของเรา (บริการส่งต่ออีเมลของโดเมนและ Gmail ของ Google ซึ่งจัดเก็บข้อความบนเซิร์ฟเวอร์ รวมถึงในสหรัฐอเมริกา) ข้อความเหล่านี้เก็บอยู่ในบัญชีอีเมลที่มีรหัสผ่านป้องกันเท่านั้นและไม่ถูกคัดลอกไปที่อื่น เราจะลบอีเมลสนับสนุนภายในสองปีหลังจากเรื่องของคุณเสร็จสิ้น เว้นแต่จำเป็นต้องเก็บนานกว่านั้นเพื่อการเรียกร้องทางกฎหมาย เราใช้เฉพาะบริการของบุคคลที่สามที่ปกป้องข้อมูลของคุณในระดับไม่ต่ำกว่าที่ระบุในนโยบายนี้ การติดต่อเราเป็นไปโดยสมัครใจ หากคุณไม่ติดต่อ คุณก็ยังใช้ฟีเจอร์ทั้งหมดของแอปได้ เพียงแต่เราจะไม่สามารถตอบกลับคุณได้</p>
+<h2>7. ฐานทางกฎหมาย (เมื่อกฎหมายกำหนด)</h2>
 <ul>
-<li>ตัวระบุสำหรับโฆษณา (เฉพาะเมื่อคุณอนุญาตให้ติดตาม)</li>
-<li>ข้อมูลอุปกรณ์ (รุ่น เวอร์ชันระบบปฏิบัติการ ภาษา ภูมิภาคโดยประมาณ)</li>
-<li>ข้อมูลการโต้ตอบกับโฆษณา (การแสดงผล การคลิก)</li>
-<li>ข้อมูลการวินิจฉัย (การขัดข้องและประสิทธิภาพของ SDK โฆษณา)</li>
+<li>การตอบอีเมลของคุณ: คำขอของคุณ และประโยชน์โดยชอบด้วยกฎหมายของเราในการตอบกลับ</li>
+<li>ข้อมูลเกมในอุปกรณ์และ iCloud ของคุณ: เราไม่ได้เก็บ ข้อมูลนี้ถูกเก็บไว้ฝั่งคุณเพื่อให้แอปทำงานได้</li>
 </ul>
-<p>ข้อมูลนี้ Google เป็นผู้จัดการภายใต้นโยบายความเป็นส่วนตัวของ Google เอง เราไม่สามารถเข้าถึงได้<br>
-นโยบายความเป็นส่วนตัวของ Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a><br>
-Google ใช้ข้อมูลจากเว็บไซต์หรือแอปที่ใช้บริการของ Google อย่างไร: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
-<p><strong>App Tracking Transparency</strong> ไม่นานหลังหน้าหลักปรากฏครั้งแรก และก่อนจะขอโฆษณาใด ๆ แอปจะขออนุญาตติดตามตามที่ Apple กำหนด หากคุณปฏิเสธ แอปยังทำงานเหมือนเดิมทุกประการ เพียงแต่คุณจะเห็นโฆษณาแบบไม่ปรับตามบุคคล คุณเปลี่ยนการตั้งค่านี้ได้ทุกเมื่อที่ การตั้งค่า › ความเป็นส่วนตัวและความปลอดภัย › การติดตาม</p>
-<p><strong>สหราชอาณาจักร</strong> หากภูมิภาคของอุปกรณ์หรือประเทศของ App Store เป็นสหราชอาณาจักร จะแสดงเฉพาะโฆษณาแบบไม่ปรับตามบุคคลเสมอ ไม่ว่าคุณจะเลือกอย่างไรข้างต้น</p>
-
-<h2>5. สิ่งที่เราไม่ทำ</h2>
+<h2>8. การโอนข้อมูลไปต่างประเทศ</h2>
+<p>เราอยู่ในไต้หวัน อีเมลสนับสนุนจัดเก็บโดยผู้ให้บริการอีเมลของเราในสหรัฐอเมริกาและประเทศหรือดินแดนอื่น หากคุณใช้ iCloud ข้อมูลเกมของคุณจะถูกเก็บโดย Apple ในพื้นที่ iCloud ของคุณเอง ซึ่งอาจอยู่นอกประเทศหรือดินแดนของคุณ โดยเราไม่ได้รับข้อมูลนี้ ประเทศหรือดินแดนเหล่านี้อาจมีกฎการคุ้มครองข้อมูลที่ต่างจากที่ที่คุณอาศัยอยู่ การเก็บข้อความของคุณไว้กับผู้ให้บริการอีเมลของเราเป็นสิ่งจำเป็นเพื่อตอบคำขอของคุณ และเราไม่ส่งต่อข้อความนั้นไปที่อื่นใด</p>
+<h2>9. สิ่งที่เราไม่ทำ</h2>
 <ul>
-<li>เราไม่ขายข้อมูลของคุณ</li>
-<li>เราไม่ใช้ข้อมูลเพื่อวัตถุประสงค์อื่นนอกจากโฆษณา</li>
-<li>เราไม่สร้างโปรไฟล์ผู้ใช้ ทั้งภายในแอปนี้และข้ามแอป</li>
-<li>เราไม่เข้าถึงรายชื่อผู้ติดต่อ รูปภาพ ตำแหน่งที่ตั้ง ข้อมูลสุขภาพ ไมโครโฟน หรือกล้องของคุณ</li>
-<li>เราไม่ฝังไลบรารีจากบุคคลที่สามใด ๆ นอกจาก Google Mobile Ads SDK</li>
+<li>เราไม่ขายข้อมูลส่วนบุคคลของคุณ และไม่แบ่งปันข้อมูลนั้นเพื่อการโฆษณา</li>
+<li>เราไม่สร้างโปรไฟล์ผู้ใช้</li>
+<li>Do Not Track: แอปไม่ติดตามคุณ (ข้อ 5) แอปไม่ใช่เว็บเบราว์เซอร์และไม่ได้รับสัญญาณ “Do Not Track” จึงทำงานเหมือนกันไม่ว่ากรณีใด</li>
 </ul>
-
-<h2>6. เด็ก</h2>
-<p>แอปได้รับการจัดเรตติ้ง 4+ และไม่มีเนื้อหาที่ไม่เหมาะสม เราไม่เก็บข้อมูลส่วนบุคคล และโฆษณาถูกจำกัดให้เป็นเนื้อหาที่เหมาะกับผู้ชมทั่วไป แอปไม่ได้อยู่ในหมวดหมู่สำหรับเด็กของ App Store หากคุณเป็นผู้ปกครองและมีคำถามเกี่ยวกับการจัดการข้อมูลของแอป โปรดติดต่อเราตามที่อยู่ด้านล่าง</p>
-
-<h2>7. สิทธิของคุณ</h2>
-<p>เนื่องจากเราไม่ได้ถือครองข้อมูลใด ๆ ของคุณ คุณจึงควบคุมสิ่งที่เก็บอยู่ในอุปกรณ์ของคุณได้อย่างเต็มที่:</p>
+<h2>10. เด็ก</h2>
+<p>แอปนี้สำหรับผู้ใช้ทั่วไป เนื้อหาเหมาะกับทุกวัย แต่ไม่ได้มุ่งเป้าไปที่เด็กอายุต่ำกว่า 13 ปี (หรือต่ำกว่าอายุที่กฎหมายท้องถิ่นกำหนด เช่น 14 ปีในเกาหลี) และไม่ได้อยู่ในหมวดหมู่สำหรับเด็กของ App Store เราไม่เก็บข้อมูลส่วนบุคคลของเด็กโดยเจตนา หากคุณเป็นผู้ปกครองและเชื่อว่าบุตรหลานของคุณส่งข้อมูลส่วนบุคคลมาให้เรา (เช่น ทางอีเมล) โปรดติดต่อเรา แล้วเราจะลบข้อมูลนั้น</p>
+<p>สำหรับผู้ปกครอง: แอปไม่มีแชตหรือการติดต่อใดๆ ระหว่างผู้เล่น ไม่มีโฆษณา ไม่มีการซื้อ และไม่ต้องมีบัญชี และจะไม่ส่งการแจ้งเตือนใดๆ เว้นแต่จะเปิด "เตือนรายวัน" ไว้ ระดับอายุของแอปในประเทศหรือภูมิภาคของคุณแสดงอยู่ในหน้าของแอปใน App Store และคุณสามารถใช้ "เวลาหน้าจอ" ใน iOS เพื่อจำกัดเวลาการใช้งานได้ หากมีข้อกังวลใดๆ เกี่ยวกับความปลอดภัยของเด็กในแอป โปรดอีเมลถึง <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></p>
+<p>หากระบบของ Apple ระบุว่ากฎหมายในพื้นที่ของคุณกำหนดไว้ แอปจะขอช่วงอายุของคุณจากระบบ (ต่ำกว่า 13 ปี, 13–15 ปี, 16–17 ปี หรือ 18 ปีขึ้นไป) ไม่ใช่วันเกิดของคุณ โดยขอไม่เกินหนึ่งครั้งในการเปิดแอปแต่ละครั้ง ที่หน้าแรกของแอปเท่านั้นและไม่ขอระหว่างเล่นเกม iOS เป็นผู้จัดการคำขอนี้และอาจถามว่าคุณต้องการแชร์หรือไม่ ผลลัพธ์นี้ใช้บนอุปกรณ์ของคุณเท่านั้น เพื่อการยืนยันอายุตามที่กฎหมายกำหนด โดยไม่จัดเก็บ ไม่ซิงค์ และไม่ส่งไปที่ใด และแอปทำงานเหมือนเดิมไม่ว่าผลลัพธ์จะเป็นอย่างไร</p>
+<h2>11. สิทธิของคุณ</h2>
+<p>ขึ้นอยู่กับกฎหมายในพื้นที่ของคุณ คุณอาจมีสิทธิขอเข้าถึง แก้ไข หรือลบข้อมูลส่วนบุคคลของคุณ ขอให้ระงับการใช้หรือคัดค้านการประมวลผล ขอรับหรือโอนย้ายข้อมูล และถอนความยินยอม</p>
 <ul>
-<li>การเข้าถึง: ทุกอย่างดูได้ภายในแอป</li>
-<li>การลบ: ล้างบันทึกทั้งหมดจากหน้าสถิติ หรือลบแอป</li>
-<li>หยุดซิงค์: ปิดการเข้าถึง iCloud ของแอปในการตั้งค่า iOS</li>
-<li>การโอนย้ายข้อมูล: ไม่มีข้อมูลใดอยู่กับเราที่ต้องโอนย้าย</li>
+<li>ข้อมูลเกมของคุณ: คุณควบคุมได้โดยตรง — ดูบันทึกเกมและความคืบหน้าได้ในแอป ล้างบันทึกเกมได้จากหน้าสถิติ ลบแอป หรือลบข้อมูล iCloud ในการตั้งค่า iOS (ข้อ 4) และหยุดซิงค์ได้โดยปิดการเข้าถึง iCloud ของแอป (ข้อ 4)</li>
+<li>อีเมลที่คุณส่งถึงเรา: โปรดติดต่อ <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
 </ul>
-<p>ข้อมูลที่เก็บเพื่อโฆษณาอยู่กับ Google คุณใช้สิทธิของคุณกับข้อมูลนั้นได้ผ่าน Google (ลิงก์ในข้อ 4) และหยุดการติดตามโฆษณาได้ทุกเมื่อในการตั้งค่า iOS</p>
-<p><strong>ประเทศไทยและบราซิล</strong> ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) ของไทย และกฎหมายคุ้มครองข้อมูลส่วนบุคคลทั่วไป (LGPD) ของบราซิล คุณมีสิทธิเข้าถึง แก้ไข ลบ และโอนย้ายข้อมูลส่วนบุคคลของคุณ รวมถึงเพิกถอนความยินยอม เนื่องจากเราไม่ได้ถือครองข้อมูลของคุณ สิทธิเหล่านี้ใช้ได้ผ่านวิธีข้างต้นสำหรับข้อมูลในอุปกรณ์และใน iCloud ของคุณ และผ่าน Google สำหรับข้อมูลโฆษณา การเพิกถอนการอนุญาตให้ติดตามในการตั้งค่า iOS มีผลทันที</p>
-<p>หากคุณอยู่ในประเทศไทย บราซิล สหภาพยุโรป สหราชอาณาจักร หรือภูมิภาคอื่นที่ให้สิทธิแก่เจ้าของข้อมูล และยังต้องการความช่วยเหลือ โปรดติดต่อเรา</p>
-
-<h2>8. การเก็บรักษาข้อมูล</h2>
-<p>ข้อมูลในอุปกรณ์และใน iCloud ของคุณจะถูกเก็บไว้จนกว่าคุณจะลบ เราไม่เก็บสิ่งใด เพราะเราไม่ได้รับข้อมูลใดเลย</p>
-
-<h2>9. การเปลี่ยนแปลงนโยบายนี้</h2>
-<p>หากนโยบายนี้เปลี่ยนแปลง เราจะอัปเดตหน้านี้และแก้ไขวันที่ “อัปเดตล่าสุด” การเปลี่ยนแปลงที่สำคัญจะประกาศภายในแอปด้วย</p>
-
-<h2>10. ติดต่อเรา</h2>
-<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></p>
+<p>เราจะตอบภายใน 30 วัน และเมื่อกฎหมายอนุญาต อาจขยายได้อีกไม่เกิน 30 วันโดยจะแจ้งเหตุผลให้ทราบ หากกฎหมายท้องถิ่นกำหนดระยะเวลาที่สั้นกว่า เราจะปฏิบัติตามนั้น เช่น ในฮ่องกง คำขอเข้าถึงข้อมูลตาม Personal Data (Privacy) Ordinance จะได้รับคำตอบภายใน 40 วันนับจากวันที่ได้รับคำขอ แม้จะมีการขยายเวลา ในมาเลเซีย ตาม Personal Data Protection Act 2010 จะได้รับคำตอบภายใน 21 วัน หรือภายในอีก 14 วันหากเราแจ้งเหตุผลเป็นลายลักษณ์อักษรก่อนครบกำหนด และในบราซิล คำขอให้ยืนยันหรือเข้าถึงข้อมูลของคุณจะได้รับคำตอบครบถ้วนภายใน 15 วัน ตัวอย่างข้างต้นไม่ใช่คำอธิบายกฎหมายท้องถิ่นทั้งหมด และไม่จำกัดสิทธิใด ๆ ที่คุณมีตามกฎหมายของที่ที่คุณอาศัยอยู่ เราอาจต้องยืนยันตัวตนของคุณ ในบราซิล สิทธิของคุณตาม LGPD ยังรวมถึงการขอให้ยืนยันว่าเราประมวลผลข้อมูลของคุณหรือไม่ การขอให้ทำให้เป็นข้อมูลนิรนาม ระงับ หรือลบข้อมูลที่ไม่จำเป็น การขอทราบว่าเราแบ่งปันข้อมูลกับใคร และการขอทราบว่าคุณสามารถไม่ให้ความยินยอมได้และผลของการไม่ให้ความยินยอม (การติดต่อเราเป็นไปโดยสมัครใจ — ข้อ 6) หากคุณไม่พอใจวิธีที่เราจัดการข้อมูลของคุณ คุณร้องเรียนต่อเราก่อนได้ที่ <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> และเราจะแจ้งรับเรื่องร้องเรียนภายใน 30 วัน คุณยังสามารถร้องเรียนต่อหน่วยงานคุ้มครองข้อมูลส่วนบุคคลในที่ที่คุณอาศัยอยู่ได้ เช่น Office of the Privacy Commissioner for Personal Data ของฮ่องกง Personal Data Protection Commissioner ของมาเลเซีย Information Commission (ICO) ของสหราชอาณาจักร National Privacy Commission ของฟิลิปปินส์ หรือ Agência Nacional de Proteção de Dados (ANPD) ของบราซิล</p>
+<h2>12. การเก็บรักษาข้อมูล</h2>
+<ul>
+<li>ในอุปกรณ์และใน iCloud ของคุณ: จนกว่าคุณจะลบ (ข้อ 3–4) ส่วนผลงานดีที่สุดของโจทย์รัวๆ ใน iCloud และคีย์สำหรับตรวจจับการดัดแปลง อาจคงอยู่โดยไม่มีกำหนด เนื่องจากแอปลบไม่ได้ (ข้อ 4)</li>
+<li>อีเมลสนับสนุน: ลบภายในสองปีหลังจากเรื่องเสร็จสิ้น (ข้อ 6)</li>
+</ul>
+<h2>13. การเปลี่ยนแปลงนโยบายนี้</h2>
+<p>หากนโยบายนี้เปลี่ยนแปลง เราจะอัปเดตหน้านี้และแก้ไขวันที่ “อัปเดตล่าสุด” การเปลี่ยนแปลงที่สำคัญจะแจ้งไว้ในบันทึกประจำเวอร์ชันของการอัปเดตแอปครั้งถัดไปด้วย</p>
+<h2>14. ติดต่อเรา</h2>
+<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> (ขอที่อยู่ทางไปรษณีย์ได้ทางอีเมล)</p>
+<div class="note">
+<p><strong>หมายเหตุทางเทคนิค</strong> รายการความเป็นส่วนตัวของแอป (privacy manifest: PrivacyInfo.xcprivacy) ประกาศ API ที่ต้องระบุเหตุผล (required-reason API) เพียงรายการเดียว คือ user defaults (CA92.1) ซึ่งใช้จัดเก็บการตั้งค่าของคุณ และไม่ประกาศการติดตาม โดเมนติดตาม หรือประเภทข้อมูลที่เก็บรวบรวมใด ๆ เนื่องจากตัวแอปเองไม่ส่งคำขอเครือข่ายใด ๆ มายังเราหรือบุคคลที่สามใด การซิงค์ใช้ CloudKit ของ Apple ผ่าน SwiftData โดยเขียนลงในฐานข้อมูลส่วนตัวของคุณเท่านั้น และใช้พื้นที่จัดเก็บแบบคีย์-ค่าของ iCloud สำหรับผลงานดีที่สุดของโจทย์รัวๆ แอปใช้เฟรมเวิร์ก Network ของ Apple เพียงเพื่อตรวจว่าอุปกรณ์ออนไลน์อยู่หรือไม่ เพื่อให้หน้าตั้งค่าแสดงสถานะการซิงค์ได้</p>
+</div>
 </section>
 
-<footer style="color:#9aa0a8;font-size:.85em;margin-top:48px">
-<p><a href="index.html">Support · 支援</a></p>
-</footer>
+<hr>
+
+<section id="ko" lang="ko">
+<p class="updated">최종 업데이트: 2026년 12월 24일 · 버전 1.1 이상에 적용</p>
+<p>체커 Pace(이하 “앱”)는 대만에 거주하는 개인 개발자 Chien-Ting Liao(이하 “저희”)가 개발·운영합니다. 이 개인정보 처리방침은 앱을 사용할 때 어떤 정보가 관련되는지, 누가 처리하는지, 이용자가 어떤 선택을 할 수 있는지 설명합니다. 이 한국어판은 편의를 위해 영어 원문을 번역한 것으로, 내용이 다를 경우 영어판이 우선합니다.</p>
+<div class="summary">
+<p><strong>요약</strong></p>
+<ul>
+<li>계정도, 로그인도 필요 없습니다. 앱 자체는 이용자의 정보를 저희에게 보내지 않습니다.</li>
+<li>게임 기록은 이용자의 기기에, iCloud를 사용하면 이용자 본인의 iCloud에 저장되며 저희는 볼 수 없습니다.</li>
+<li>광고도, 추적도 없습니다.</li>
+<li>이메일을 보내 주시면 답장하는 데에만 사용합니다.</li>
+<li>문의 및 요청: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
+</ul>
+</div>
+<h2>1. 개인정보 처리자 및 개인정보 보호책임자</h2>
+<p>앱은 대만의 개인 개발자 Chien-Ting Liao가 제공하며, 앱의 개인정보 처리에 대한 책임을 지고 개인정보 보호책임자 역할도 맡습니다(한국 개인정보 보호법상 개인정보 보호책임자, 싱가포르 PDPA상 데이터 보호 책임자, 뉴질랜드 개인정보보호법상 Privacy Officer, 퀘벡 법률상 개인정보 보호 책임자, 필리핀 데이터 프라이버시법(Data Privacy Act)상 데이터 보호 책임자 포함). 아래 연락처는 브라질 LGPD에 따른 정보주체의 연락 창구이기도 합니다.</p>
+<ul>
+<li>개인정보 보호책임자: Chien-Ting Liao</li>
+<li>연락처: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> (우편 주소는 이메일로 요청하시면 안내해 드립니다)</li>
+</ul>
+<h2>2. 앱이 수집하지 않는 정보</h2>
+<p>앱은 회원가입이나 계정이 필요 없으며, Apple ID, 이름, 이메일 주소, 전화번호를 받지 않고, 연락처·사진·위치·카메라·마이크·건강 정보에 대한 접근도 요청하지 않습니다. 저희는 서버를 운영하지 않으며, 앱 자체는 저희에게 아무것도 보내지 않습니다. iOS 설정에서 앱 개발자와 공유하는 데 동의한 경우, Apple이 이용자를 식별하지 않는 집계된 App Store 분석 정보와 충돌 보고서를 저희에게 제공할 수 있습니다.</p>
+<h2>3. 기기에 저장되는 정보</h2>
+<p>앱은 게임 기능을 제공하기 위해 다음 정보를 이용자의 기기에 저장합니다.</p>
+<ul>
+<li>대국 기록: 규칙(영국식, 브라질식, 태국식, 튀르키예식, 필리핀식 또는 러시아식), 난이도, 이용자가 잡은 색, 핸디캡, 결과, 구간(금·은·동), 점수, 소요 시간(및 앱이 백그라운드에 머문 시간), 종료 시 말과 킹의 개수, 착수 횟수, 무르기·다시 시도 횟수, 이어서 한 대국인지 여부, 기보와 각 수에 걸린 시간, 대국 시작·종료 일시, 그리고 오늘의 도전 대국의 경우 해당 도전의 날짜</li>
+<li>각 대국 기록과 함께 저장되는 기술 정보: 앱 버전, 컴퓨터 상대 버전, 기기 모델</li>
+<li>각 대국 기록과 함께 저장되는 변조 감지 정보와 변조 감지용 키(4항)</li>
+<li>엔드게임 퍼즐·함정 진행 상황: 푼 퍼즐, 푼 시점, 풀기까지 걸린 시도 횟수</li>
+<li>퍼즐 러시 최고 기록</li>
+<li>이어서 둘 수 있도록 저장되는 진행 중인 대국, 그리고 이와 별도로 저장되는 끝나지 않은 Pace 대결(규칙, 기보, 각 플레이어의 시간과 무르기 횟수, 시작 일시)</li>
+<li>환경설정: 표시 언어, 효과음·메뉴 음악·카운트다운 소리·햅틱 켜기/끄기, 두 번 탭 확인, 지난 선택 기억 여부와 그 설정(난이도·색·핸디캡·규칙), 오늘의 도전을 해금된 최고 난이도로 시작할지 여부, 튜토리얼을 봤는지 여부, 매일 알림 켜기/끄기, 3일 연속 앱을 열지 않으면 알림을 멈추는 데 쓰이는 마지막 앱 실행 시각, 그리고 App Store 평가 창과 대국 후 가끔 표시되는 상식 화면이 언제 나타날지 정하는 데 쓰이는 정보</li>
+</ul>
+<p>이 정보는 기기에 저장되며, 저희는 볼 수 없습니다. iCloud 동기화를 켜면 대국 기록, 엔드게임 퍼즐·함정 진행 상황, 퍼즐 러시 최고 기록은 이용자 본인의 iCloud에도 저장되며(4항), 환경설정, 진행 중인 대국, 끝나지 않은 Pace 대결은 동기화되지 않습니다. 나 ▸ 전적 ▸ 지우기에서 언제든 모든 대국 기록을 지울 수 있으며(iCloud 동기화를 켠 경우 다른 기기의 기록도 함께 삭제됩니다), 랭크, 잠금 해제된 난이도, 대국 기록에 따른 업적은 이 기록으로 계산되므로 함께 초기화되고, 엔드게임 퍼즐·함정 진행 상황, 퍼즐 러시 최고 기록, 진행 중인 대국은 유지됩니다. 앱을 삭제하면 이 기기에 저장된 데이터가 삭제되지만, 변조 감지용 키는 iOS 키체인에 남아 있을 수 있으며, iCloud 데이터는 삭제되지 않습니다(4항).</p>
+<p>iOS 기기 백업을 켜 두었다면 이용자 본인의 백업에 이 정보가 포함될 수 있습니다. 이 백업은 이용자의 Apple 계정에 보관되고 Apple이 관리하며, 저희는 읽을 수 없습니다.</p>
+<p><strong>매일 알림.</strong> 매일 알림(나 ▸ 설정)을 켜면 앱은 iOS에 알림 표시 권한을 요청하고, 이 기기에서만 알림을 예약합니다. 알림 시각은 이용자 본인의 iCloud를 통해 동기화된 기록을 포함한 대국 기록을 바탕으로 기기 안에서 계산되며, 저희나 어떤 서버로도 전송되지 않습니다. 앱의 설정이나 iOS 설정에서 언제든 끌 수 있습니다.</p>
+<p><strong>이전 버전이 남긴 데이터.</strong> 앱 버전 1.0은 Google AdMob 광고를 표시했습니다. 버전 1.1부터 앱에는 광고 소프트웨어가 없으며, 앱은 실행할 때마다 이전 광고 소프트웨어가 기기 내 앱 전용 저장 공간에 남겼을 수 있는 데이터(해당 소프트웨어의 환경설정, 파일, 캐시, 쿠키)를 삭제합니다. 이 작업은 게임 데이터, 변조 감지용 키, 앱 자체의 환경설정에는 영향을 주지 않습니다.</p>
+<h2>4. iCloud 동기화</h2>
+<p>iCloud에 로그인되어 있고 앱의 iCloud 사용을 허용한 경우, 대국 기록과 엔드게임 퍼즐·함정 진행 상황은 이용자 본인의 비공개 iCloud 데이터베이스에, 퍼즐 러시 최고 기록은 이용자 본인의 iCloud 키-값 저장소에 동기화되어 기기를 바꾸거나 다시 설치해도 유지됩니다. 동기화는 기본적으로 켜져 있습니다. 기록 변조를 감지하는 데에만 쓰이는 무작위 생성 키는 iOS 키체인에 보관되며, 기기 간 동기화 여부는 이용자의 iCloud 키체인 설정을 따릅니다. 이 키에는 개인정보가 포함되지 않습니다.</p>
+<p>이 데이터는 Apple 계정으로 보호되는 이용자 본인의 iCloud 저장 공간에 있으며, 저희는 읽거나 수정하거나 삭제할 수 없습니다.</p>
+<p>앱을 삭제해도 iCloud 데이터는 삭제되지 않습니다. 삭제하려면 설정 › [이름] › iCloud › 저장 공간 관리에서 체커 Pace를 선택해 데이터를 삭제하세요(iOS 버전에 따라 명칭이 다를 수 있습니다). 현재 앱에는 퍼즐 러시 최고 기록과 변조 감지용 키를 삭제하는 기능이 없습니다. 위 절차를 거친 뒤에도 최고 기록은 iCloud에, 키는 iOS 키체인에 남아 있을 수 있으며, 둘 다 개인정보를 포함하지 않습니다.</p>
+<p>iOS 설정에서 언제든 앱의 iCloud 접근을 끄면 동기화가 중지됩니다. 이때 iCloud로 동기화된 대국 기록과 퍼즐 진행 상황은 그 기기에서 제거되지만 이용자 본인의 iCloud에는 남아 있으며, 앱의 iCloud 접근을 다시 켜면 돌아옵니다. 그동안에도 앱은 정상적으로 작동합니다. 단, 이는 변조 감지용 키에는 영향을 주지 않으며, 이 키는 iCloud 키체인 설정을 따릅니다.</p>
+<h2>5. 광고 및 추적 없음(행태정보 수집 장치 없음)</h2>
+<p>앱은 광고를 표시하지 않으며, 제3자 광고·분석·추적 소프트웨어를 포함하지 않습니다. 다른 회사의 앱이나 웹사이트에 걸쳐 이용자를 추적하지 않고, 기기의 광고 식별자를 사용하지 않으며, 추적 허용을 요청하는 일도 없습니다.</p>
+<p>앱에 표시되는 짧은 체커 상식과 앱 평가 요청은 앱 자체에 내장된 내용으로, 인터넷에서 불러오지 않습니다. 설정의 ‘App Store에 리뷰 쓰기’ 링크는 App Store의 앱 페이지를 엽니다. App Store 평가 창은 iOS가 표시하며, 이용자가 남긴 평가나 리뷰는 Apple이 처리합니다.</p>
+<h2>6. 저희에게 보내는 이메일</h2>
+<p>연락하시면 이메일 주소, 적어 주신 이름, 메시지 내용을 받게 됩니다. 이는 답장과 요청(개인정보 관련 요청 포함) 처리에만 사용하며, 이메일 서비스 제공자(도메인 메일 전달 서비스 및 Google Gmail, 미국 등지의 서버에 저장) 외에는 누구에게도 제공하지 않습니다. 메시지는 비밀번호로 보호되는 이메일 계정에만 보관하며 다른 곳에 복사하지 않습니다. 문의 처리가 끝난 후 2년 이내에 삭제하며, 법적 청구 대응을 위해 더 오래 보관해야 하는 경우는 예외입니다. 저희는 이 방침에 명시된 수준 이상으로 이용자의 정보를 보호하는 제3자 서비스만 사용합니다. 연락은 선택 사항입니다. 연락하지 않아도 앱의 모든 기능을 그대로 이용할 수 있으며, 저희가 답장을 드릴 수 없을 뿐입니다.</p>
+<h2>7. 처리의 법적 근거(관련 법률이 적용되는 경우)</h2>
+<ul>
+<li>이메일 답장: 이용자의 요청 및 이에 답하기 위한 저희의 정당한 이익</li>
+<li>기기와 iCloud의 게임 데이터: 저희가 수집하지 않으며, 앱 기능 제공을 위해 이용자 측에 보관됩니다</li>
+</ul>
+<h2>8. 개인정보의 국외 이전</h2>
+<p>저희는 대만에 있습니다. 지원 이메일은 이메일 서비스 제공자에 의해 미국 및 기타 국가 또는 지역에 저장됩니다. iCloud를 사용하는 경우 게임 데이터는 Apple이 이용자 본인의 iCloud 저장 공간에 저장하며, 이 저장 공간은 이용자의 국가 또는 지역 밖에 있을 수 있습니다. 저희는 이 데이터를 받지 않습니다. 이들 국가 또는 지역의 개인정보 보호 규정은 이용자의 거주지와 다를 수 있습니다. 문의에 답하려면 메시지를 이메일 서비스 제공자에게 보관해야 하며, 그 밖의 다른 곳으로는 전달하지 않습니다.</p>
+<p>대한민국 이용자 안내: 이메일로 문의하시면 이메일 주소, 적어 주신 이름, 문의 내용이 회신을 위해 발송 시점에 네트워크를 통해 미국에 있는 도메인 이메일 전달 서비스 및 Google(Gmail)로 이전되며, 문의 처리가 끝난 후 2년 이내에 삭제됩니다. 이메일을 보내지 않으면 이전되지 않지만, 이 경우 회신을 받으실 수 없습니다.</p>
+<h2>9. 하지 않는 일</h2>
+<ul>
+<li>개인정보를 판매하지 않으며, 광고 목적으로 공유하지도 않습니다.</li>
+<li>이용자 프로필을 만들지 않습니다.</li>
+<li>Do Not Track: 앱은 이용자를 추적하지 않습니다(5항). 앱은 웹 브라우저가 아니어서 “Do Not Track” 신호를 받지 않으므로, 신호 여부와 관계없이 똑같이 작동합니다.</li>
+</ul>
+<h2>10. 아동</h2>
+<p>앱은 일반 이용자를 위한 것으로, 콘텐츠는 모든 연령에 적합하지만 만 13세 미만(또는 현지 법률이 정한 연령 미만, 예: 한국은 만 14세 미만) 아동을 대상으로 하지 않으며 App Store 키즈 카테고리에 속하지 않습니다. 아동의 개인정보를 알면서 수집하지 않습니다. 부모 또는 보호자께서 자녀가 저희에게 개인정보를 보냈다고 생각되면(예: 이메일) 연락해 주세요. 삭제하겠습니다.</p>
+<p>보호자 안내: 앱에는 채팅이나 이용자 간 연락 기능, 광고, 구매, 계정이 없으며, ‘매일 알림’을 켜지 않는 한 어떤 알림도 보내지 않습니다. 이용자 국가 또는 지역의 연령 등급은 App Store의 앱 페이지에 표시되며, iOS의 ‘스크린 타임’으로 사용 시간을 제한할 수 있습니다. 아동 안전과 관련해 우려되는 점이 있으면 <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>으로 이메일을 보내 주세요.</p>
+<p>Apple 시스템이 이용자 지역의 법률상 필요하다고 알려 주는 경우, 앱은 시스템에 이용자의 연령대(만 13세 미만, 13–15세, 16–17세, 18세 이상)를 요청하며 생년월일은 요청하지 않습니다. 요청은 앱을 실행할 때마다 최대 한 번, 앱의 홈 탭에서만 하고 대국 중에는 하지 않습니다. 요청은 iOS가 처리하며, 공유할지 묻는 창이 표시될 수 있습니다. 이 결과는 법률이 요구하는 연령 확인에만 기기 안에서 쓰이며, 저장·동기화되거나 어디로도 전송되지 않고, 결과와 관계없이 앱은 똑같이 작동합니다.</p>
+<h2>11. 이용자의 권리</h2>
+<p>거주 지역의 법률에 따라 개인정보의 열람, 정정·삭제, 처리 정지 또는 처리 제한, 처리에 대한 이의 제기, 개인정보 이동, 동의 철회를 요구할 권리가 있을 수 있습니다.</p>
+<ul>
+<li>게임 데이터: 직접 관리할 수 있습니다 — 앱에서 대국 기록과 진행 상황을 확인하고, 전적 화면에서 대국 기록을 지우거나 앱을 삭제하거나 iOS 설정에서 iCloud 데이터를 삭제할 수 있으며(4항), 앱의 iCloud 접근을 끄면 동기화가 중지됩니다(4항).</li>
+<li>보내신 이메일: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>으로 요청해 주세요.</li>
+</ul>
+<p>만 14세 미만 아동의 법정대리인도 위와 같은 방법으로 이러한 권리를 행사할 수 있습니다. 30일 이내에 답변드리며, 법률이 허용하는 경우 최대 30일 연장할 수 있고 그 사유를 알려 드립니다. 현지 법률이 더 짧은 기간을 정한 경우 그에 따르며, 대한민국 이용자의 열람·정정·삭제·처리정지 요구는 10일 이내에 처리합니다. 예를 들어 홍콩에서는 「Personal Data (Privacy) Ordinance」에 따른 열람 요구에 연장하더라도 접수일로부터 40일 이내에 답변하고, 말레이시아에서는 「Personal Data Protection Act 2010」에 따라 21일 이내에, 그 전에 연장 사유를 서면으로 알려 드린 경우 추가로 14일 이내에 답변하며, 브라질에서는 개인정보 처리 여부의 확인 또는 열람 요구에 15일 이내에 완전한 답변을 드립니다. 위 예시는 각 지역의 규정을 모두 설명한 것이 아니며, 거주지 법률에 따른 이용자의 권리를 제한하지 않습니다. 본인 확인이 필요할 수 있습니다. 브라질 이용자의 LGPD상 권리에는 저희가 개인정보를 처리하는지에 대한 확인, 불필요한 데이터의 익명화·차단·삭제, 개인정보를 공유하는 상대방에 관한 정보, 동의하지 않을 수 있다는 사실과 그 결과에 관한 정보도 포함됩니다(연락은 선택 사항입니다 — 6항). 저희의 개인정보 처리에 불만이 있으시면 먼저 <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>으로 알려 주세요. 불만을 접수했음을 30일 이내에 알려 드립니다. 거주 지역의 개인정보 보호 감독기관에 신고할 수도 있습니다(예: 한국인터넷진흥원 개인정보침해 신고센터 <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a>, 국번 없이 118; 홍콩 Office of the Privacy Commissioner for Personal Data; 말레이시아 Personal Data Protection Commissioner; 영국 Information Commission(ICO); 필리핀 National Privacy Commission; 브라질 Agência Nacional de Proteção de Dados(ANPD)).</p>
+<h2>12. 보유 기간</h2>
+<ul>
+<li>기기와 iCloud의 데이터: 이용자가 삭제할 때까지(3–4항). 단, iCloud의 퍼즐 러시 최고 기록과 변조 감지용 키는 앱에서 삭제할 수 없어 기한 없이 남아 있을 수 있습니다(4항).</li>
+<li>지원 이메일: 문의 처리가 끝난 후 2년 이내 삭제(6항). 보유 기간이 지나거나 삭제를 요청하시면 메일을 삭제하며, 삭제한 메일은 메일함 휴지통에서 최대 30일 후 영구 삭제되어 복구할 수 없습니다(파기 절차 및 방법).</li>
+</ul>
+<h2>13. 방침 변경</h2>
+<p>방침이 변경되면 이 페이지를 업데이트하고 “최종 업데이트” 날짜를 수정합니다. 중요한 변경은 다음 앱 업데이트의 버전 정보에도 안내합니다.</p>
+<h2>14. 연락처</h2>
+<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> (우편 주소는 이메일로 요청하시면 안내해 드립니다)</p>
+<div class="note">
+<p><strong>기술 참고.</strong> 앱의 개인정보 보호 매니페스트(PrivacyInfo.xcprivacy)는 사용 사유를 밝혀야 하는 API(required-reason API)로 user defaults(CA92.1) 하나만 선언하며, 이는 환경설정을 저장하는 데 쓰입니다. 앱 자체가 저희나 어떤 제3자에게도 네트워크 요청을 보내지 않으므로, 추적, 추적 도메인, 수집하는 데이터 유형은 선언하지 않습니다. 동기화는 SwiftData를 통해 Apple의 CloudKit을 사용해 이용자 본인의 비공개 데이터베이스에만 기록하며, 퍼즐 러시 최고 기록에는 iCloud 키-값 저장소를 사용합니다. 앱은 설정 화면에 동기화 상태를 표시하기 위해, 기기가 온라인인지 확인하는 용도로만 Apple의 Network 프레임워크를 사용합니다.</p>
+</div>
+</section>
+
+<hr>
+
+<section id="fr" lang="fr">
+<p class="updated">Dernière mise à jour : 24 décembre 2026 · S’applique à la version 1.1 et aux versions ultérieures · <em>Cette version française est une traduction de l’original anglais fournie pour votre commodité ; en cas de divergence, la version anglaise prévaut.</em></p>
+<p>Dames Pace (« l’application ») est développée et maintenue par Chien-Ting Liao, développeur indépendant établi à Taïwan (« nous »). La présente politique explique quelles données sont en jeu lorsque vous utilisez l’application, qui les traite et quels choix s’offrent à vous.</p>
+<div class="summary">
+<p><strong>En bref</strong></p>
+<ul>
+<li>Aucun compte, aucune connexion. L’application elle-même ne nous transmet pas vos données.</li>
+<li>Vos parties sont enregistrées sur votre appareil et, si vous utilisez iCloud, dans votre propre iCloud — nous n’y avons pas accès.</li>
+<li>Aucune publicité, aucun suivi.</li>
+<li>Si vous nous écrivez, nous utilisons votre message uniquement pour vous répondre.</li>
+<li>Questions ou demandes : <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
+</ul>
+</div>
+<h2>1. Responsable</h2>
+<p>L’application est fournie par Chien-Ting Liao, développeur indépendant à Taïwan, qui est responsable du traitement des renseignements personnels lié à l’application et agit aussi comme responsable de la protection des renseignements personnels au sens de la loi québécoise — de même que comme Data Protection Officer au sens de la PDPA de Singapour, Privacy Officer au sens de la loi néo-zélandaise, 개인정보 보호책임자 au sens de la PIPA coréenne et Data Protection Officer au sens de la Data Privacy Act des Philippines. L’adresse de contact ci-dessous est aussi notre canal de communication avec les personnes concernées au sens de la LGPD brésilienne. Contact : <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>. Adresse postale communiquée sur demande par courriel.</p>
+<h2>2. Ce que l’application ne recueille pas</h2>
+<p>L’application ne demande ni inscription ni compte. Elle n’obtient pas votre identifiant Apple, votre nom, votre adresse courriel ni votre numéro de téléphone, et ne demande pas l’accès à vos contacts, à vos photos, à vos données de localisation, à l’appareil photo, au microphone ni à vos données de santé. Nous n’exploitons aucun serveur ; l’application elle-même ne nous envoie rien. Si vous avez choisi, dans les réglages d’iOS, de partager des données avec les développeurs d’apps, Apple peut nous fournir des données analytiques agrégées de l’App Store et des rapports de plantage qui ne vous identifient pas.</p>
+<h2>3. Données enregistrées sur votre appareil</h2>
+<p>L’application enregistre les éléments suivants sur votre appareil pour faire fonctionner le jeu :</p>
+<ul>
+<li>Historique des parties : règles (anglaises, brésiliennes, thaïes, turques, philippines ou russes), difficulté, couleur jouée, handicap, résultat, palier, score, temps utilisé (et temps passé par l’application en arrière-plan), nombre final de pièces et de dames, nombre de coups, nombre d’annulations et de nouvelles tentatives, reprise ou non de la partie, coups joués et temps de réflexion pour chacun, ainsi que les dates et heures de début et de fin de la partie ; pour une partie du Défi du jour, la date de ce défi</li>
+<li>Renseignements techniques enregistrés avec chaque partie : version de l’application, version de l’IA adverse et modèle d’appareil</li>
+<li>Renseignements de détection des modifications enregistrés avec chaque partie, et une clé de détection des modifications (section 4)</li>
+<li>Progression des Problèmes de finale et des Pièges : problèmes résolus, date de résolution et nombre de tentatives nécessaires</li>
+<li>Votre meilleur résultat au Rush de problèmes</li>
+<li>Une partie en cours, enregistrée pour que vous puissiez la reprendre, et, séparément, un Duel Pace en cours (règles, coups, temps et nombre d’annulations de chaque joueur, et moment où il a commencé)</li>
+<li>Préférences : langue de l’interface ; activation ou non du son, de la musique, du tic-tac et du retour haptique ; confirmation en deux temps ; mémorisation ou non de vos derniers réglages de partie, et ces réglages (difficulté, couleur, handicap et règles) ; lancement ou non du Défi du jour à votre niveau maximal ; si vous avez déjà vu le tutoriel ; l’activation du Rappel quotidien ; le moment où vous avez ouvert l’application pour la dernière fois, qui sert à arrêter le rappel après trois jours sans ouverture ; et des renseignements servant à déterminer quand s’affichent la fenêtre d’évaluation de l’App Store et, de temps à autre, l’écran d’astuces après une partie</li>
+</ul>
+<p>Ces données sont enregistrées sur votre appareil, et nous n’y avons pas accès. Si la synchronisation iCloud est activée, l’historique des parties, la progression des Problèmes de finale et des Pièges, ainsi que le meilleur résultat au Rush de problèmes sont aussi conservés dans votre propre iCloud (section 4) ; les préférences, la partie en cours et le Duel Pace en cours ne sont pas synchronisés. Vous pouvez effacer tout l’historique des parties à tout moment depuis Moi ▸ Statistiques ▸ Effacer (si la synchronisation iCloud est activée, il est alors aussi supprimé de vos autres appareils) ; votre rang, les niveaux débloqués et les succès liés aux parties sont calculés à partir de cet historique et sont donc eux aussi réinitialisés, tandis que la progression des Problèmes de finale et des Pièges, le meilleur résultat au Rush de problèmes et toute partie en cours sont conservés. Supprimer l’application efface ce qui est enregistré sur cet appareil, sauf la clé de détection des modifications, qui peut demeurer dans le trousseau d’iOS ; cela ne supprime pas vos données iCloud (section 4).</p>
+<p>Si la sauvegarde de votre appareil iOS est activée, votre propre sauvegarde peut inclure ces données. Cette sauvegarde est conservée dans votre compte Apple et gérée par Apple ; nous ne pouvons pas la lire.</p>
+<p><strong>Rappel quotidien.</strong> Si vous activez le Rappel quotidien (Moi ▸ Réglages), l’application demande à iOS l’autorisation d’afficher des notifications et programme une notification sur cet appareil uniquement. L’heure est calculée sur l’appareil à partir de votre historique des parties, y compris les parties synchronisées par votre propre iCloud ; rien n’est envoyé ni à nous ni à aucun serveur. Vous pouvez le désactiver à tout moment dans les Réglages de l’application ou dans les réglages d’iOS.</p>
+<p><strong>Données laissées par les versions précédentes.</strong> La version 1.0 de l’application affichait des publicités de Google AdMob. Depuis la version 1.1, l’application ne contient aucun logiciel de publicité et, à chaque lancement, elle supprime les données que l’ancien logiciel de publicité a pu laisser dans l’espace de stockage propre à l’application sur votre appareil (ses préférences, fichiers, caches et témoins de connexion). Cela ne touche ni vos données de jeu, ni la clé de détection des modifications, ni les préférences propres à l’application.</p>
+<h2>4. Synchronisation iCloud</h2>
+<p>Si vous êtes connecté à iCloud et avez autorisé l’application à l’utiliser, votre historique des parties et votre progression des Problèmes de finale et des Pièges sont synchronisés dans votre propre base de données iCloud privée, et votre meilleur résultat au Rush de problèmes dans votre propre stockage clé-valeur iCloud, afin d’être conservés lors d’un changement d’appareil ou d’une réinstallation. La synchronisation est activée par défaut. Une clé générée aléatoirement, servant uniquement à détecter toute modification de vos parties, est conservée dans le trousseau d’iOS ; sa synchronisation entre vos appareils dépend de votre réglage Trousseau iCloud. Elle ne contient aucun renseignement personnel.</p>
+<p>Ces données se trouvent dans votre propre espace iCloud, protégé par votre compte Apple. Nous ne pouvons ni les lire, ni les modifier, ni les supprimer.</p>
+<p>Supprimer l’application ne supprime pas ces données iCloud. Pour les supprimer, allez dans Réglages › [votre nom] › iCloud › Gérer le stockage, choisissez Dames Pace et supprimez ses données (les libellés peuvent varier selon la version d’iOS). L’application n’offre pour l’instant aucune option permettant de supprimer le meilleur résultat au Rush de problèmes ni la clé de détection des modifications ; même après ces étapes, ce résultat peut demeurer dans votre iCloud et la clé dans le trousseau d’iOS. Ni l’un ni l’autre ne contient de renseignements personnels.</p>
+<p>Vous pouvez désactiver à tout moment l’accès de l’application à iCloud dans les réglages d’iOS pour arrêter la synchronisation. L’historique des parties et la progression des problèmes synchronisés par iCloud sont alors retirés de cet appareil ; ils restent dans votre iCloud et reviennent si vous réactivez l’accès de l’application à iCloud. L’application continue de fonctionner entre-temps. Cela n’a aucun effet sur la clé de détection des modifications, qui suit votre réglage Trousseau iCloud.</p>
+<h2>5. Aucune publicité ni aucun suivi</h2>
+<p>L’application n’affiche aucune publicité et ne contient aucun logiciel tiers de publicité, d’analyse ou de suivi. Elle ne vous suit pas dans les applications et sites Web d’autres entreprises, n’utilise pas l’identifiant publicitaire de votre appareil et ne vous demande jamais l’autorisation de vous suivre.</p>
+<p>Les courtes astuces sur le jeu de dames et l’invitation à évaluer l’application qui s’affichent dans l’application font partie de l’application elle-même : elles ne sont pas chargées depuis Internet. Le lien « Écrire un avis sur l'App Store » des Réglages ouvre la page de l’application dans l’App Store ; la fenêtre d’évaluation de l’App Store est affichée par iOS, et toute note ou tout avis que vous envoyez est traité par Apple.</p>
+<h2>6. Courriels que vous nous envoyez</h2>
+<p>Si vous communiquez avec nous, nous recevons votre adresse courriel, le nom que vous indiquez le cas échéant et le contenu de votre message. Nous les utilisons uniquement pour vous répondre et traiter votre demande (y compris une demande relative à la vie privée), et ne les communiquons à personne d’autre que nos fournisseurs de messagerie (le service de transfert de courriel du domaine et Gmail de Google, dont les serveurs se trouvent notamment aux États-Unis). Les messages sont conservés uniquement dans un compte de messagerie protégé par mot de passe et ne sont pas copiés ailleurs. Nous supprimons les courriels de soutien dans les deux ans suivant la clôture de votre demande, sauf s’il faut les conserver plus longtemps pour une réclamation juridique. Nous n’utilisons que des services tiers qui protègent vos données au moins au niveau décrit dans la présente politique. Nous écrire est facultatif : si vous ne le faites pas, vous pouvez quand même utiliser toutes les fonctionnalités de l’application ; nous ne pourrons simplement pas vous répondre.</p>
+<h2>7. Fondements juridiques (lorsque la loi en exige un)</h2>
+<ul>
+<li>Réponse à vos courriels : votre demande et notre intérêt légitime à y répondre.</li>
+<li>Données de jeu sur votre appareil et dans votre iCloud : nous ne les recueillons pas ; elles sont conservées de votre côté pour faire fonctionner l’application.</li>
+</ul>
+<h2>8. Communication de renseignements à l’extérieur de votre pays</h2>
+<p>Nous sommes établis à Taïwan. Les courriels de soutien sont conservés par nos fournisseurs de messagerie aux États-Unis et dans d’autres pays ou territoires. Si vous utilisez iCloud, vos données de jeu sont conservées par Apple dans votre propre espace iCloud, qui peut se trouver à l’extérieur de votre pays ou territoire ; nous ne les recevons pas. Ces pays ou territoires peuvent avoir des règles de protection des renseignements personnels différentes de celles de votre lieu de résidence, y compris du Québec. La conservation de votre message chez nos fournisseurs de messagerie est nécessaire pour répondre à votre demande ; nous ne le communiquons nulle part ailleurs.</p>
+<h2>9. Ce que nous ne faisons pas</h2>
+<ul>
+<li>Nous ne vendons pas vos renseignements personnels et ne les communiquons pas à des fins publicitaires.</li>
+<li>Nous ne créons pas de profils d’utilisateurs.</li>
+<li>« Do Not Track » : l’application ne vous suit pas (section 5). Ce n’est pas un navigateur Web et elle ne reçoit pas les signaux « Do Not Track » ; elle fonctionne donc de la même façon dans les deux cas.</li>
+</ul>
+<h2>10. Enfants</h2>
+<p>L’application s’adresse au grand public : son contenu convient à tous les âges, mais elle ne vise pas les enfants de moins de 13 ans (ou de l’âge fixé par la loi locale, par exemple 14 ans en Corée) et ne fait pas partie de la catégorie Enfants de l’App Store. Nous ne recueillons pas sciemment de renseignements personnels sur des enfants. Si vous êtes parent ou tuteur et croyez que votre enfant nous a transmis des renseignements personnels (par exemple par courriel), communiquez avec nous et nous les supprimerons.</p>
+<p>Pour les parents : l’application ne comporte ni clavardage ni autre contact entre joueurs, ni publicité, ni achat, ni compte, et elle n’envoie aucune notification à moins que le Rappel quotidien soit activé. Sa classification par âge pour votre pays ou territoire figure sur sa page de l’App Store, et vous pouvez utiliser Temps d’écran dans iOS pour en limiter l’utilisation. Pour signaler toute préoccupation concernant la sécurité des enfants dans l’application, écrivez à <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>.</p>
+<p>Si le système d’Apple indique que la loi de votre région l’exige, l’application demande au système votre tranche d’âge (moins de 13 ans, 13 à 15 ans, 16 ou 17 ans, ou 18 ans et plus) — et non votre date de naissance. Elle le fait au plus une fois à chaque lancement, uniquement depuis l’onglet Accueil de l’application et jamais pendant une partie ; la demande est traitée par iOS, qui peut vous demander si vous acceptez de la communiquer. Le résultat n’est utilisé que sur votre appareil, pour la vérification d’âge exigée par la loi ; il n’est ni conservé, ni synchronisé, ni envoyé nulle part, et l’application fonctionne de la même façon quel que soit le résultat.</p>
+<h2>11. Vos droits</h2>
+<p>Selon les lois de l’endroit où vous vivez, vous pouvez avoir le droit d’accéder à vos renseignements personnels, de les faire rectifier ou supprimer, d’en restreindre le traitement ou de vous y opposer, à la portabilité, et de retirer votre consentement.</p>
+<ul>
+<li>Vos données de jeu : vous les contrôlez directement — consultez votre historique des parties et votre progression dans l’application ; effacez l’historique des parties depuis l’écran Statistiques, supprimez l’application ou supprimez les données iCloud dans les réglages d’iOS (section 4) ; arrêtez la synchronisation en désactivant l’accès de l’application à iCloud (section 4).</li>
+<li>Courriels que vous nous avez envoyés : écrivez à <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>.</li>
+</ul>
+<p>Nous répondons dans un délai de 30 jours ; lorsque la loi le permet, ce délai peut être prolongé d’au plus 30 jours et nous vous en indiquerons la raison. Si la loi locale prévoit un délai plus court, nous le respectons : par exemple, à Hong Kong, une demande d’accès présentée en vertu de la Personal Data (Privacy) Ordinance reçoit une réponse dans les 40 jours suivant sa réception, même en cas de prolongation ; en Malaisie, en vertu de la Personal Data Protection Act 2010, dans un délai de 21 jours, ou de 14 jours de plus si nous vous indiquons par écrit, avant l’échéance, pourquoi il nous faut plus de temps ; au Brésil, une demande de confirmation ou d’accès concernant vos données reçoit une réponse complète dans un délai de 15 jours. Ces exemples ne constituent pas un exposé complet des règles locales et ne limitent aucun des droits que vous confère la loi de votre lieu de résidence. Nous pourrions devoir vérifier votre identité. Au Brésil, vos droits au titre de la LGPD comprennent aussi la confirmation que nous traitons vos données, l’anonymisation, le blocage ou la suppression des données non nécessaires, l’information sur les entités avec lesquelles nous les partageons, et l’information sur la possibilité de ne pas donner votre consentement et sur ses conséquences (nous écrire est facultatif — section 6). Si vous n’êtes pas satisfait de la façon dont nous avons traité vos données, vous pouvez d’abord nous adresser une plainte à <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> ; nous accusons réception des plaintes dans un délai de 30 jours. Vous pouvez aussi porter plainte auprès de l’autorité de protection des renseignements personnels de votre région — par exemple la Commission d’accès à l’information du Québec, le Commissariat à la protection de la vie privée du Canada, l’Office of the Privacy Commissioner for Personal Data de Hong Kong, le Personal Data Protection Commissioner de Malaisie, l’Information Commission (ICO) du Royaume-Uni, la National Privacy Commission des Philippines ou l’Agência Nacional de Proteção de Dados (ANPD) du Brésil.</p>
+<h2>12. Conservation</h2>
+<ul>
+<li>Sur votre appareil et dans votre iCloud : jusqu’à ce que vous les supprimiez (sections 3 et 4). Le meilleur résultat au Rush de problèmes conservé dans iCloud et la clé de détection des modifications peuvent demeurer indéfiniment, car l’application ne peut pas les supprimer (section 4).</li>
+<li>Courriels de soutien : supprimés dans les deux ans suivant la clôture de votre demande (section 6).</li>
+</ul>
+<h2>13. Modifications de la présente politique</h2>
+<p>Si la présente politique change, nous mettrons cette page à jour et modifierons la date de « dernière mise à jour ». Les changements importants seront aussi mentionnés dans les notes de version de la prochaine mise à jour de l’application.</p>
+<h2>14. Nous joindre</h2>
+<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> (adresse postale sur demande)</p>
+<div class="note">
+<p><strong>Note technique.</strong> Le manifeste de confidentialité de l’application (PrivacyInfo.xcprivacy) ne déclare qu’une seule API dont l’usage doit être justifié (« required reason API ») : les préférences utilisateur (user defaults, CA92.1), utilisées pour enregistrer vos préférences. Il ne déclare aucun suivi, aucun domaine de suivi et aucun type de données recueillies, car l’application elle-même n’effectue aucune requête réseau vers nous ni vers aucun tiers. La synchronisation utilise CloudKit d’Apple par l’intermédiaire de SwiftData, en écrivant uniquement dans votre base de données privée, ainsi que le stockage clé-valeur iCloud pour le meilleur résultat au Rush de problèmes. L’application utilise le framework Network d’Apple uniquement pour vérifier si l’appareil est en ligne, afin que l’écran Réglages puisse afficher l’état de la synchronisation.</p>
+</div>
+</section>
+
+<hr>
+
+<section id="ja" lang="ja">
+<p class="updated">最終更新:2026年12月24日・バージョン 1.1 以降に適用</p>
+<p>チェッカー Pace(以下「本アプリ」)は、台湾在住の個人開発者 Chien-Ting Liao(以下「当方」)が開発・運営しています。本ポリシーは、本アプリの利用時にどのような情報が関わるか、誰が取り扱うか、利用者がどのような選択をできるかを説明します。この日本語版は英語の原文を便宜上翻訳したものです。内容に相違がある場合は英語版が優先します。</p>
+<div class="summary">
+<p><strong>要約</strong></p>
+<ul>
+<li>アカウント登録もサインインも不要です。本アプリ自体が利用者の情報を当方に送ることはありません。</li>
+<li>対局の記録は利用者の端末に、iCloud を使う場合は利用者自身の iCloud に保存され、当方は見ることができません。</li>
+<li>広告は表示せず、トラッキングも行いません。</li>
+<li>メールをいただいた場合は、返信のためにのみ使用します。</li>
+<li>お問い合わせ・ご請求:<a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
+</ul>
+</div>
+<h2>1. 事業者・責任者</h2>
+<p>本アプリは台湾の個人開発者 Chien-Ting Liao が提供し、本アプリにおける個人情報の取扱いに責任を負うとともに、プライバシー責任者を務めます。これには、シンガポール PDPA のデータ保護責任者、ニュージーランド プライバシー法の Privacy Officer、ケベック州法の個人情報保護責任者、韓国 個人情報保護法の個人情報保護責任者(개인정보 보호책임자)、フィリピン データプライバシー法のデータ保護責任者としての役割が含まれます。下記の連絡先は、ブラジル LGPD に基づくデータ主体からのご連絡の窓口でもあります。連絡先:<a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>。住所はメールでご請求いただければ遅滞なくお知らせします。</p>
+<h2>2. 本アプリが収集しない情報</h2>
+<p>本アプリは登録やアカウントを必要とせず、Apple ID、氏名、メールアドレス、電話番号を取得しません。連絡先、写真、位置情報、カメラ、マイク、健康データへのアクセスも求めません。当方はサーバーを運用しておらず、本アプリ自体は当方に何も送信しません。iOS の設定で App デベロッパとの共有に同意している場合、Apple から、利用者を特定しない App Store の集計分析データとクラッシュレポートが当方に提供されることがあります。</p>
+<h2>3. 端末に保存される情報</h2>
+<p>本アプリはゲーム機能を提供するため、次の情報を利用者の端末に保存します。</p>
+<ul>
+<li>対局記録:ルール(イギリス式、ブラジル式、タイ式、トルコ式、フィリピン式、ロシア式のいずれか)、難易度、利用者の駒の色、ハンデ、勝敗、メダル(金・銀・銅)、スコア、所要時間(および本アプリがバックグラウンドにあった時間)、終局時の駒数とキング数、手数、待ったとリトライの回数、中断から再開した対局かどうか、棋譜と各手にかけた時間、対局の開始日時と終了日時、デイリーチャレンジの対局の場合はそのチャレンジの日付</li>
+<li>対局記録ごとに保存される技術情報:アプリのバージョン、コンピュータ対戦相手のバージョン、端末の機種</li>
+<li>対局記録ごとに保存される改ざん検出用の情報と、改ざん検出用の鍵(第4項)</li>
+<li>詰めチェッカー・罠の進捗:解いた問題、解いた日時、解くまでに要した挑戦回数</li>
+<li>タイムラッシュの最高記録</li>
+<li>未完了の対局(再開できるよう保存されます)、およびそれとは別に保存される未完了の Pace 対決(ルール、棋譜、各プレイヤーの使用時間と待ったの回数、開始日時)</li>
+<li>設定:表示言語、効果音・メニュー音楽・カウントダウン音・触覚のオン/オフ、2タップ確認、前回の対局設定を記憶するかどうかとその設定(難易度、色、ハンデ、ルール)、デイリーチャレンジを解放済みの最高難度で始めるかどうか、チュートリアルを見たかどうか、「毎日のお知らせ」のオン/オフ、3日続けて本アプリを開かなかったときにお知らせを止めるための、本アプリを最後に開いた日時、および App Store の評価ダイアログと対局後にときどき表示される豆知識の画面をいつ表示するかを決めるための情報</li>
+</ul>
+<p>これらは端末に保存され、当方は見ることができません。iCloud 同期がオンの場合、対局記録、詰めチェッカー・罠の進捗、タイムラッシュの最高記録は利用者自身の iCloud にも保存されます(第4項)。設定、未完了の対局、未完了の Pace 対決は同期されません。「マイページ ▸ 戦績 ▸ 消去」からいつでもすべての対局記録を消去できます(iCloud 同期がオンの場合は、他の端末の記録も削除されます)。ランク、解放済みの難易度、対局に基づく実績はこれらの記録から算出されるため、あわせてリセットされます。詰めチェッカー・罠の進捗、タイムラッシュの最高記録、未完了の対局は残ります。本アプリを削除するとこの端末に保存されたデータは消えますが、改ざん検出用の鍵は iOS のキーチェーンに残ることがあります。また、iCloud のデータは消えません(第4項)。</p>
+<p>iOS の端末バックアップをオンにしている場合、利用者自身のバックアップにこれらのデータが含まれることがあります。このバックアップは利用者の Apple アカウントに保管され、Apple が管理しています。当方は読み取ることができません。</p>
+<p><strong>毎日のお知らせ:</strong> 「毎日のお知らせ」(マイページ ▸ 設定)をオンにすると、本アプリは iOS に通知を表示する許可を求め、この端末内でのみ通知を予約します。通知の時刻は、利用者自身の iCloud を通じて同期された記録を含む対局記録をもとに端末内で算出され、当方にも、いかなるサーバーにも何も送信されません。本アプリの設定または iOS の設定で、いつでもオフにできます。</p>
+<p><strong>以前のバージョンが残したデータ:</strong> 本アプリのバージョン 1.0 では Google AdMob の広告を表示していました。バージョン 1.1 以降の本アプリは広告用ソフトウェアを一切含まず、起動のたびに、以前の広告用ソフトウェアが端末内の本アプリ専用の保存領域に残した可能性のあるデータ(その設定、ファイル、キャッシュ、Cookie)を削除します。この処理が利用者のゲームデータ、改ざん検出用の鍵、本アプリ自体の設定に影響することはありません。</p>
+<h2>4. iCloud 同期</h2>
+<p>iCloud にサインインし、本アプリの iCloud 利用を許可している場合、対局記録と詰めチェッカー・罠の進捗は利用者自身の iCloud の非公開データベースに、タイムラッシュの最高記録は利用者自身の iCloud のキーバリューストレージに同期され、機種変更や再インストール後も引き継がれます。同期は初期設定でオンになっています。記録の改ざん検出にのみ使う無作為に生成された鍵は iOS のキーチェーンに保存され、端末間で同期されるかどうかは利用者の iCloud キーチェーンの設定に従います。この鍵に個人情報は含まれません。</p>
+<p>このデータは利用者の Apple アカウントで保護された利用者自身の iCloud 領域にあり、当方は閲覧・変更・削除できません。</p>
+<p>本アプリを削除しても iCloud のデータは削除されません。削除するには「設定 › [ユーザ名] › iCloud › ストレージを管理」でチェッカー Pace を選び、データを削除してください(iOS のバージョンにより表記が異なる場合があります)。なお、本アプリには現在、タイムラッシュの最高記録と改ざん検出用の鍵を削除する機能がありません。上記の手順の後も、最高記録は iCloud に、鍵は iOS のキーチェーンに残ることがあります。いずれも個人情報は含みません。</p>
+<p>iOS の設定で、いつでも本アプリの iCloud アクセスをオフにして同期を停止できます。オフにすると、iCloud で同期された対局記録と問題の進捗はその端末から取り除かれますが、利用者自身の iCloud には残り、本アプリの iCloud アクセスを再びオンにすると戻ります。その間も本アプリは通常どおり動作します。ただし、改ざん検出用の鍵には影響せず、鍵は iCloud キーチェーンの設定に従います。</p>
+<h2>5. 広告・トラッキングなし</h2>
+<p>本アプリは広告を表示せず、第三者の広告・分析・トラッキング用ソフトウェアを一切含みません。他社のアプリやウェブサイトをまたいで利用者をトラッキングせず、端末の広告識別子を使用せず、トラッキングの許可を求めることもありません。</p>
+<p>本アプリ内に表示されるチェッカーの短い豆知識と本アプリの評価のお願いは、本アプリに組み込まれた内容です。インターネットから読み込まれることはありません。設定の「App Store でレビューを書く」リンクは、App Store の本アプリのページを開きます。App Store の評価ダイアログは iOS が表示し、送信された評価やレビューは Apple が取り扱います。</p>
+<h2>6. 当方へのメール</h2>
+<p>お問い合わせいただくと、メールアドレス、記載された氏名、メッセージの内容を受け取ります。これらは返信とご請求(プライバシーに関するご請求を含みます)の対応にのみ使用し、メールサービス事業者(ドメインのメール転送サービスおよび Google の Gmail。米国などのサーバーに保存されます)以外には提供しません。メッセージはパスワードで保護されたメールアカウントにのみ保管し、他へ複製しません。ご用件の完了後 2 年以内に削除します。ただし、法的請求への対応のため長く保管する必要がある場合を除きます。当方は、本ポリシーに記載した水準以上に利用者の情報を保護する第三者サービスのみを利用します。当方へのご連絡は任意です。ご連絡いただかなくても本アプリのすべての機能をご利用いただけます。ただし、当方から返信することはできません。</p>
+<h2>7. 法的根拠(適用される法律で必要な場合)</h2>
+<ul>
+<li>メールへの返信:利用者のご請求、および返信するための当方の正当な利益</li>
+<li>端末と iCloud のゲームデータ:当方は収集しません。本アプリの機能を提供するために利用者側に保存されます</li>
+</ul>
+<h2>8. 外国への移転</h2>
+<p>当方は台湾にいます。サポートメールはメールサービス事業者により米国およびその他の国・地域で保存されます。iCloud を使う場合、ゲームデータは Apple により利用者自身の iCloud 領域に保存され、その保存先は利用者の国・地域の外にある場合があります。当方はこのデータを受け取りません。これらの国・地域の個人情報保護制度は、利用者のお住まいの地域と異なる場合があります。ご請求に回答するためには、メッセージをメールサービス事業者のもとに保管する必要があります。当方がこれ以外の先にメッセージを提供することはありません。</p>
+<h2>9. 当方が行わないこと</h2>
+<ul>
+<li>個人データを販売せず、広告のために共有することもありません。</li>
+<li>利用者のプロファイルを作成しません。</li>
+<li>Do Not Track:本アプリは利用者をトラッキングしません(第5項)。ウェブブラウザではなく「Do Not Track」シグナルを受け取らないため、シグナルの有無にかかわらず動作は同じです。</li>
+</ul>
+<h2>10. 子ども</h2>
+<p>本アプリは一般向けで、内容は全年齢に適していますが、13 歳未満(または韓国の 14 歳など、現地の法律が定める年齢未満)の子どもを対象としたものではなく、App Store のキッズカテゴリにも参加していません。当方が子どもの個人情報を意図的に収集することはありません。保護者の方で、お子さまが当方に個人情報を送ったと思われる場合(メールなど)はご連絡ください。削除いたします。</p>
+<p>保護者の方へ:本アプリには、チャットなどプレイヤー同士の連絡手段、広告、購入、アカウントはありません。「毎日のお知らせ」をオンにしない限り、通知も送りません。お住まいの国・地域での年齢区分は App Store の本アプリのページに表示されます。iOS の「スクリーンタイム」で利用時間を制限することもできます。子どもの安全について気になる点があれば、<a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> までメールでお知らせください。</p>
+<p>お住まいの地域の法律で必要であると Apple のシステムが示す場合、本アプリはシステムに利用者の年齢層(13 歳未満、13〜15 歳、16〜17 歳、18 歳以上のいずれか)を求めます。生年月日ではありません。求めるのは起動ごとに最大 1 回、本アプリの「ホーム」タブにいるときだけで、対局中には求めません。この要求は iOS が処理し、共有するかどうかを尋ねる画面が表示されることがあります。この結果は、法律で求められる年齢確認のためにのみ端末内で使われ、保存・同期・送信されることはありません。結果にかかわらず、本アプリの動作は同じです。</p>
+<h2>11. 利用者の権利</h2>
+<p>お住まいの地域の法律により、個人情報の開示、訂正、削除、利用停止・処理の制限、処理への異議、データポータビリティ、同意の撤回を求める権利がある場合があります。</p>
+<ul>
+<li>ゲームデータ:利用者が直接管理できます — 対局記録と進捗はアプリ内で確認でき、「戦績」画面での対局記録の消去、アプリの削除、iOS の設定での iCloud データの削除(第4項)により削除できます。本アプリの iCloud アクセスをオフにすれば同期を停止できます(第4項)。</li>
+<li>当方へのメール:<a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> までご請求ください。</li>
+</ul>
+<p>30 日以内に回答します。法律で認められる場合は最長 30 日延長することがあり、その理由をお知らせします。現地の法律がより短い期限を定めている場合は、その期限に従います。たとえば香港では、Personal Data (Privacy) Ordinance に基づく開示請求には、延長する場合でも受領から 40 日以内に回答し、マレーシアでは Personal Data Protection Act 2010 に基づき 21 日以内に、それまでに理由を書面でお知らせした場合はさらに 14 日以内に回答します。ブラジルでは、データ処理の有無の確認または開示の請求に、15 日以内に完全な形で回答します。これらの例は各地の規定をすべて示したものではなく、お住まいの地域の法律に基づく利用者の権利を制限するものではありません。ご本人確認をお願いする場合があります。ブラジルでは、LGPD に基づく利用者の権利には、当方がデータを処理しているかどうかの確認、不要なデータの匿名化・ブロック・削除、データの共有先に関する情報、同意しないことができる旨とその結果に関する情報も含まれます(当方へのご連絡は任意です。第6項)。当方によるデータの取扱いにご不満がある場合は、まず <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> まで当方に苦情をお寄せください。30 日以内に受領した旨をご連絡します。お住まいの地域のデータ保護当局に苦情を申し立てることもできます(例:日本の個人情報保護委員会、香港の Office of the Privacy Commissioner for Personal Data、マレーシアの Personal Data Protection Commissioner、英国の Information Commission(ICO)、フィリピンの National Privacy Commission、ブラジルの Agência Nacional de Proteção de Dados(ANPD))。</p>
+<h2>12. 保存期間</h2>
+<ul>
+<li>端末と iCloud のデータ:利用者が削除するまで(第3項・第4項)。ただし、iCloud 上のタイムラッシュの最高記録と改ざん検出用の鍵は本アプリから削除できないため、期限なく残ることがあります(第4項)</li>
+<li>サポートメール:ご用件の完了後 2 年以内に削除(第6項)</li>
+</ul>
+<h2>13. ポリシーの変更</h2>
+<p>本ポリシーを変更する場合はこのページを更新し、「最終更新」の日付を改めます。重要な変更は、次のアプリ更新のリリースノートでもお知らせします。</p>
+<h2>14. お問い合わせ</h2>
+<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>(住所はご請求に応じてお知らせします)</p>
+<div class="note">
+<p><strong>技術的な補足:</strong> 本アプリのプライバシーマニフェスト(PrivacyInfo.xcprivacy)で宣言している、理由の申告が必要な API は 1 つだけです。利用者の設定の保存に使うユーザデフォルト(CA92.1)です。トラッキング、トラッキングドメイン、収集するデータの種類はいずれも宣言していません。本アプリ自体が当方や第三者に対してネットワーク通信を一切行わないためです。同期には SwiftData を通じて Apple の CloudKit を使用し、書き込むのは利用者の非公開データベースのみです。タイムラッシュの最高記録には iCloud のキーバリューストレージを使用します。本アプリは、設定画面に同期状態を表示するため、端末がオンラインかどうかの確認にのみ Apple の Network フレームワークを使用します。</p>
+</div>
+</section>
+
+<hr>
+
+<section id="pt" lang="pt-BR">
+<p class="updated">Última atualização: 24 de dezembro de 2026 · Aplica-se à versão 1.1 e posteriores</p>
+<p>O Damas Pace (“o App”) é desenvolvido e mantido por Chien-Ting Liao, desenvolvedor individual sediado em Taiwan (“nós”). Esta política explica quais dados estão envolvidos quando você usa o App, quem os trata e quais escolhas você tem. A versão em inglês é a original; as versões em outros idiomas são traduções oferecidas por conveniência e, em caso de divergência, prevalece a versão em inglês.</p>
+<div class="summary">
+<p><strong>Em resumo</strong></p>
+<ul>
+<li>Sem conta e sem login. O próprio App não envia seus dados para nós.</li>
+<li>Seus registros de partidas ficam no seu aparelho e, se você usa o iCloud, no seu próprio iCloud — nós não conseguimos vê-los.</li>
+<li>Sem anúncios e sem rastreamento.</li>
+<li>Se você nos enviar um e-mail, usaremos sua mensagem apenas para responder.</li>
+<li>Dúvidas ou solicitações: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></li>
+</ul>
+</div>
+<h2>1. Quem é o responsável</h2>
+<p>O App é fornecido por Chien-Ting Liao, desenvolvedor individual em Taiwan, que é o controlador responsável pela forma como o App trata dados pessoais e também atua como responsável pela privacidade do App — inclusive como Data Protection Officer nos termos da PDPA de Singapura, Privacy Officer nos termos do Privacy Act da Nova Zelândia, pessoa responsável pela proteção de informações pessoais nos termos da legislação de Quebec, diretor de privacidade (개인정보 보호책임자) nos termos da PIPA da Coreia e Data Protection Officer nos termos do Data Privacy Act das Filipinas. O endereço de contato abaixo também é o nosso canal de comunicação com os titulares de dados nos termos da LGPD do Brasil. Contato: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>. Um endereço postal pode ser fornecido mediante solicitação por e-mail.</p>
+<h2>2. O que o App não coleta</h2>
+<p>O App não exige cadastro nem conta. Ele não obtém seu ID Apple, nome, endereço de e-mail ou número de telefone, e não pede acesso aos seus contatos, fotos, localização, câmera, microfone ou dados de saúde. Não operamos servidores; o próprio App não nos envia nada. Se você optou, nos Ajustes do iOS, por compartilhar dados com desenvolvedores de apps, a Apple pode nos fornecer análises agregadas da App Store e relatórios de falhas que não identificam você.</p>
+<h2>3. Dados armazenados no seu aparelho</h2>
+<p>O App armazena o seguinte no seu aparelho para oferecer os recursos do jogo:</p>
+<ul>
+<li>Registros de partidas: regras (inglesas, brasileiras, tailandesas, turcas, filipinas ou russas), dificuldade, a cor com que você jogou, vantagem, resultado, faixa, pontuação, tempo usado (e o tempo que o App passou em segundo plano), número final de peças e de damas, número de lances, quantas vezes você usou desfazer e repetir, se a partida foi retomada, os lances jogados e quanto tempo você levou em cada lance, e quando a partida começou e terminou; numa partida do Desafio do dia, a data desse desafio</li>
+<li>Informações técnicas salvas com cada registro de partida: versão do App, versão do adversário controlado pelo computador e modelo do aparelho</li>
+<li>Informações de detecção de adulteração salvas com cada registro de partida e uma chave de detecção de adulteração (§4)</li>
+<li>Progresso nos Problemas de final e nas Armadilhas: quais problemas você resolveu, quando e quantas tentativas foram necessárias</li>
+<li>Seu melhor resultado no Rush de problemas</li>
+<li>Uma partida em andamento, salva para que você possa retomá-la, e, separadamente, um Duelo Pace não terminado (regras, lances, o tempo e o número de desfazer de cada jogador, e quando começou)</li>
+<li>Preferências: idioma da interface; os ajustes de som, música, tique do contador e resposta tátil (ativados ou desativados); confirmação em dois toques; se a última escolha deve ser lembrada, e essa escolha (dificuldade, cor, vantagem e regras); se o Desafio do dia começa no seu nível mais alto; se você já viu o tutorial; o ajuste do Lembrete diário; quando você abriu o App pela última vez, usado para parar o lembrete após três dias sem abrir o App; e informações usadas para decidir quando aparecem a solicitação de avaliação da App Store e a tela ocasional de dicas após uma partida</li>
+</ul>
+<p>Esses dados ficam armazenados no seu aparelho, e nós não conseguimos vê-los. Se a sincronização iCloud estiver ativada, os registros de partidas, o progresso nos Problemas de final e nas Armadilhas, e o melhor resultado no Rush de problemas também são mantidos no seu próprio iCloud (§4); as preferências, a partida em andamento e o Duelo Pace não terminado não são sincronizados. Você pode apagar todos os registros de partidas a qualquer momento em Eu ▸ Estatísticas ▸ Limpar (se a sincronização iCloud estiver ativada, isso também os remove dos seus outros aparelhos); seu nível, os níveis desbloqueados e as conquistas baseadas em partidas são calculados a partir desses registros e, por isso, também são zerados, enquanto o progresso nos Problemas de final e nas Armadilhas, o melhor resultado no Rush de problemas e qualquer partida em andamento são mantidos. Apagar o App remove o que está armazenado neste aparelho, exceto a chave de detecção de adulteração, que pode permanecer no Keychain do iOS; isso não remove seus dados do iCloud (§4).</p>
+<p>Se o backup do aparelho estiver ativado no iOS, o seu próprio backup pode incluir esses dados. Esse backup fica na sua Conta Apple e é gerenciado pela Apple; nós não conseguimos lê-lo.</p>
+<p><strong>Lembrete diário.</strong> Se você ativar o Lembrete diário (Eu ▸ Ajustes), o App pede ao iOS permissão para mostrar notificações e agenda uma notificação somente neste aparelho. O horário é calculado no aparelho a partir dos seus registros de partidas, inclusive dos registros sincronizados pelo seu próprio iCloud; nada é enviado para nós nem para qualquer servidor. Você pode desativá-lo a qualquer momento nos Ajustes do App ou nos Ajustes do iOS.</p>
+<p><strong>Dados deixados por versões anteriores.</strong> A versão 1.0 do App exibia anúncios do Google AdMob. A partir da versão 1.1, o App não contém nenhum software de publicidade e, toda vez que é iniciado, apaga os dados que o software de publicidade anterior possa ter deixado no armazenamento do próprio App no seu aparelho (suas preferências, arquivos, caches e cookies). Isso não afeta seus dados de jogo, a chave de detecção de adulteração nem as preferências do próprio App.</p>
+<h2>4. Sincronização iCloud</h2>
+<p>Se você estiver conectado ao iCloud e tiver permitido que o App o use, seus registros de partidas e seu progresso nos Problemas de final e nas Armadilhas são sincronizados com o seu próprio banco de dados privado do iCloud, e seu melhor resultado no Rush de problemas com o seu próprio armazenamento de chave-valor do iCloud, para que sejam preservados numa troca de aparelho ou reinstalação. A sincronização vem ativada por padrão. Uma chave gerada aleatoriamente, usada apenas para detectar adulteração dos seus registros, é armazenada no Keychain do iOS; se ela é sincronizada entre seus aparelhos depende da sua configuração das Chaves do iCloud. Ela não contém nenhuma informação pessoal.</p>
+<p>Esses dados ficam no seu próprio armazenamento do iCloud, protegidos pela sua Conta Apple. Nós não conseguimos lê-los, modificá-los nem apagá-los.</p>
+<p>Apagar o App não remove esses dados do iCloud. Para apagá-los, vá em Ajustes › [seu nome] › iCloud › Gerenciar Armazenamento, escolha Damas Pace e apague os dados (os nomes podem variar entre versões do iOS). No momento, o App não oferece opção para apagar o melhor resultado no Rush de problemas nem a chave de detecção de adulteração; mesmo depois dos passos acima, o melhor resultado pode permanecer no seu iCloud e a chave no Keychain do iOS. Nenhum dos dois contém informações pessoais.</p>
+<p>Você pode desativar o acesso do App ao iCloud a qualquer momento nos Ajustes do iOS para interromper a sincronização. Os registros de partidas e o progresso nos problemas sincronizados pelo iCloud são então removidos desse aparelho; eles continuam no seu iCloud e voltam se você reativar o acesso do App ao iCloud. Enquanto isso, o App continua funcionando normalmente. Isso não afeta a chave de detecção de adulteração, que segue a sua configuração das Chaves do iCloud.</p>
+<h2>5. Sem publicidade nem rastreamento</h2>
+<p>O App não exibe anúncios e não contém nenhum software de terceiros de publicidade, análise ou rastreamento. Ele não rastreia você em apps ou sites de outras empresas, não usa o identificador de publicidade do seu aparelho e nunca pede permissão para rastrear você.</p>
+<p>As breves dicas sobre damas e o convite para avaliar o App exibidos no App fazem parte do próprio App: não são carregados da internet. O link “Avaliar na App Store” nos Ajustes abre a página do App na App Store; a solicitação de avaliação da App Store é exibida pelo iOS, e qualquer nota ou avaliação que você enviar é tratada pela Apple.</p>
+<h2>6. E-mails que você nos envia</h2>
+<p>Se você entrar em contato conosco, recebemos seu endereço de e-mail, qualquer nome que você incluir e o conteúdo da sua mensagem. Usamos esses dados apenas para responder e atender à sua solicitação (inclusive solicitações relacionadas à privacidade) e não os compartilhamos com ninguém além dos nossos provedores de e-mail (o serviço de encaminhamento de e-mail do domínio e o Gmail, do Google, que armazenam mensagens em servidores localizados inclusive nos Estados Unidos). As mensagens ficam apenas em uma conta de e-mail protegida por senha e não são copiadas para nenhum outro lugar. Apagamos os e-mails de suporte em até dois anos após o encerramento do seu caso, a menos que precisemos deles por mais tempo para lidar com uma reivindicação legal. Usamos apenas serviços de terceiros que protegem seus dados em um nível pelo menos equivalente ao descrito nesta política. Entrar em contato conosco é opcional: se você não o fizer, ainda poderá usar todos os recursos do App; apenas não poderemos responder a você.</p>
+<h2>7. Bases legais (quando a lei exige uma)</h2>
+<ul>
+<li>Responder aos seus e-mails: a sua solicitação e o nosso legítimo interesse em responder.</li>
+<li>Dados de jogo no seu aparelho e no seu iCloud: não são coletados por nós; ficam do seu lado para oferecer os recursos do App.</li>
+</ul>
+<h2>8. Transferências internacionais</h2>
+<p>Estamos sediados em Taiwan. Os e-mails de suporte são armazenados pelos nossos provedores de e-mail nos Estados Unidos e em outros países ou regiões. Se você usa o iCloud, seus dados de jogo são armazenados pela Apple no seu próprio armazenamento do iCloud, que pode estar fora do seu país ou região; nós não os recebemos. Esses países ou regiões podem ter regras de proteção de dados diferentes das do lugar onde você mora. Manter sua mensagem com nossos provedores de e-mail é necessário para responder à sua solicitação; não a repassamos para nenhum outro lugar.</p>
+<h2>9. O que não fazemos</h2>
+<ul>
+<li>Não vendemos seus dados pessoais nem os compartilhamos para fins de publicidade.</li>
+<li>Não criamos perfis de usuários.</li>
+<li>Do Not Track (“não rastrear”): o App não rastreia você (§5). Ele não é um navegador da web e não recebe sinais “Do Not Track”, então funciona da mesma forma em qualquer caso.</li>
+</ul>
+<h2>10. Crianças</h2>
+<p>O App é destinado ao público em geral: seu conteúdo é adequado a todas as idades, mas não é direcionado a crianças menores de 13 anos (ou abaixo da idade definida pela lei local, como 14 anos na Coreia) e não está na categoria Infantil da App Store. Não coletamos intencionalmente dados pessoais de crianças. Se você é pai, mãe ou responsável e acredita que seu filho nos enviou dados pessoais (por exemplo, por e-mail), entre em contato conosco e nós os apagaremos.</p>
+<p>Para pais e responsáveis: o App não tem chat nem outro contato entre jogadores, não tem anúncios, compras nem conta, e não envia notificações a menos que o Lembrete diário esteja ativado. A classificação etária para o seu país ou região aparece na página do App na App Store, e você pode usar o Tempo de Uso do iOS para limitar o tempo de uso. Para relatar qualquer preocupação sobre a segurança de crianças no App, envie um e-mail para <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>.</p>
+<p>Se o sistema da Apple indicar que a lei do lugar onde você mora exige isso, o App pede ao sistema a sua faixa etária (menos de 13, 13–15, 16–17, ou 18 anos ou mais) — não a sua data de nascimento. O App pede no máximo uma vez a cada vez que é iniciado, somente na aba Início e nunca durante uma partida; o iOS trata a solicitação e pode perguntar se você quer compartilhar. O resultado é usado apenas no seu aparelho, para a verificação de idade que a lei exige; não é armazenado, sincronizado nem enviado a lugar nenhum, e o App funciona da mesma forma qualquer que seja o resultado.</p>
+<h2>11. Seus direitos</h2>
+<p>Dependendo de onde você mora, você pode ter o direito de acessar, corrigir ou apagar seus dados pessoais, de restringir o tratamento ou se opor a ele, à portabilidade dos dados e de revogar o consentimento.</p>
+<ul>
+<li>Seus dados de jogo: você os controla diretamente — veja seus registros de partidas e seu progresso no App; apague os registros de partidas na tela Estatísticas, apague o App ou apague os dados do iCloud nos Ajustes do iOS (§4); interrompa a sincronização desativando o acesso do App ao iCloud (§4).</li>
+<li>E-mails que você nos enviou: faça sua solicitação pelo <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>.</li>
+</ul>
+<p>Respondemos em até 30 dias; quando a lei permitir, podemos prorrogar esse prazo por até mais 30 dias e informaremos o motivo. Quando a lei local fixar um prazo menor, nós o seguimos: por exemplo, em Hong Kong, um pedido de acesso a dados nos termos da Personal Data (Privacy) Ordinance é respondido em até 40 dias após o recebimento, mesmo com prorrogação; na Malásia, nos termos da Personal Data Protection Act 2010, em até 21 dias, ou em até mais 14 dias se, antes disso, informarmos por escrito por que precisamos de mais tempo; no Brasil, um pedido de confirmação ou de acesso aos seus dados é respondido de forma completa em até 15 dias. Esses exemplos não são uma descrição completa das regras locais e não limitam nenhum direito que você tenha pela lei do lugar onde mora. Podemos precisar confirmar sua identidade. No Brasil, seus direitos como titular nos termos da LGPD também incluem a confirmação da existência de tratamento dos seus dados, a anonimização, o bloqueio ou a eliminação de dados desnecessários, a informação sobre com quem compartilhamos seus dados e a informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa (entrar em contato conosco é opcional — §6). Se você não estiver satisfeito com a forma como tratamos seus dados, pode primeiro apresentar uma reclamação a nós pelo <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a>; confirmamos o recebimento das reclamações em até 30 dias. Você também pode apresentar reclamação à autoridade de proteção de dados do lugar onde mora — por exemplo, o Office of the Privacy Commissioner for Personal Data em Hong Kong, o Personal Data Protection Commissioner na Malásia, a Information Commission (ICO) no Reino Unido, a National Privacy Commission nas Filipinas ou a Agência Nacional de Proteção de Dados (ANPD) no Brasil.</p>
+<h2>12. Retenção de dados</h2>
+<ul>
+<li>No seu aparelho e no seu iCloud: até que você os apague (§3–§4). O melhor resultado no Rush de problemas no iCloud e a chave de detecção de adulteração podem permanecer indefinidamente, pois o App não consegue apagá-los (§4).</li>
+<li>E-mails de suporte: apagados em até dois anos após o encerramento do seu caso (§6).</li>
+</ul>
+<h2>13. Alterações nesta política</h2>
+<p>Se esta política mudar, atualizaremos esta página e revisaremos a data de “última atualização”. Alterações relevantes também serão indicadas nas notas da versão da próxima atualização do App.</p>
+<h2>14. Contato</h2>
+<p><a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a> (endereço postal disponível mediante solicitação)</p>
+<div class="note">
+<p><strong>Nota técnica.</strong> O manifesto de privacidade do App (PrivacyInfo.xcprivacy) declara apenas uma API que exige declaração de motivo: user defaults (CA92.1), usada para armazenar suas preferências. Ele não declara rastreamento, domínios de rastreamento nem tipos de dados coletados, porque o próprio App não faz solicitações de rede para nós nem para terceiros. A sincronização usa o CloudKit da Apple por meio do SwiftData, gravando apenas no seu banco de dados privado, e o armazenamento de chave-valor do iCloud para o melhor resultado no Rush de problemas. O App usa o framework Network da Apple apenas para verificar se o aparelho está on-line, para que a tela de Ajustes possa mostrar o status da sincronização.</p>
+</div>
+</section>
 </main>
 </body>
 </html>

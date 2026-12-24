@@ -26,6 +26,9 @@
   footer { color:var(--muted); font-size:.85em; margin-top:48px; }
   ul { padding-left:1.2em; }
   .store { margin:14px 0 0; }
+  .rating { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:.9em; margin:10px 0 0; }
+  /* 台灣分級標識:官方圖檔,不改圖、不小於 45x45 px */
+  .rating img { flex:0 0 auto; width:60px; height:60px; }
   .store-btn { display:inline-block; background:var(--clay); color:#0e1014; font-weight:600;
                padding:10px 18px; border-radius:999px; text-decoration:none; }
 </style>
@@ -36,6 +39,7 @@
 <nav class="nav"><a href="#en">English</a><a href="#zh">繁體中文</a><a href="privacy.html">Privacy · 隱私權政策</a></nav>
 <!-- APP STORE BUTTON(2026-10-12 發佈日啟用;Apple ID 6818973605)-->
 <p class="store"><a class="store-btn" href="https://apps.apple.com/app/id6818973605" rel="noopener">Download on the App Store · 在 App Store 下載</a></p>
+<p class="rating" lang="zh-Hant"><img src="rating-general.png" width="60" height="60" alt="普遍級"><span>遊戲分級:本遊戲為普遍級。注意使用時間、避免沉迷,遊戲虛擬情節請勿模仿;不得利用遊戲賭博或從事違反法令之行為。</span></p>
 
 <section id="en">
 <div class="card">
@@ -52,85 +56,84 @@ We reply as soon as we can, but this is a one-person project, so it may take a f
 
 <h2>Frequently asked questions</h2>
 
+<h3>Getting started</h3>
+<p class="q">Q: I’ve never played checkers. Where do I start?</p>
+<p class="a">A: Open Me ▸ Help and tap Interactive tutorial: six short steps cover moving, mandatory captures, chain captures and crowning. Then play Beginner — it gives pieces away and has no clock — and move up to Casual once you start winning.</p>
 <h3>Rules and moves</h3>
+<p class="q">Q: Which rule sets can I play?</p>
+<p class="a">A: Six: English (the default), Brazilian, Thai, Turkish, Filipino and Russian. Choose one under Rules when you start a new game or a Pace Duel; each has its own rules page under Me ▸ Rules. The Daily Challenge, Endgame Puzzles, Traps, Puzzle Rush and the tutorial always use English rules.</p>
+<p class="q">Q: How do the six rule sets differ?</p>
+<p class="a">A: English: men move and capture forward only, kings move one square, you may choose any capture, and a man crowned during a capture ends the move there. Brazilian and Filipino (the same moves): men also capture backward, kings fly any distance, you must take the capture that wins the most pieces, and a man is crowned only if its move ends on the far row. Thai: 8 men each on two rows, kings fly but land right behind the piece they take, and you may choose any capture. Russian: men capture backward, kings fly, you may choose any capture, and a man crowned mid-chain keeps capturing as a king. Turkish uses all 64 squares and pieces move straight, never diagonally: men step forward or sideways, kings move like a rook, and you must take the most pieces.</p>
 <p class="q">Q: Why am I forced to capture?</p>
-<p class="a">A: In English draughts capturing is compulsory. If any capture is available you must take one — quiet moves are simply not legal that turn. This is the rule that makes checkers a game of traps rather than a race.</p>
-<p class="q">Q: There are two captures available. Must I take the longer one?</p>
-<p class="a">A: In English rules, no — you may choose freely between available captures, even if one of them takes fewer pieces. In Brazilian rules, yes: you must play the sequence that captures the most pieces.</p>
-<p class="q">Q: What is the difference between English and Brazilian rules?</p>
-<p class="a">A: Brazilian draughts is played on the same 8×8 board with four changes: men may also capture backward, kings fly (they move and capture any distance along a diagonal), you must take the maximum capture, and a man is crowned only if its move ends on the far row. Choose the rules on the New Game screen; the full Brazilian rules page is in the Me tab. Daily Challenge and puzzles always use English rules.</p>
+<p class="a">A: In all six rule sets capturing is compulsory: if any capture is available you must take one, and you must finish a chain once you start it. This is what makes checkers a game of traps rather than a race. When the status line says so, only the ringed pieces can move.</p>
 <p class="q">Q: My piece captured once and stopped, but I could have carried on.</p>
-<p class="a">A: If a man reaches the far row and is crowned, the move ends immediately — a newly crowned king may not continue capturing on the same turn. This is a genuine rule of the game, not a bug.</p>
+<p class="a">A: In English rules, a man that reaches the far row is crowned and the move ends immediately — the new king acts from the next turn. This is a genuine rule, not a bug. (In Russian rules the new king carries on capturing; in Brazilian and Filipino rules a man that only passes over the far row is not crowned.)</p>
 <p class="q">Q: Why can’t I move to a light square?</p>
-<p class="a">A: Play happens only on the 32 dark squares. Men move one step diagonally forward; kings move one step diagonally in any direction.</p>
+<p class="a">A: In every rule set except Turkish, play happens only on the 32 dark squares. Turkish draughts uses all 64 squares of a one-colour board.</p>
 <p class="q">Q: How do I play a multi-jump?</p>
-<p class="a">A: Tap your piece, then tap each landing square in turn — the preview shows the path and rings every piece that would be taken. Tap the final square again to commit. You can switch to single-tap in Settings.</p>
-
+<p class="a">A: Tap your piece, then tap each landing square in turn — the preview draws the path and puts a dashed circle on every piece that would be taken. Tap the final square again to commit. You can turn off this two-step confirmation in Me ▸ Settings.</p>
 <h3>Score and time</h3>
 <p class="q">Q: Why does my score keep going down?</p>
-<p class="a">A: Each game starts at 100,000 points. Win within one minute to keep them all; after that you lose 100 points per second. Playing well is only half of it — you also have to play fast.</p>
+<p class="a">A: Your time score starts at 100,000 points. Win within one minute to keep it all; after that you lose 100 points per second. The time score is then multiplied by the difficulty, and winning with more pieces left (kings count extra) adds a bonus of up to 50%. Playing well is only half of it — you also have to play fast.</p>
 <p class="q">Q: What are Gold, Silver and Bronze?</p>
-<p class="a">A: Tiers awarded on a win, based on your time: Gold within one minute, Silver within three, Bronze within five. The score meter marks all three thresholds.</p>
+<p class="a">A: Tiers awarded on a win, based on your time: Gold within one minute, Silver within three, Bronze within five. The score bar marks all three thresholds.</p>
 <p class="q">Q: Does the computer’s thinking time count against me?</p>
-<p class="a">A: No. The clock runs only while the game is waiting for you, and stops entirely while the computer thinks. It also pauses when the App goes to the background.</p>
+<p class="a">A: No. The clock runs only while it is your move, and pauses when the App goes to the background.</p>
 <p class="q">Q: Beginner has no clock. Why?</p>
-<p class="a">A: Beginner games are untimed and always score the full time component, so you can learn the rules without the clock pressing on you. Every other level is timed.</p>
+<p class="a">A: Beginner games are untimed and always get the full time score, so you can learn the rules without the clock pressing on you. Every other level is timed.</p>
 <p class="q">Q: I won but my score is low. Why?</p>
-<p class="a">A: One of these: you took a long time; the difficulty weight is low (Beginner ×0.2, Intermediate ×0.6, Advanced ×1.0, Expert ×1.5, Pro A ×2.0); you played with a handicap (one piece ×0.8, two pieces ×0.6); or you used Retry — each retry multiplies your score by 0.75. A win also carries a material bonus between ×1.0 and ×1.5 depending on how far ahead you finished, counting kings as more than men.</p>
-
+<p class="a">A: One of these: you took a long time; the difficulty weight is low (Beginner ×0.2, Casual ×0.6, Advanced ×1.0, Expert ×1.5, Pro A ×2.0, Pro B ×2.5, Master ×3.0); you won with few pieces to spare; you played with a handicap (one piece ×0.8, two pieces ×0.6); or you used Retry — each retry multiplies your score by 0.75.</p>
+<p class="q">Q: What is my rank?</p>
+<p class="a">A: It reflects how much you have played: the total score of all your trusted games, climbing from Kyu 10 to Dan 5, and it never goes down. Regular games, the Daily Challenge and handicap games count; Endgame Puzzles, Traps, Puzzle Rush and Pace Duel don’t. Clearing your records resets your rank.</p>
 <h3>Undo and retry</h3>
-<p class="q">Q: Why do I have a different number of free credits?</p>
-<p class="a">A: It depends on difficulty: Beginner 3, Intermediate 2, Advanced 1, Expert and above 0. This allowance is shared between Undo during a game and Retry after a loss — spend all of it on undos and no free retry remains. Each undo adds 30 seconds to your clock.</p>
+<p class="q">Q: Why do I have a different number of free undos?</p>
+<p class="a">A: It depends on difficulty: Beginner 3, Casual 2, Advanced 1, Expert and above 0. The allowance is shared between Undo during a game and Retry after a loss. Each undo adds 30 seconds to your clock.</p>
 <p class="q">Q: How far back does Retry go?</p>
-<p class="a">A: Four plies, which is two of your own moves, always landing on your turn. If the game is too short for that, it rewinds to the opening. The button shows which move you will return to.</p>
+<p class="a">A: Two of your own moves, always landing on your turn. If the game is too short for that, it goes back to the start. The button shows which move you will return to.</p>
 <p class="q">Q: Can I undo in the Daily Challenge?</p>
-<p class="a">A: No. The Daily Challenge is one game per day with no undo and no retry — that is what makes the result mean something when everyone plays the same position.</p>
-
+<p class="a">A: No. The Daily Challenge is one game per day with no undo and no retry — that is what makes the result mean something when everyone plays the same game.</p>
 <h3>Difficulty and unlocking</h3>
 <p class="q">Q: Why are some difficulties locked?</p>
-<p class="a">A: Beginner, Intermediate and Advanced are open from the start. Expert needs 3 wins against Advanced, and Pro A needs 5 wins against Expert. Each locked level shows its condition.</p>
+<p class="a">A: Beginner, Casual and Advanced are open from the start. Expert needs 3 wins against Advanced, Pro A 5 wins against Expert, Pro B 10 wins against Pro A, and Master 10 wins against Pro B. Each locked level shows its condition.</p>
 <p class="q">Q: I won but my unlock progress didn’t move.</p>
-<p class="a">A: Games played with a handicap, and Daily Challenge games, don’t count towards unlock progress or your best score. They still count towards games played and win rate. This keeps unlocking a measure of skill.</p>
-<p class="q">Q: When will the “coming soon” difficulties be available?</p>
-<p class="a">A: Pro B and Master are planned for a future update.</p>
-
+<p class="a">A: Games played with a handicap, resumed games and Daily Challenge games don’t count towards unlocking or your best score. They still count towards games played and win rate. This keeps unlocking a measure of skill.</p>
 <h3>Modes</h3>
 <p class="q">Q: How does the Daily Challenge work?</p>
-<p class="a">A: One game per day. You choose between two opponents, and that choice settles the day — there is no second attempt. The date alone decides the opening and the computer’s play, so every player in the world faces the same game that day. No account and no network are involved.</p>
-<p class="q">Q: What are the puzzles?</p>
-<p class="a">A: Thirty endgame positions that you finish against the computer. Every one of them is a proven win, and a single wrong move loses it — the position is verified so that only correct play keeps the win alive.</p>
-<p class="q">Q: What is Rush?</p>
-<p class="a">A: Three minutes of back-to-back puzzles, generated on your device. Three mistakes end the run. Your best result is kept locally.</p>
+<p class="a">A: One game per day. You choose between two opponents (or, with “Daily at your top level” on in Settings, start straight away at your highest unlocked level), and that game settles the day. The date alone decides the opening and the computer’s play, so every player in the world faces the same game that day, with no account and no network needed.</p>
+<p class="q">Q: Can the App remind me about the Daily Challenge?</p>
+<p class="a">A: Yes. Turn on Daily reminder in Me ▸ Settings. If you haven’t played that day’s challenge, a notification arrives shortly before the time you usually play. It is scheduled on your device only. If notifications are off for the App in iOS Settings, the switch shows as off, with a button to open Settings.</p>
+<p class="q">Q: What are Endgame Puzzles?</p>
+<p class="a">A: 150 endgame positions in three levels, which you finish against the computer. Every one is a proven win, and a single wrong move fails it — after each move the App checks that the win still stands. Find the fastest win; dragging it out counts as a mistake. Retries are unlimited.</p>
+<p class="q">Q: What are Traps?</p>
+<p class="a">A: Middlegame puzzles under the Traps tab: you give up a piece so that your opponent must capture, then win back more than you gave. Wrong moves can be retried, or you can show the solution (that doesn’t count as solved).</p>
+<p class="q">Q: What is Puzzle Rush?</p>
+<p class="a">A: Three minutes of back-to-back puzzles generated on your device; three mistakes end the run. Your best result is kept on your device and, if iCloud sync is on, in your own iCloud.</p>
+<p class="q">Q: What is Pace Duel?</p>
+<p class="a">A: Two players taking turns on one device, each with their own Pace clock and score, in any of the six rule sets. Duel games are not added to your records, rank or unlocks.</p>
+<p class="q">Q: What is the mistake analysis?</p>
+<p class="a">A: At the bottom of a replay, the computer re-checks each of your moves at a fixed depth and lists up to three clear mistakes, with roughly how many pieces each cost and the better move at the time. Its verdict is only a guide.</p>
 <p class="q">Q: How do achievements work?</p>
-<p class="a">A: There are 13. Each one is worked out from your game records and puzzle progress, so no achievement state is stored separately and nothing is uploaded. Clearing your records resets the achievements based on games played; the puzzle ones are unaffected.</p>
-
+<p class="a">A: There are 15. Each one is worked out from your game records and puzzle progress, so no achievement state is stored separately and nothing is uploaded. Clearing your records resets the achievements based on games played; the puzzle ones are unaffected.</p>
 <h3>Your data</h3>
 <p class="q">Q: Will my history follow me to a new phone?</p>
-<p class="a">A: Yes, as long as both devices are signed in to the same iCloud account and the App is allowed to use iCloud. Your game records and puzzle progress sync automatically; the game in progress does not. If they don’t appear, check Settings › [your name] › iCloud and make sure the App is enabled.</p>
-<p class="q">Q: What does “Clear all records” remove?</p>
-<p class="a">A: All game records and their transcripts, on this device and on your other devices via iCloud. Because your unlocked difficulties and most achievements are derived from those records, unlocked levels lock again. Puzzle progress and a saved game in progress are not affected. This cannot be undone.</p>
+<p class="a">A: Yes, as long as both devices are signed in to the same iCloud account and the App is allowed to use iCloud. Your game records, Endgame Puzzles and Traps progress, and Puzzle Rush best result sync automatically; a game in progress does not. If they don’t appear, check Settings › [your name] › iCloud and make sure the App is allowed to use iCloud.</p>
+<p class="q">Q: I use the App on more than one device. Anything to watch?</p>
+<p class="a">A: Please update every device to the latest version. An older version that receives a game played under a rule set it doesn’t know shows that game as English rules.</p>
+<p class="q">Q: What does “Clear” in Statistics remove?</p>
+<p class="a">A: All game records and their moves, on this device and, through iCloud, on your other devices. Your rank, unlocked levels and the achievements based on games are worked out from those records, so they reset too. Endgame Puzzles and Traps progress, the Puzzle Rush best result and a saved game in progress are kept.</p>
 <p class="q">Q: Can I delete a single game?</p>
 <p class="a">A: Not currently — only clearing everything is supported.</p>
 <p class="q">Q: Does the App need a network connection?</p>
-<p class="a">A: Not to play — everything works offline. A connection is used for two things only: syncing your records to your own iCloud, and loading ads from Google AdMob. There is no account, no analytics and no data collection by us. See the <a href="privacy.html">privacy policy</a> for details.</p>
-
+<p class="a">A: Not to play — everything works offline. A connection is used only to sync your data with your own iCloud. There is no account, no analytics and no data collection by us. See the privacy policy for details.</p>
+<p class="q">Q: Are there ads?</p>
+<p class="a">A: No. From version 1.1 the App has no ads and no third-party software of any kind, and it never asks to track you.</p>
 <h3>Languages and accessibility</h3>
 <p class="q">Q: Which languages are supported?</p>
-<p class="a">A: Japanese, English, Simplified Chinese, Traditional Chinese, Korean, French, Brazilian Portuguese, German, Italian, Vietnamese, Thai and Spanish (Latin America). You can switch language inside the App, independently of your system language.</p>
-<p class="q">Q: Can I turn off the animations?</p>
-<p class="a">A: Turn on Settings › Accessibility › Motion › Reduce Motion in iOS and the App disables its piece animations automatically.</p>
-
-<h3>Advertising</h3>
-<p class="q">Q: Why does the App ask whether it may track me?</p>
-<p class="a">A: The App is free and shows ads from Google AdMob. Apple requires apps to ask before ads may use your advertising identifier. If you decline, everything works the same and you see non-personalised ads; you can change your choice in Settings › Privacy &amp; Security › Tracking. See the <a href="privacy.html">privacy policy</a> for details.</p>
-<p class="q">Q: Why do I still see a panel when I’m offline?</p>
-<p class="a">A: With no network we show our own content in the same slot so the layout stays the same whether you’re online or not. It is not an advert and does not link out.</p>
-<p class="q">Q: The rewarded ad button is greyed out.</p>
-<p class="a">A: Rewarded ads need a network connection. Check your connection and try again. Ad blockers or custom DNS can also prevent ads from loading.</p>
-<p class="q">Q: It says the ad isn’t ready yet.</p>
-<p class="a">A: An ad may still be loading, or none may be available at the moment. Please try again shortly. You never receive a reward without watching a real ad.</p>
-<p class="q">Q: Can I remove the ads?</p>
-<p class="a">A: Not in the current version. We’re considering it for a future update.</p>
+<p class="a">A: Japanese, English, Simplified Chinese, Traditional Chinese, Korean, French, Brazilian Portuguese, German, Italian, Vietnamese, Thai, Turkish, Russian and Spanish (Latin America). You can switch language inside the App, independently of your system language.</p>
+<p class="q">Q: Can I make the text larger?</p>
+<p class="a">A: Lists, statistics, settings, rules and help follow the iOS text size (Settings ›  Accessibility ›  Display &amp; Text Size ›  Larger Text). The Home screen, game screens and the tutorial keep a fixed size so the board and clock stay readable.</p>
+<p class="q">Q: Can I turn off the animations and vibration?</p>
+<p class="a">A: Turn on Reduce Motion in iOS (Settings › Accessibility › Motion) and the App disables its piece animations automatically. Vibration can be switched off under Haptics in Me ▸ Settings.</p>
 
 <div class="card">
 <p>Feature ideas, translation errors and rule questions are all welcome: <a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></p>
@@ -155,85 +158,84 @@ We reply as soon as we can, but this is a one-person project, so it may take a f
 
 <h2>常見問題</h2>
 
-<h3>規則與走子</h3>
-<p class="q">Q:為什麼我一定要吃?</p>
-<p class="a">A:英式跳棋規定「有吃必吃」。只要盤面上存在任何一種吃法,你就必須吃,該回合的普通走子全都不合法。這條規則正是跳棋以陷阱取勝的核心。</p>
-<p class="q">Q:有兩種吃法,一定要吃比較多的那種嗎?</p>
-<p class="a">A:英式規則不用,你可以在各種吃法之間自由選擇,即使某一種吃得比較少也可以。巴西式規則則必須選吃最多的那一種。</p>
-<p class="q">Q:英式和巴西式規則有什麼不同?</p>
-<p class="a">A:巴西式在同樣的 8×8 棋盤上有四點不同:兵可以向後吃、王是飛王(沿斜線遠走遠吃)、必須吃最多,以及兵要停在底排才升王。在「新遊戲」畫面選擇規則,「我」分頁有完整的巴西式規則說明。今日挑戰與殘局解謎一律使用英式規則。</p>
-<p class="q">Q:我的棋子吃了一子就停下,但明明還能繼續吃。</p>
-<p class="a">A:兵抵達對方底排而升王時,該手立即結束 —— 剛加冕的王不能在同一手內繼續吃。這是跳棋的正式規則,不是程式錯誤。</p>
-<p class="q">Q:為什麼不能走到淺色格?</p>
-<p class="a">A:對局只在 32 個深色格上進行。兵每次斜向前進一格,王可以斜向前後各走一格。</p>
-<p class="q">Q:連吃要怎麼操作?</p>
-<p class="a">A:先點自己的棋子,再依序點每一個落點 —— 畫面會預覽整條路徑,並用虛線圈標出會被吃掉的每一顆棋子;再點一次終點才真正落子。若你偏好單擊直接落子,可在「設定」中切換。</p>
-
-<h3>分數與計時</h3>
-<p class="q">Q:為什麼我的分數一直在減少?</p>
-<p class="a">A:每局滿分十萬分。一分鐘內獲勝可拿滿分,超過之後每秒扣一百分。這是遊戲設計的一部分 —— 下得好還要下得快。</p>
-<p class="q">Q:金級、銀級、銅級是什麼?</p>
-<p class="a">A:獲勝時依用時給予的等級:一分鐘內金級、三分鐘內銀級、五分鐘內銅級。對局畫面的分數條上有三道刻度標示這些門檻。</p>
-<p class="q">Q:電腦思考的時間會算在我頭上嗎?</p>
-<p class="a">A:不會。計時器只在等待你落子時計算,電腦思考時完全暫停。App 切到背景時也會暫停。</p>
-<p class="q">Q:初學者為什麼沒有計時?</p>
-<p class="a">A:初學者不計時,時間分固定給滿,讓你先把規則學會,不必被時間追著跑。其他難度都會計時。</p>
-<p class="q">Q:為什麼我明明贏了卻只有很低的分數?</p>
-<p class="a">A:可能是下列原因之一:用時較長;難度加權較低(初學者 ×0.2、中手 ×0.6、高手 ×1.0、專家 ×1.5、職業 A ×2.0);使用了讓子(讓一子 ×0.8、讓兩子 ×0.6);或使用過「重來」,每次重來分數再乘 0.75。此外勝局會依終局的淨子優勢給 ×1.0 至 ×1.5 的加成,王的權重高於兵。</p>
-
+<h3>開始玩</h3>
+<p class="q">問:我沒下過西洋跳棋,從哪裡開始?</p>
+<p class="a">答:到「我 ▸ 幫助」點「互動教學」:六個小步驟帶你學會走子、有吃必吃、連吃與升王。接著下「初學者」—— 它會送子給你吃、也不計時 —— 開始會贏之後再換「中手」。</p>
+<h3>規則與走法</h3>
+<p class="q">問:有哪些規則可以玩?</p>
+<p class="a">答:六套:英式(預設)、巴西式、泰式、土耳其式、菲式與俄式。開新局或開 Pace 對決時在「規則」選;每套在「我 ▸ 規則」都有自己的規則頁。今日挑戰、殘局解謎、陷阱局、限時連解與教學一律用英式規則。</p>
+<p class="q">問:六套規則差在哪?</p>
+<p class="a">答:英式:兵只能往前走、往前吃,王一次走一格,有多種吃法時可自由選,兵在吃子途中升王時該手立即結束。巴西式與菲式(走法相同):兵也能往後吃,王可以飛(一次走任意格),必須選吃子最多的吃法,兵要停在底排才升王。泰式:每方 8 子排兩列,王可以飛、但吃子後要落在被吃子正後方,可自由選吃法。俄式:兵能往後吃,王可以飛,可自由選吃法,兵在連吃途中升王後繼續以王的身分吃下去。土耳其式用滿 64 格、直走直吃、不走斜線:兵可往前或往左右走,王像西洋棋的車,必須吃最多子。</p>
+<p class="q">問:為什麼一定要吃子?</p>
+<p class="a">答:六套規則都是「有吃必吃」:只要有吃子的機會就必須吃,而且連吃一開始就要吃到底。正因如此,西洋跳棋才是設陷阱的遊戲,而不是比誰跑得快。狀態列出現提示時,只有帶亮環的棋子可以動。</p>
+<p class="q">問:我的棋子吃了一顆就停了,明明還能繼續吃?</p>
+<p class="a">答:英式規則中,兵抵達底排會升王,而且該手立即結束 —— 新王下一手才開始行動。這是正式規則,不是錯誤。(俄式的新王會繼續吃;巴西式與菲式中,只是跳過底排的兵不會升王。)</p>
+<p class="q">問:為什麼不能走到淺色格?</p>
+<p class="a">答:除了土耳其式,所有規則都只在 32 個深色格上下。土耳其式用的是單色棋盤的全部 64 格。</p>
+<p class="q">問:連吃怎麼操作?</p>
+<p class="a">答:點你的棋子,再依序點每一個落點 —— 預覽會畫出路徑,並在每顆會被吃掉的棋子畫上虛線圈。最後再點一次終點格才落子。這個二段確認可以在「我 ▸ 設定」關掉。</p>
+<h3>分數與時間</h3>
+<p class="q">問:分數為什麼一直在減少?</p>
+<p class="a">答:時間分滿分十萬分。一分鐘內獲勝拿滿,之後每秒扣一百分。時間分再乘上難度倍率,獲勝時剩的子越多(王加權)另有最多五成的加成。下得好只是一半,還要下得快。</p>
+<p class="q">問:金級、銀級、銅級是什麼?</p>
+<p class="a">答:獲勝時依你花的時間給的等級:一分鐘內金級、三分鐘內銀級、五分鐘內銅級。分數條上的三道刻度就是這些門檻。</p>
+<p class="q">問:電腦想很久,會算在我頭上嗎?</p>
+<p class="a">答:不會。計時只在輪到你時進行,App 在背景時也會暫停。</p>
+<p class="q">問:初學者為什麼不計時?</p>
+<p class="a">答:初學者不計時、時間分一律拿滿,讓你學規則時不用被時間追著跑。其他難度都計時。</p>
+<p class="q">問:贏了但分數很低,為什麼?</p>
+<p class="a">答:可能是以下之一:花了很久;難度倍率低(初學者 ×0.2、中手 ×0.6、高手 ×1.0、專家 ×1.5、職業 A ×2.0、職業 B ×2.5、大師 ×3.0);贏的時候剩的子不多;下了讓子局(讓一子 ×0.8、讓兩子 ×0.6);或用了「重來」—— 每次重來分數乘 0.75。</p>
+<p class="q">問:段位是什麼?</p>
+<p class="a">答:代表你累積投入的程度:所有可信對局的分數加總,從 10 級一路升到 5 段,只升不降。一般對局、今日挑戰、讓子局都計入;殘局解謎、陷阱局、限時連解與 Pace 對決不計入。清除戰績會讓段位歸零。</p>
 <h3>悔棋與重來</h3>
-<p class="q">Q:免費額度為什麼不一樣?</p>
-<p class="a">A:依難度而定:初學者 3 次、中手 2 次、高手 1 次、專家以上 0 次。這個額度由「對局中悔棋」與「輸局後重來」共用 —— 悔棋用完之後,就沒有免費的重來可用了。每次悔棋會在計時上加算 30 秒。</p>
-<p class="q">Q:輸了之後的「重來」會退回多少手?</p>
-<p class="a">A:往回 4 個半手,也就是你自己的 2 手,並且一律停在輪到你的局面。若當時手數不足,會退到開局重新下。實際退到第幾手會顯示在按鈕上方。</p>
-<p class="q">Q:今日挑戰可以悔棋嗎?</p>
-<p class="a">A:不行。今日挑戰一天一局、不能悔棋也不能重來 —— 全世界下同一個局面,結果才有意義。</p>
-
+<p class="q">問:悔棋次數為什麼不一樣?</p>
+<p class="a">答:依難度而定:初學者 3、中手 2、高手 1、專家以上 0。這個額度由對局中的悔棋與輸局後的「重來」共用。每悔一次棋,計時加 30 秒。</p>
+<p class="q">問:「重來」會退回到哪裡?</p>
+<p class="a">答:退回你自己的兩手,一定停在輪到你的時候;對局太短時退回開局。按鈕上會寫你將回到第幾手。</p>
+<p class="q">問:今日挑戰可以悔棋嗎?</p>
+<p class="a">答:不行。今日挑戰一天一局,不能悔棋也不能重來 —— 所有人下同一局,結果才有意義。</p>
 <h3>難度與解鎖</h3>
-<p class="q">Q:為什麼有些難度是鎖住的?</p>
-<p class="a">A:初學者、中手、高手一開始就可以玩。專家需要擊敗高手 3 次,職業 A 需要擊敗專家 5 次。選單上會顯示每個等級的解鎖條件。</p>
-<p class="q">Q:我贏了,為什麼解鎖進度沒有增加?</p>
-<p class="a">A:使用讓子的對局與今日挑戰不計入解鎖進度與最高分,但仍會計入場次與勝率。這是為了讓解鎖代表實力。</p>
-<p class="q">Q:「敬請期待」的難度什麼時候開放?</p>
-<p class="a">A:職業 B 與大師會在後續版本推出。</p>
-
+<p class="q">問:為什麼有些難度鎖著?</p>
+<p class="a">答:初學者、中手、高手一開始就能玩。專家要贏高手 3 次,職業 A 要贏專家 5 次,職業 B 要贏職業 A 10 次,大師要贏職業 B 10 次。鎖住的難度會寫出條件。</p>
+<p class="q">問:贏了,解鎖進度卻沒動?</p>
+<p class="a">答:讓子局、續局與今日挑戰不計入解鎖進度與最高分,但仍計入對局數與勝率。這樣解鎖才代表實力。</p>
 <h3>模式</h3>
-<p class="q">Q:今日挑戰是怎麼運作的?</p>
-<p class="a">A:一天一局。你在兩個對手之間擇一,選定即定勝負,沒有第二次機會。開局與電腦的下法完全由日期決定,因此全世界的玩家當天面對的是同一局棋。過程不需要帳號,也不需要網路。</p>
-<p class="q">Q:殘局解謎是什麼?</p>
-<p class="a">A:30 個殘局,由你接手下完。每一題都是已證明的必勝局面,而且錯一手就會輸 —— 題目經過驗證,只有正確的下法能保住勝勢。</p>
-<p class="q">Q:Rush 是什麼?</p>
-<p class="a">A:三分鐘內連續解題,題目在你的裝置上即時生成,錯三次結束。最佳成績保存在本機。</p>
-<p class="q">Q:成就是怎麼算的?</p>
-<p class="a">A:共 13 項,全部由你的對局紀錄與解謎進度即時推算,成就本身不另外儲存,也不會上傳。清除對局紀錄後,依對局計算的成就會歸零,解謎類的成就不受影響。</p>
-
+<p class="q">問:今日挑戰怎麼玩?</p>
+<p class="a">答:一天一局。從兩個對手中選一個(或在設定開啟「今日挑戰直接用最高難度」,直接以你已解鎖的最高難度開局),這一局就決定當天的結果。開局與電腦的下法只由日期決定,所以全世界的玩家當天面對同一局,不需要帳號,也不需要網路。</p>
+<p class="q">問:App 可以提醒我下今日挑戰嗎?</p>
+<p class="a">答:可以。到「我 ▸ 設定」開啟「每日提醒」。當天還沒下今日挑戰時,會在你平常下棋的時段前收到通知。通知只在你的裝置上排定。若在 iOS 設定中關閉了本 App 的通知,開關會顯示為關,並提供前往設定的按鈕。</p>
+<p class="q">問:殘局解謎是什麼?</p>
+<p class="a">答:150 道殘局,分三級,和電腦下完。每一題都是證明過的必勝局面,走錯一步就失敗 —— 每走一手,App 都會檢查必勝是否仍成立。要找出最快的勝法,拖太長也算錯。可以無限重試。</p>
+<p class="q">問:陷阱局是什麼?</p>
+<p class="a">答:「陷阱」分頁裡的中局題:你要先送一子、讓對方非吃不可,再把子贏回來、而且贏更多。走錯可以重試,也可以看解答(看解答不算解開)。</p>
+<p class="q">問:限時連解是什麼?</p>
+<p class="a">答:三分鐘內連續解題,題目在你的裝置上產生;錯三次就結束。最佳紀錄存在你的裝置上;開啟 iCloud 同步時也存在你自己的 iCloud。</p>
+<p class="q">問:Pace 對決是什麼?</p>
+<p class="a">答:兩個人在同一台裝置上輪流下,各有各的 Pace 鐘與分數,六套規則都能選。對決不計入戰績、段位與解鎖。</p>
+<p class="q">問:失誤分析是什麼?</p>
+<p class="a">答:覆盤底部,電腦以固定深度重算你的每一手,列出最多三手明顯失誤、大約差幾子,以及當時更好的一手。電腦的判斷僅供參考。</p>
+<p class="q">問:成就怎麼算?</p>
+<p class="a">答:共 15 項。每一項都由你的對局紀錄與解謎進度算出,不另外儲存成就狀態,也不上傳任何東西。清除戰績會重置依對局計算的成就,解謎類成就不受影響。</p>
 <h3>你的資料</h3>
-<p class="q">Q:換手機之後戰績會跟著過去嗎?</p>
-<p class="a">A:會。只要兩台裝置登入同一個 iCloud 帳號,並允許本 App 使用 iCloud,對局紀錄與解謎進度會自動同步;進行中的對局不會。如果沒有出現,請檢查「設定 › [你的名字] › iCloud」中本 App 是否已開啟。</p>
-<p class="q">Q:「清除全部紀錄」會清掉什麼?</p>
-<p class="a">A:所有對局紀錄與棋譜,包含這台與透過 iCloud 同步的其他裝置。因為已解鎖的難度與多數成就是由紀錄推算的,已解鎖的難度會重新鎖上。解謎進度與進行中的續局存檔不受影響。此動作無法復原。</p>
-<p class="q">Q:我可以只刪掉某一局嗎?</p>
-<p class="a">A:目前只支援清除全部紀錄。</p>
-<p class="q">Q:本 App 需要網路嗎?</p>
-<p class="a">A:玩不需要,全部功能離線可用。網路只用在兩件事:把你的紀錄同步到你自己的 iCloud,以及載入 Google AdMob 的廣告。沒有帳號、沒有分析工具,我們也不蒐集任何資料。細節請見<a href="privacy.html">隱私權政策</a>。</p>
-
-<h3>語言與無障礙</h3>
-<p class="q">Q:支援哪些語言?</p>
-<p class="a">A:日本語、English、简体中文、繁體中文、한국어、Français、Português (Brasil)、Deutsch、Italiano、Tiếng Việt、ไทย、Español (Latinoamérica)。可在 App 內切換,與系統語言無關。</p>
-<p class="q">Q:可以關閉動畫嗎?</p>
-<p class="a">A:開啟 iOS 的「設定 › 輔助使用 › 動態效果 › 減少動態效果」後,本 App 會自動關閉棋子動畫。</p>
-
-<h3>廣告</h3>
-<p class="q">Q:為什麼 App 會詢問是否允許追蹤?</p>
-<p class="a">A:本 App 免費提供,並顯示 Google AdMob 的廣告。Apple 規定廣告要使用你的廣告識別碼之前必須先徵求同意。若你選擇不允許,所有功能照常,只會看到非個人化廣告;你可以在「設定 › 隱私權與安全性 › 追蹤」隨時變更。詳見<a href="privacy.html">隱私權政策</a>。</p>
-<p class="q">Q:為什麼離線時還是會看到版位?</p>
-<p class="a">A:沒有網路時我們會在同一個位置顯示 App 自己的內容,讓有網路與沒網路的版面一致。這不是廣告,也不會連到外部網站。</p>
-<p class="q">Q:獎勵式廣告的按鈕是灰的,按不下去。</p>
-<p class="a">A:獎勵式廣告需要網路連線。請確認網路狀態後再試。如果你使用了廣告封鎖或自訂 DNS,也可能造成無法載入。</p>
-<p class="q">Q:顯示「廣告還沒準備好」。</p>
-<p class="a">A:廣告可能還在載入,或目前沒有可播放的廣告,請稍後再試。沒有看完真正的廣告,就不會發放獎勵。</p>
-<p class="q">Q:可以移除廣告嗎?</p>
-<p class="a">A:目前版本尚未提供移除廣告的選項,未來版本會評估加入。</p>
+<p class="q">問:換新手機,紀錄會跟著過去嗎?</p>
+<p class="a">答:會,只要兩台裝置登入同一個 iCloud 帳號,並允許本 App 使用 iCloud。對局紀錄、殘局解謎與陷阱局進度,以及限時連解最佳紀錄會自動同步;進行中的對局不會。如果沒出現,請到「設定 › [你的名字] › iCloud」確認本 App 可以使用 iCloud。</p>
+<p class="q">問:我在多台裝置上玩,要注意什麼?</p>
+<p class="a">答:請把每台裝置都更新到最新版。舊版收到它不認得的規則下的對局時,會把那一局顯示成英式規則。</p>
+<p class="q">問:戰績統計的「清除」會清掉什麼?</p>
+<p class="a">答:所有對局紀錄與棋譜,包括這台裝置上的,以及透過 iCloud 同步的其他裝置上的。段位、已解鎖的難度與依對局計算的成就都由這些紀錄算出,也會跟著歸零。殘局解謎與陷阱局進度、限時連解最佳紀錄與進行中的對局會保留。</p>
+<p class="q">問:可以只刪一局嗎?</p>
+<p class="a">答:目前不行,只能全部清除。</p>
+<p class="q">問:需要連網嗎?</p>
+<p class="a">答:下棋不需要,所有功能都能離線使用。連網只用來和你自己的 iCloud 同步資料。沒有帳號、沒有分析,我們也不蒐集任何資料。詳見隱私權政策。</p>
+<p class="q">問:有廣告嗎?</p>
+<p class="a">答:沒有。1.1 版起本 App 沒有任何廣告,也不含任何第三方軟體,不會請求追蹤你。</p>
+<h3>語言與輔助使用</h3>
+<p class="q">問:支援哪些語言?</p>
+<p class="a">答:日文、英文、簡體中文、繁體中文、韓文、法文、葡萄牙文(巴西)、德文、義大利文、越南文、泰文、土耳其文、俄文與西班牙文(拉丁美洲)。可以在 App 內切換語言,不受系統語言影響。</p>
+<p class="q">問:文字可以放大嗎?</p>
+<p class="a">答:清單、戰績、設定、規則與幫助會跟隨 iOS 的文字大小(設定 › 輔助使用 › 顯示與文字大小 › 放大文字)。主頁、對局畫面與教學維持固定大小,讓棋盤與計時保持清楚。</p>
+<p class="q">問:可以關掉動畫和震動嗎?</p>
+<p class="a">答:在 iOS 開啟「減少動態效果」(設定 › 輔助使用 › 動作),App 會自動關閉棋子動畫。震動可以在「我 ▸ 設定」的「觸覺」關掉。</p>
 
 <div class="card">
 <p>功能建議、翻譯錯誤、規則疑問都歡迎來信:<a href="mailto:support@kaolinwing.com">support@kaolinwing.com</a></p>
