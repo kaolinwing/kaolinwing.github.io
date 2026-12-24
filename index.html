@@ -1,7 +1,28 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<link rel="canonical" href="https://kaolinwing.com/reversi/">
-<script>location.replace("https://kaolinwing.com/reversi/" + location.hash)</script>
-<meta http-equiv="refresh" content="0; url=https://kaolinwing.com/reversi/">
-<title>Moved</title>
-<p>This page has moved to <a href="https://kaolinwing.com/reversi/">https://kaolinwing.com/reversi/</a>.<br>本頁已移至 <a href="https://kaolinwing.com/reversi/">https://kaolinwing.com/reversi/</a>。</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaolinwing</title>
+<link rel="canonical" href="https://kaolinwing.com/islands/">
+<meta name="description" content="Kaolinwing — independent apps, crafted one at a time. 一款一款用心做的獨立 App。">
+<!-- 分享預覽:跟浮空島頁一樣(有些 App 抓預覽時不執行 JavaScript,只讀這一頁);兩邊要相同,有測試守著 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaolinwing">
+<meta property="og:title" content="Kaolinwing — independent apps · 一款一款用心做的獨立 App">
+<meta property="og:description" content="Floating islands of Kaolinwing apps: Reversi Pace, Checkers Pace. · Kaolinwing 的 App 浮空島。">
+<meta property="og:url" content="https://kaolinwing.com/islands/">
+<meta property="og:image" content="https://kaolinwing.com/islands/og-islands.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Floating islands with a castle, cherry trees and magic circles · 有城、櫻花與法術陣的浮空島">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 首頁直接進浮空島。帶錨點的(#en、#zh)是 Reversi 1.0 留下的舊支援連結,照舊到 Reversi 支援頁 -->
+<script>location.replace(location.hash ? "/reversi/" + location.hash : "/islands/")</script>
+<!-- 以下只給沒有 JavaScript 的瀏覽器。換頁放在 noscript 裡,才不會跟上一行同時作用(帶錨點時兩邊的目的地不同) -->
+<noscript><meta http-equiv="refresh" content="0; url=/islands/"></noscript>
+</head>
+<body>
+<noscript><p><a href="/islands/">Kaolinwing — apps · 作品</a><br><a href="/reversi/">Reversi Pace — support · 支援</a></p></noscript>
+</body>
+</html>
