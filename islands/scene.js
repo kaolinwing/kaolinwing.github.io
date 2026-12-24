@@ -297,6 +297,8 @@ function portal(name, url, radius = 1.6) {
   beam.position.y = 3; g.add(beam);
   const hit = hitArea(new THREE.CylinderGeometry(radius * 1.05, radius * 1.05, 3.2, 12));
   hit.position.y = 1.5; g.add(hit);
+  const disc = hitArea(new THREE.CircleGeometry(radius * 1.05, 32));   // 只有地上的圓,不含光柱
+  disc.rotation.x = -Math.PI / 2; disc.position.y = 0.1; g.add(disc);
   const ptsGeo = new THREE.BufferGeometry(), n = 26, pos = new Float32Array(n * 3), r = rng(name.length * 31);
   for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * radius * 0.85; pos.set([Math.cos(a) * d, r() * 4, Math.sin(a) * d], i * 3); }
   ptsGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -307,8 +309,8 @@ function portal(name, url, radius = 1.6) {
   const arrowG = new THREE.Group(); arrowG.userData.dynamic = true;
   const arrow = mesh(new THREE.ConeGeometry(0.32, 0.6, 4), mat(0xffd166)); arrow.rotation.x = Math.PI; arrowG.add(arrow);
   arrowG.position.y = 4.2; g.add(arrowG);
-  const p = { name, url, radius, group: g, outer, inner, beam, beamMat: beam.material, motes, ring, arrow: arrowG, hit, hover: 0, ang: 0 };
-  hit.userData.target = { kind: "portal", app: name }; portals.push(p);
+  const p = { name, url, radius, group: g, outer, inner, beam, beamMat: beam.material, motes, ring, arrow: arrowG, hit, disc, hover: 0, ang: 0 };
+  hit.userData.target = disc.userData.target = { kind: "portal", app: name }; portals.push(p);
   return g;
 }
 // 法術陣底下的石台:淺色石邊 + 深藍石面,金色符文才看得清楚。靜態,烘進島的網格(不加繪製次數)
@@ -347,7 +349,7 @@ function sign(app, title, x, z) {
     const face = flat(new THREE.PlaneGeometry(w - 0.1, h - 0.1), { map: plankTex(text, serif), color: BOARD_TINT }, SOLID);
     parent.add(place(face, dx, y, 0.245));
     const hit = hitArea(new THREE.BoxGeometry(w + 0.5, h + 0.14, 0.6));   // 比牌子大一圈,手指好點
-    hit.userData.target = { kind, app, face }; parent.add(place(hit, dx, y, 0.18)); hits.push(hit);
+    hit.userData.target = face.userData.target = { kind, app, face }; parent.add(place(hit, dx, y, 0.18)); hits.push(hit);
   };
   board(g, "name", title, 3.0, 0.78, 3.15, 0, true);
   board(sub, "support", "支援 · Support", 2.1, 0.56, 2.3, 0.32);
@@ -590,10 +592,13 @@ function pick(x, y) {
   const rc = canvas.getBoundingClientRect();
   ndc.set(((x - rc.left) / rc.width) * 2 - 1, -((y - rc.top) / rc.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const objs = portals.map((p) => p.hit);
-  for (const s of signs) for (const h of s.hits) if (h.parent.visible) objs.push(h);
-  const hit = ray.intersectObjects(objs, false)[0];
-  return hit ? hit.object.userData.target : null;
+  const boards = signs.flatMap((s) => s.hits).filter((h) => h.parent.visible);
+  // 先看點到的是不是看得到的東西(牌面、地上的圓),都不是才用放大的點擊範圍:牌子放大的那一圈會疊到法術陣
+  for (const objs of [boards.map((h) => h.userData.target.face), portals.map((p) => p.disc), [...portals.map((p) => p.hit), ...boards]]) {
+    const hit = ray.intersectObjects(objs, false)[0];
+    if (hit) return hit.object.userData.target;
+  }
+  return null;
 }
 let hot = null;
 function setHot(t) {

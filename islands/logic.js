@@ -52,9 +52,10 @@ export function viewAfterResize(goal, home, userMoved, rMin, rMax) {
 }
 
 // 立牌:名稱牌在螢幕上的高度(px)夠大,才顯示「支援」「隱私」小牌;
-// 顯示與隱藏用不同門檻,縮放停在臨界值附近時才不會一直閃
+// 顯示與隱藏用不同門檻,縮放停在臨界值附近時才不會一直閃。
+// 隱藏門檻要比手機直式全景的 28(scene.js 的 signGoal)大:放大過再回到全景才會收起來,不蓋住法術陣
 export const SIGN_SHOW_PX = 30;
-export const SIGN_HIDE_PX = 24;
+export const SIGN_HIDE_PX = 29;
 // zoomedIn:使用者放大檢視時一律顯示(遠處的島立牌被放大成固定大小,單看像素可能永遠到不了門檻)
 export function signDetail(namePx, shown, zoomedIn = false) {
   return zoomedIn || namePx >= (shown ? SIGN_HIDE_PX : SIGN_SHOW_PX);

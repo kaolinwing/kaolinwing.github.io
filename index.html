@@ -17,9 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Floating islands with a castle, cherry trees and magic circles · 有城、櫻花與法術陣的浮空島">
 <meta name="twitter:card" content="summary_large_image">
-<!-- 首頁直接進浮空島。帶錨點的(#en、#zh)是 Reversi 1.0 留下的舊支援連結,照舊到 Reversi 支援頁 -->
-<script>location.replace(location.hash ? "/reversi/" + location.hash : "/islands/")</script>
-<!-- 以下只給沒有 JavaScript 的瀏覽器。換頁放在 noscript 裡,才不會跟上一行同時作用(帶錨點時兩邊的目的地不同) -->
+<!-- 換到浮空島之前先畫同一片天空:iPhone 的 Safari 第一次打開會在這一頁停約半秒,不畫就是一片全白。顏色與高度跟浮空島頁的 body、.stage 相同,有測試守著 -->
+<style id="sky">html{background:#EFE4D2 linear-gradient(#78c2ee 0%,#a8dbf5 38%,#dff1fb 66%,#fff1d8 100%) 0 0/100% max(82svh,460px) no-repeat}</style>
+<!-- 首頁直接進浮空島。帶錨點的(#en、#zh)是 Reversi 1.0 留下的舊支援連結,照舊到 Reversi 支援頁,不畫天空 -->
+<script>
+if (location.hash) document.getElementById("sky").remove();
+location.replace(location.hash ? "/reversi/" + location.hash : "/islands/");
+</script>
+<!-- 以下只給沒有 JavaScript 的瀏覽器。換頁放在 noscript 裡,才不會跟上面那行同時作用(帶錨點時兩邊的目的地不同) -->
 <noscript><meta http-equiv="refresh" content="0; url=/islands/"></noscript>
 </head>
 <body>
